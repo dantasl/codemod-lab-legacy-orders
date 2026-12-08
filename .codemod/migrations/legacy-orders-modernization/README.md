@@ -70,5 +70,7 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | Source and migration repository | https://github.com/dantasl/codemod-lab-legacy-orders.git |
 | Migration intent | reports/migration-intent.md |
 | Execution environment | reports/execution-environment.md |
-| Migration assessment | [reports/migration-assessment.md](reports/migration-assessment.md) — In Review |
+| Migration assessment | [reports/migration-assessment.md](reports/migration-assessment.md) — Accepted |
+| Source behaviors | [reports/migration-behaviors.md](reports/migration-behaviors.md) — Awaiting requester approval |
+| Behavior technical review | [reports/behavior-source-review.md](reports/behavior-source-review.md) |
 | Migration updates | updates.md |

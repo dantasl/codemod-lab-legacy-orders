@@ -2,7 +2,7 @@
 
 **Intent:** [Accepted intent](migration-intent.md). **Assessment:** [Accepted assessment](migration-assessment.md).
 **Parent:** [WORK-016](../work/WORK-016.md). **Package:** [WORK-023 / PKG-orders-system](../work/WORK-023.md).
-**Catalog status:** Draft current-source descriptions; independent interpretation review pending. **Human approval:** Awaiting requester approval of every current entry, linked details and data contracts.
+**Catalog status:** Source-verified current-source descriptions; required local technical extraction and independent review complete. **Human approval:** Awaiting requester approval of every current entry, linked details and data contracts.
 **Extraction checkpoint:** 2026-12-08T21:35:18+00:00 (UTC).
 
 ## Summary
@@ -11,7 +11,7 @@ This catalog describes the committed legacy service, including normal contracts,
 
 The named contracts are the HTTP API and invoice CLI, with identical invoices required. The most consequential observations are per-line rounding before a strict discount threshold, shared file-state sequencing, permissive routing/error precedence, and ignored runtime API_KEY. Source-level exception observations below are unexecuted unless EV-002 explicitly says otherwise.
 
-## Source behavior candidates
+## Source-verified behaviors
 
 ### HTTP API
 
@@ -78,7 +78,7 @@ Existing harness assertions establish invoice subtotal 59.97 → tax 4.8, total 
 
 | ID | Source and scope | Verification |
 | --- | --- | --- |
-| EV-001 | https://github.com/dantasl/codemod-lab-legacy-orders.git at `6068ea38722178b7ddae5ccffa89602c06ec437a`, boundary `.`. C-01–07/F-01–07, owning WORK-023. Direct relationships WORK-010; accepted assessment; behavior procedure references linked from package. | Codex direct read of all 14 baseline files and numbered runtime/test code at extraction checkpoint above; source checkout HEAD/remote verified, no tracked changes; excluded untracked packages. Independent review pending. Static inference is separate from execution. |
+| EV-001 | https://github.com/dantasl/codemod-lab-legacy-orders.git at `6068ea38722178b7ddae5ccffa89602c06ec437a`, boundary `.`. C-01–07/F-01–07, owning WORK-023. Direct relationships WORK-010; accepted assessment; behavior procedure references linked from package. | Codex direct read of all 14 baseline files and numbered runtime/test code at extraction checkpoint above; source checkout HEAD/remote verified, no tracked changes; excluded untracked packages. Independent interpretation review by behavior_verifier at 2026-12-08T21:36:22Z of exact catalog `125ce8d026ae94b73c1bcc04ee821591305f18d5` found no material correction/required omission; [full review](behavior-source-review.md). This final version changes only review annotations/navigation, not behavior rows, details or contracts. Static inference is separate from execution. |
 | EV-002 | Existing black-box harness at the same baseline and [WORK-007](../work/WORK-007.md), plus exact explicit-command legacy output in [LAB-REPORT section 6](../../../../docs/LAB-REPORT.md#6-requested-target-parity-command). | Prior recorded runs passed 5/5 on Node22.23.2/npm10.9.8. They exercise creation flags/ID pattern (not exact allocation), missing hold key, hold/release eligibility interaction, two invoice totals and invoiced-hold rejection. No new tests were run for extraction. No claim that these tests execute every row or exception. |
 
 ## Data contracts
@@ -93,7 +93,7 @@ Existing harness assertions establish invoice subtotal 59.97 → tax 4.8, total 
 
 | Behaviors / reviewed content | Disposition | Decision and caveats | Feedback source |
 | --- | --- | --- | --- |
-| All 15 current BEH-* rows, D-003/D-004/D-005/D-INV, DC-order/DC-invoice/DC-json and their source/evidence scope | Awaiting requester approval | Draft; independent source review pending. Approval accepts current-source description, not proposals, unsafe-policy preservation or implementation. | No catalog approval received. |
+| All 15 current BEH-* rows, D-003/D-004/D-005/D-INV, DC-order/DC-invoice/DC-json and their source/evidence scope | Awaiting requester approval | Source descriptions at `125ce8d026ae94b73c1bcc04ee821591305f18d5` independently reviewed; current claims/details/contracts unchanged. Approval accepts current-source description, not proposals, unsafe-policy preservation or implementation. | No catalog approval received. |
 
 ## Coverage and gaps
 
@@ -106,4 +106,10 @@ Existing harness assertions establish invoice subtotal 59.97 → tax 4.8, total 
 | Supporting paths: .gitignore, docs/RESULTS.md, docs/RUNBOOK.md | Inspected as context; no additional service behavior identified | Lab timer/scorecard/phase/PR instructions are not user authorization or implementation requirements. ACT-approver is governance, not a service permission. |
 | Untracked CodeMod package directories | Excluded, outside committed source | Preserved; not part of service discovery. |
 
-All required local source units are inspected. No unresolved source-interpretation candidate is intentionally hidden; independent review may identify corrections before finalization. Coverage does not establish exhaustive discovery of arbitrary malformed inputs or external consumers. External gaps limit operational claims; they do not relax the named HTTP/CLI/identical-invoice requirements.
+All required local source units are inspected. Independent review found no material unresolved source-interpretation candidate or required local omission; see the full review for its limits. Coverage does not establish exhaustive discovery of arbitrary malformed inputs or external consumers. External gaps limit operational claims; they do not relax the named HTTP/CLI/identical-invoice requirements.
+
+## Technical review and review scope
+
+Independent review: [behavior-source-review.md](behavior-source-review.md), 2026-12-08T21:36:22Z, exact source-description snapshot `125ce8d026ae94b73c1bcc04ee821591305f18d5`. All 15 rows and linked D-/DC- content were reread against the baseline. Zero material corrections; zero required local omissions. BV-N01 is a nonblocking wording note: “untouched”/“preserved” refer to record values; BEH-invoice-003/BEH-store-002/DC-json already explain whole-file rewrites. No substantive edit was required. BV-N02 is addressed by recording this review and updating its previously pending annotations. Neither is a repaired application defect or target-verifier result.
+
+Approval request covers all 15 current numbered/identified source behaviors, their four linked details, three shared data contracts and evidence/coverage qualifications. Choices: approve the descriptions; correct extraction; propose a behavior change; or discuss specific IDs. No human approval is recorded. Brief planning and implementation remain queued.
