@@ -1,0 +1,25 @@
+[
+  {"name":"money-boundaries","orders":[
+    {"id":"ORD-1001","status":"open","hold":false,"invoiced":false,"lines":[{"qty":3,"price":19.99}]},
+    {"id":"ORD-1002","status":"open","lines":[{"qty":1,"price":1000}]},
+    {"id":"ORD-1003","status":"open","lines":[{"qty":1,"price":1000.01}]},
+    {"id":"ORD-1004","status":"open","lines":[{"qty":1,"price":0.335},{"qty":1,"price":0.335}]},
+    {"id":"ORD-1005","status":"open","lines":[{"qty":1.5,"price":666.675}]},
+    {"id":"ORD-1006","status":"open","lines":[]}
+  ],"invoices":[],"repeats":2},
+  {"name":"eligibility-append","orders":[
+    {"id":"ORD-1","status":"closed","lines":[]},
+    {"id":"ORD-2","status":"open","hold":"yes","lines":[]},
+    {"id":"ORD-3","status":"open","invoiced":1,"lines":[]},
+    {"id":"ORD-4","status":"OPEN","lines":[]},
+    {"id":"ORD-5","status":"open","hold":0,"invoiced":"","lines":[{"qty":"2","price":"3.25","sku":"legacy"}]},
+    {"id":"ORD-6","status":"open","hold":false,"invoiced":false,"lines":[{"qty":-1,"price":2}]}
+  ],"invoices":[{"orderId":"ORD-5","subtotal":9,"tax":0.72,"total":9.72,"extra":"retain"}],"repeats":2},
+  {"name":"missing-stores","omitOrders":true,"omitInvoices":true},
+  {"name":"default-paths","defaultPaths":true,"orders":[{"id":"ORD-1","status":"open","lines":[]}],"invoices":[]},
+  {"name":"relative-overrides","relativeOverrides":true,"orders":[{"id":"ORD-1","status":"open","lines":[]}],"invoices":[]},
+  {"name":"corrupt-orders","corruptOrders":true,"invoices":[]},
+  {"name":"bad-line-before-save","orders":[{"id":"ORD-1","status":"open","lines":[]},{"id":"ORD-2","status":"open","lines":null}],"invoices":[]},
+  {"name":"second-save-failure","orders":[{"id":"ORD-1","status":"open","lines":[]}],"omitInvoices":true,"invoicesMissingParent":true},
+  {"name":"non-finite-legacy","orders":[{"id":"ORD-1","status":"open","lines":[{"qty":1,"price":"not-a-number"}]}],"invoices":[]}
+]
