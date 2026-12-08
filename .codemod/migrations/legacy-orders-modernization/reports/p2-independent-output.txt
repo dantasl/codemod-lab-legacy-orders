@@ -1,0 +1,761 @@
+START 2026-12-08T22:24:23Z
+4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c
+v22.23.2
+10.9.8
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 105.876833
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 84.939625
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 79.236375
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 73.384334
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 82.85075
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 69.753416
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 66.69975
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 399.095334
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 71.122875
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 70.655167
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 354.486791
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 70.848
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.464417
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 70.857917
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 105.385958
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 80.615083
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 17 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 67.721042
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 18 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 66.047584
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 19 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 62.910208
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 20 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 64.25625
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 21 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 34.419125
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 22 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.100834
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 23 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 41.096083
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 24 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 32.413375
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 25 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 34.288875
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 26 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.460666
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 27 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 31.985125
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 28 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.016333
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 29 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 42.786791
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 30 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.707625
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 31 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 36.723833
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 32 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 36.227916
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 33 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 32.693417
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 34 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.857959
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 35 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 34.306333
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 36 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 48.086875
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 37 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.533917
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 38 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 112.697
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 39 - hold and release require the API key
+  ---
+  duration_ms: 1.725791
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 40 - invoice job skips held orders until released
+  ---
+  duration_ms: 64.638917
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 41 - invoice totals match finance rules
+  ---
+  duration_ms: 0.451834
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 42 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.0075
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1838.777708
+Expected control: executing health-status regression rejected by baseline API comparison.
+Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+Expected control: executable 9% tax mutation rejected by exact-output comparison.
+Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+Expected control: cwd-relative default rejected by exact-output comparison.
+END 2026-12-08T22:24:27Z
+EXTRA START 2026-12-08T22:25:39Z
+TAP version 13
+# Subtest: independent generated-current ISO and persisted field order server.js
+ok 1 - independent generated-current ISO and persisted field order server.js
+  ---
+  duration_ms: 72.913042
+  type: 'test'
+  ...
+# Subtest: independent generated-current ISO and persisted field order dist/server.js
+ok 2 - independent generated-current ISO and persisted field order dist/server.js
+  ---
+  duration_ms: 67.493167
+  type: 'test'
+  ...
+# Subtest: independent 16-way root/compiled missing/empty direct/import/start/listen matrix
+ok 3 - independent 16-way root/compiled missing/empty direct/import/start/listen matrix
+  ---
+  duration_ms: 930.869542
+  type: 'test'
+  ...
+# Subtest: independent multibyte byte cap and finite/shape rejections preserve both stores
+ok 4 - independent multibyte byte cap and finite/shape rejections preserve both stores
+  ---
+  duration_ms: 79.6055
+  type: 'test'
+  ...
+# Subtest: independent load failure precedes syntax/validation and missing order precedes auth
+ok 5 - independent load failure precedes syntax/validation and missing order precedes auth
+  ---
+  duration_ms: 65.686416
+  type: 'test'
+  ...
+# Subtest: independent pure validator rejects nonfinite values without inspecting store
+ok 6 - independent pure validator rejects nonfinite values without inspecting store
+  ---
+  duration_ms: 0.468792
+  type: 'test'
+  ...
+# Subtest: actual isolated npm start custom port/key, missing/empty rejection and npm invoice without key
+ok 7 - actual isolated npm start custom port/key, missing/empty rejection and npm invoice without key
+  ---
+  duration_ms: 826.488291
+  type: 'test'
+  ...
+# Expected verifier control: valid old ISO returned201, current timestamp assertion rejected it.
+# Subtest: verifier control: fixed old but valid ISO executes creation then fails current-timestamp assertion; restored pass
+ok 8 - verifier control: fixed old but valid ISO executes creation then fails current-timestamp assertion; restored pass
+  ---
+  duration_ms: 151.22775
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2240.078542
+EXTRA END 2026-12-08T22:25:41Z
+CLEAN REBUILD START 2026-12-08T22:26:15Z
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+dist/server.js SHA256 10eae857ce8ff0e4b7080686d7e24d1d9b65f2572d4091db7d2273ddb86d74b7
+dist/validation.js SHA256 fa8eb6a5032e3210834854e37f88661efcf04ac02c3427c5b713df5cce148f7d
+dist/config.js SHA256 0eb7d886c6b06b7840f515e685179e45376be2f00c35bc59bc47918efd73dfb7
+dist/lib/store.js SHA256 198d6ece8289edf98f8c87df531ff64aa3d6738805f6414d00b4d11abe61b717
+dist/jobs/invoice.js SHA256 6fba84b664ffc41535a80cfea9a28704c355c7daa3c5e595f1e02cf21b84e22d
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 87.741542
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 79.640375
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 83.535291
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 71.973625
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 69.904292
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 67.795209
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 66.136917
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 374.405125
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 68.795625
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 69.225541
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 352.993041
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 68.312625
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.430667
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 68.957833
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 99.103375
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 78.361958
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 17 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 62.697208
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 18 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 62.19975
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 19 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 79.628625
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 20 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 63.903083
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 21 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 38.356291
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 22 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.38875
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 23 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 31.97425
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 24 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.931333
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 25 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 36.610916
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 26 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.2405
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 27 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 34.516458
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 28 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.069167
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 29 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 34.151917
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 30 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.807667
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 31 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 32.391125
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 32 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.863333
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 33 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 40.843958
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 34 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.353375
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 35 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 34.934917
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 36 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 32.635584
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 37 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.518541
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 38 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 110.33625
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 39 - hold and release require the API key
+  ---
+  duration_ms: 1.294
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 40 - invoice job skips held orders until released
+  ---
+  duration_ms: 79.269791
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 41 - invoice totals match finance rules
+  ---
+  duration_ms: 0.439042
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 42 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 6.168542
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1757.406333
+CLEAN REBUILD END 2026-12-08T22:26:18Z
+4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c
+916478805832642f379da67437a05df4c23d7e48
+cf8c12c86f44831469a400dd41be8076565fbf2b
+709f4eb4587973321bb9611f5d42880c1e0f6441
+8b536b689381b09965e54c6ec38573f096e267ff
+340cb18e630ca0a957380a133ce6dde6614b8be7
+91bd4d92acc4b6346edb3cd07cb899582612d2ac
+1f4e173783fbf14745723450e2a71a24f48bea95
+dd8b2d67ce5459a7789916dd6e0cfb05001ccbda
+59c03c29bbb676364913415cdd6aac4419e21420
+CLEANUP ASSERTION RUN START 2026-12-08T22:28:27Z
+TAP version 13
+# Subtest: independent generated-current ISO and persisted field order server.js
+ok 1 - independent generated-current ISO and persisted field order server.js
+  ---
+  duration_ms: 105.996708
+  type: 'test'
+  ...
+# Subtest: independent generated-current ISO and persisted field order dist/server.js
+ok 2 - independent generated-current ISO and persisted field order dist/server.js
+  ---
+  duration_ms: 74.920042
+  type: 'test'
+  ...
+# Subtest: independent 16-way root/compiled missing/empty direct/import/start/listen matrix
+ok 3 - independent 16-way root/compiled missing/empty direct/import/start/listen matrix
+  ---
+  duration_ms: 1049.567333
+  type: 'test'
+  ...
+# Subtest: independent multibyte byte cap and finite/shape rejections preserve both stores
+ok 4 - independent multibyte byte cap and finite/shape rejections preserve both stores
+  ---
+  duration_ms: 82.539958
+  type: 'test'
+  ...
+# Subtest: independent load failure precedes syntax/validation and missing order precedes auth
+ok 5 - independent load failure precedes syntax/validation and missing order precedes auth
+  ---
+  duration_ms: 75.037875
+  type: 'test'
+  ...
+# Subtest: independent pure validator rejects nonfinite values without inspecting store
+ok 6 - independent pure validator rejects nonfinite values without inspecting store
+  ---
+  duration_ms: 0.528416
+  type: 'test'
+  ...
+# Confirmed npm-start server listener closed after process-group cleanup.
+# Subtest: actual isolated npm start custom port/key, missing/empty rejection and npm invoice without key
+ok 7 - actual isolated npm start custom port/key, missing/empty rejection and npm invoice without key
+  ---
+  duration_ms: 898.438666
+  type: 'test'
+  ...
+# Expected verifier control: valid old ISO returned201, current timestamp assertion rejected it.
+# Subtest: verifier control: fixed old but valid ISO executes creation then fails current-timestamp assertion; restored pass
+ok 8 - verifier control: fixed old but valid ISO executes creation then fails current-timestamp assertion; restored pass
+  ---
+  duration_ms: 147.057125
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2483.853875
+CLEANUP ASSERTION RUN END 2026-12-08T22:28:30Z
+4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c
+
+SUPPLEMENTAL RUNTIME VISIBILITY QUERY AFTER R4
+Attempt: ps -axo pid,ppid,command filtered to disposable server runtime signatures.
+Result: zsh:1: operation not permitted: ps
+Classification: sandbox process-inventory visibility failure, not application/test failure. No retry needed: R4 independently asserted ECONNREFUSED on the actual configured server port after process-group cleanup.
+
+COMMAND BINDING
+Run1: npm run typecheck; npm run build; SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test; node scripts/probe-api-comparison.cjs; node scripts/probe-invoice-comparison.cjs
+Run2: CANDIDATE_ROOT=<candidate-root> node --test <temporary-root>/legacy-orders-p2-extra.cjs
+Run3: remove ignored dist only; npm run build; compare all five runtime compiled SHA256 to Run1; SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
+All actual application execution activated Node22 first; no source execution or capture scripts run.
+Candidate stayed4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c, clean tracked status before/after all runs.
+All behavioral/build commands passed. A later supplemental process-inventory query was sandbox-denied; preserved and classified above. Existing P1/P2 review failures remain in their separate original records.
+
+SHA256 INPUT/EXECUTED IDENTITIES
+package-lock.json 851fc054c356dfc1fed34054997c85e64cd58d881cf38f000a677eeb3dc5d485
+src/server.ts b3446cfcad7f633712cebe5c8486a7dcd3766feb4cddff8f90bace1a957e52aa
+src/validation.ts 7b44ff9e450bb06147f5383ab2d90049bba4e7b3df3342ac921766fd086c0724
+test/api-contract.test.cjs 86eee5cb9f3cd4b2bfaa34231a9062c11dff65ac4e816a2ca3c1084e426a432a
+test/invoice-pilot.test.cjs f104d61cbf5fbcf54ad5d27801f2c45c35377d5bc57c4737e9876a455841ca1f
+test/parity.test.js 91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b
+test/fixtures/api-baseline.json 292e505508ec104e69a1408beb5fe4c1d03e60cd315c00b981db0407bef10a10
+test/fixtures/invoice-baseline.json 96f6afe88fce5d6c5197dff44ded9f29c6bfafb380615a99a0c07b56837d312d
+test/fixtures/invoice-cases.json 7a42b1a15a87f932effe88bb8c233fbf6510e81265ae6f80e6a5ae4c670e451b
+support/api-scenarios.cjs c62289342084c135e75277864fba9380841f1ab3b34293c45354c5a8a2196a92
+support/invoice-scenarios.cjs b04371467092f2e494bd81ea3685e704e646838ed95d8cbca853a3be9cc96ed4
+public/admin.html 235621060f947f5e7f2c69cfb19b926bdb2174ec914b8b95697b71d1873eae26
+dist/server.js 10eae857ce8ff0e4b7080686d7e24d1d9b65f2572d4091db7d2273ddb86d74b7
+dist/validation.js fa8eb6a5032e3210834854e37f88661efcf04ac02c3427c5b713df5cce148f7d
+dist/config.js 0eb7d886c6b06b7840f515e685179e45376be2f00c35bc59bc47918efd73dfb7
+dist/lib/store.js 198d6ece8289edf98f8c87df531ff64aa3d6738805f6414d00b4d11abe61b717
+dist/jobs/invoice.js 6fba84b664ffc41535a80cfea9a28704c355c7daa3c5e595f1e02cf21b84e22d
+
+Run4: extra driver strengthened to assert ECONNREFUSED on actual server port after npm process-group shutdown; all8 check groups rerun successfully. Initial driver SHA25632c7a9a1385346250828ca1de2d029ed27c49df4ca52819a0b10c35fbf8c1452; change only adds listener-cleanup assertion.
+
+FINAL VERIFIER SCRIPT BEFORE PRIVACY REDACTION SHA256 173bc4374fa109df2200c652c2c2c61070c6a3e401e9a5461ccc1fc56da8910c
+
+VERIFIER EXTRA DRIVER SOURCE (privacy-sanitized display; replace temporary-root token for reproduction)
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),http=require('node:http'),net=require('node:net'),crypto=require('node:crypto');
+const root=process.env.CANDIDATE_ROOT;
+const {launch,observe}=require(path.join(root,'support/api-scenarios.cjs'));
+const {copyRuntime,cases}=require(path.join(root,'support/invoice-scenarios.cjs'));
+const oracle=require(path.join(root,'test/fixtures/invoice-baseline.json'));
+const fresh=()=>crypto.randomBytes(24).toString('hex');
+function copy(){const d=fs.mkdtempSync('<temporary-root>/p2-verifier-');copyRuntime(root,d);fs.copyFileSync(path.join(root,'server.js'),path.join(d,'server.js'));fs.copyFileSync(path.join(root,'package.json'),path.join(d,'package.json'));fs.cpSync(path.join(root,'public'),path.join(d,'public'),{recursive:true});fs.symlinkSync(path.join(root,'node_modules'),path.join(d,'node_modules'));return d;}
+function env(){const e={...process.env};delete e.API_KEY;delete e.ORDERS_DB;delete e.INVOICES_DB;return e;}
+async function timestamp(source,entry){const s=await launch(source,{key:fresh(),entry});try{const start=Date.now();const r=await s.request('POST','/orders',{customer:' Time ',lines:[]});const end=Date.now();a.equal(r.status,201);const o=JSON.parse(r.text);a.equal(new Date(o.createdAt).toISOString(),o.createdAt);a.ok(Date.parse(o.createdAt)>=start&&Date.parse(o.createdAt)<=end,'createdAt must be generated during current request');a.deepEqual(Object.keys(o),['id','customer','lines','status','hold','invoiced','createdAt']);a.equal(JSON.parse(fs.readFileSync(s.orders))[0].createdAt,o.createdAt);}finally{await s.close();}}
+for(const entry of ['server.js','dist/server.js'])test('independent generated-current ISO and persisted field order '+entry,()=>timestamp(root,entry));
+test('independent 16-way root/compiled missing/empty direct/import/start/listen matrix',()=>{const d=copy();try{let n=0;for(const entry of ['server.js','dist/server.js'])for(const key of [undefined,''])for(const mode of ['direct','import','start','listen']){const e=env();e.PORT='0';if(key!==undefined)e.API_KEY=key;const file=path.join(d,entry),args=mode==='direct'?[file]:['-e',`const s=require(${JSON.stringify(file)});${mode==='import'?'':mode==='start'?'s.start()':"s.listen(0,'127.0.0.1',()=>console.log('BOUND'))"}`];const r=cp.spawnSync(process.execPath,args,{env:e,encoding:'utf8',timeout:3000,cwd:d});a.equal(r.error,undefined);a.equal(r.status,mode==='import'?0:1);a.equal(r.stdout,'');a.equal(r.stderr,mode==='import'?'':'configuration error: API_KEY is required\n');n++;}a.equal(n,16);a.equal(fs.existsSync(path.join(d,'data')),false);}finally{fs.rmSync(d,{recursive:true,force:true});}});
+test('independent multibyte byte cap and finite/shape rejections preserve both stores',async()=>{const s=await launch(root,{key:fresh()});try{const orders=fs.readFileSync(s.orders),invoices=fs.readFileSync(s.invoices);const prefix='{"customer":"é","padding":"',suffix='"}';const body=prefix+'é'.repeat((1048576-Buffer.byteLength(prefix+suffix))/2)+suffix;a.equal(Buffer.byteLength(body),1048576);a.equal((await s.request('POST','/orders',body)).status,201);const saved=fs.readFileSync(s.orders);let r=await s.request('POST','/orders',body+' ');a.deepEqual(r,{status:413,type:'application/json',text:'{"error":"payload too large"}'});a.deepEqual(fs.readFileSync(s.orders),saved);for(const text of ['{"customer":"X","lines":[{"sku":"A","qty":1e309,"price":1}]}','{"customer":"X","lines":[{"sku":"A","qty":1,"price":1e309}]}','{"customer":"X","lines":[{"sku":"A","qty":1,"price":1e306},{"sku":"B","qty":1,"price":1e306}]}','{"customer":"X","lines":[{"sku":3,"qty":1,"price":0}]}']){r=await s.request('POST','/orders',text);a.equal(r.status,400);a.equal(r.text,'{"error":"invalid order"}');a.deepEqual(fs.readFileSync(s.orders),saved);}a.deepEqual(fs.readFileSync(s.invoices),invoices);a.equal(s.getStderr(),'');}finally{await s.close();}});
+test('independent load failure precedes syntax/validation and missing order precedes auth',async()=>{const s=await launch(root,{key:fresh(),ordersText:'{bad'});try{for(const body of ['{bad','null',JSON.stringify({customer:'ok'})]){const r=await s.request('POST','/orders',body);a.deepEqual(r,{status:500,type:'application/json',text:'{"error":"internal error"}'});a.equal(fs.readFileSync(s.orders,'utf8'),'{bad');}fs.writeFileSync(s.orders,'[]');a.deepEqual(await s.request('POST','/orders/missing/hold',undefined,fresh()),{status:404,type:'application/json',text:'{"error":"order not found"}'});}finally{await s.close();}});
+test('independent pure validator rejects nonfinite values without inspecting store',()=>{const {validateOrder}=require(path.join(root,'dist/validation.js'));const line=Object.freeze({sku:' A ',qty:.1,price:0,kept:{x:1}}),lines=Object.freeze([line]),v=Object.freeze({customer:' X ',lines});const before=JSON.stringify(v),r=validateOrder(v);a.equal(JSON.stringify(v),before);a.equal(r.lines,lines);a.equal(r.customer,' X ');for(const q of [NaN,Infinity,-Infinity,0,-1,'1'])a.equal(validateOrder({customer:'x',lines:[{sku:'x',qty:q,price:1}]}),null);for(const p of [NaN,Infinity,-Infinity,-1,'1'])a.equal(validateOrder({customer:'x',lines:[{sku:'x',qty:1,price:p}]}),null);});
+async function request(port,method,p,key,body){return new Promise((resolve,reject)=>{const q=http.request({host:'127.0.0.1',port,path:p,method,headers:key?{'x-api-key':key}:{}},r=>{let text='';r.on('data',x=>text+=x);r.on('end',()=>resolve({status:r.statusCode,text}));});q.on('error',reject);q.end(body);});}
+async function freePort(){const s=net.createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const port=s.address().port;await new Promise(r=>s.close(r));return port;}
+test('actual isolated npm start custom port/key, missing/empty rejection and npm invoice without key',async()=>{const d=copy();let child;try{const e=env();e.ORDERS_DB=path.join(d,'orders.json');e.INVOICES_DB=path.join(d,'invoices.json');const scenario=cases.find(c=>c.name==='money-boundaries');fs.writeFileSync(e.ORDERS_DB,JSON.stringify(scenario.orders,null,2));fs.writeFileSync(e.INVOICES_DB,JSON.stringify(scenario.invoices||[],null,2));const port=await freePort(),key=fresh();e.PORT=String(port);e.API_KEY=key;
+// Test-only network adapter limits the native socket host to loopback; candidate port, key and startup path stay intact.
+const preload=path.join(d,'loopback.cjs');fs.writeFileSync(preload,"const h=require('node:http');const f=h.Server.prototype.listen;h.Server.prototype.listen=function(p,...x){if(typeof x[0]==='function'||x.length===0)x.unshift('127.0.0.1');return f.call(this,p,...x)};\n");e.NODE_OPTIONS='--require '+preload;
+child=cp.spawn('npm',['start'],{cwd:d,env:e,detached:true,stdio:['ignore','pipe','pipe']});let stdout='',stderr='';child.stdout.on('data',x=>stdout+=x);child.stderr.on('data',x=>stderr+=x);await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('npm readiness timeout')),5000);child.stdout.on('data',()=>{if(stdout.includes('orders listening on '+port)){clearTimeout(timer);resolve();}});child.once('exit',()=>{clearTimeout(timer);reject(Error('npm exited early'));});});a.ok(stdout.endsWith('orders listening on '+port+'\n'));a.equal((await request(port,'POST','/health')).status,200);a.equal((await request(port,'POST','/orders/ORD-1001/hold',fresh())).status,401);a.equal((await request(port,'POST','/orders/ORD-1001/hold',key)).status,200);a.equal((await request(port,'POST','/orders/ORD-1001/release',key)).status,200);a.equal(stderr,'');a.equal(stdout.includes(key),false);process.kill(-child.pid,'SIGTERM');await new Promise(r=>child.once('exit',r));await new Promise((resolve,reject)=>{const sock=net.connect({host:'127.0.0.1',port});sock.once('connect',()=>{sock.destroy();reject(Error('server survived npm process-group cleanup'));});sock.once('error',error=>{try{a.equal(error.code,'ECONNREFUSED');resolve();}catch(e){reject(e);}});});console.log('Confirmed npm-start server listener closed after process-group cleanup.');child=null;delete e.API_KEY;
+for(let i=0;i<2;i++){const r=cp.spawnSync('npm',['run','invoice'],{cwd:d,env:e,encoding:'utf8',timeout:5000});a.equal(r.error,undefined);a.equal(r.status,0);a.equal(r.stderr,'');a.ok(r.stdout.endsWith(oracle.results['money-boundaries'][i].stdout));a.equal(fs.readFileSync(e.ORDERS_DB,'utf8'),oracle.results['money-boundaries'][i].orders);a.equal(fs.readFileSync(e.INVOICES_DB,'utf8'),oracle.results['money-boundaries'][i].invoices);}
+for(const keyValue of [undefined,'']){if(keyValue===undefined)delete e.API_KEY;else e.API_KEY=keyValue;const r=cp.spawnSync('npm',['start'],{cwd:d,env:e,encoding:'utf8',timeout:5000});a.equal(r.error,undefined);a.equal(r.status,1);a.equal(r.stderr,'configuration error: API_KEY is required\n');a.equal(r.stdout.includes('orders listening'),false);}
+}finally{if(child)process.kill(-child.pid,'SIGTERM');fs.rmSync(d,{recursive:true,force:true});}});
+test('verifier control: fixed old but valid ISO executes creation then fails current-timestamp assertion; restored pass',async()=>{const d=copy();try{const file=path.join(d,'dist/server.js'),original=fs.readFileSync(file,'utf8'),mutated=original.replace('new Date().toISOString()',"'2000-01-01T00:00:00.000Z'");a.notEqual(original,mutated);fs.writeFileSync(file,mutated);await a.rejects(timestamp(d,'dist/server.js'),e=>e.code==='ERR_ASSERTION'&&e.message.includes('createdAt must'));console.log('Expected verifier control: valid old ISO returned201, current timestamp assertion rejected it.');fs.writeFileSync(file,original);await timestamp(d,'dist/server.js');}finally{fs.rmSync(d,{recursive:true,force:true});}});
+
+REDACTION NOTES: local checkout prefix replaced with <candidate-root>; temporary prefix with <temporary-root>; user home prefix with <local-user>. No API-key values printed. Service/repository and Git IDs retained to bind evidence. No internal worker names or local plugin installation identifiers included. Original diagnostics/counts/UTC times/assertions unchanged.

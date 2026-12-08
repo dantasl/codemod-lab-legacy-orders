@@ -28,7 +28,7 @@ All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixtur
 
 Standing in-scope POC technical acceptance delegated to Codex; independent required checks remain. Implementation reviewer must not be its author; verifier is independent of implementation. Code integration: codemod/modernize; destination main for later cumulative review only, not merge. Authoritative records stay on the separate state branch.
 
-No coding branch for this record. Candidate, tests and report are undefined until execution; do not create empty phase/verification reports.
+No coding branch for this aggregate; executed candidate/report linked below.
 
 ## Result
 
@@ -37,4 +37,8 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 **Transformation report:** [P2 API/configuration report](../reports/phase-2-transformation.md).
 **Implementation acceptance checkpoint:** 2026-12-08T22:23:37+00:00 (UTC).
 
-Accepted WORK-029 integrates exact candidate4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c on codemod/modernize. One slice, no additional cross-slice code. Scoped implementation/integration obligations reconciled: Express5 API/sharedstore, V1–V5, both launchers/imports,42 full-target checks, preserved P1 oracle, controls, original harness/static/seed bytes and reviewed repairs. Aggregate acceptance is implementation-only; full phase exit pending independent WORK-030.
+Accepted WORK-029 integrates exact candidate4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c on codemod/modernize. One slice, no additional cross-slice code. Scoped implementation/integration obligations reconciled: Express5 API/sharedstore, V1–V5, both launchers/imports,42 full-target checks, preserved P1 oracle, controls, original harness/static/seed bytes and reviewed repairs. Aggregate acceptance is implementation-only; full phase exit complete after verified/accepted independent WORK-030; see phase report.
+
+## Phase exit
+
+- 2026-12-08T22:29:22+00:00 — Codex: Reconciled all required implementation and independent criteria against exact published4b921e6. P2 complete. This does not complete migration or start P3.

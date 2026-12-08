@@ -713,3 +713,344 @@ ok 26 - an invoiced order cannot be put on hold
 [Independent Phase1 verification report](../.codemod/migrations/legacy-orders-modernization/reports/phase-1-verification.md) and [full original independent output](../.codemod/migrations/legacy-orders-modernization/reports/p1-independent-output.txt) bind the exact accepted candidate, run times, actual counts, assertions and meaningful failing controls. The verifier did not author production code or tests and did not execute the source; its oracle is the recorded fixed-source observations plus approved contracts. Implementation-owned source comparison and independent target judgment are distinct evidence.
 
 Known source two-save/concurrency limitations are preserved, not repaired; tests exercise second-save failure on synthetic data rather than promising recovery. API hardcoded demo configuration/Jenkins remain later-phase issues. No external scheduler/Jenkins run, finance delivery, real-secret audit, production deployment, main merge or whole-migration verification is claimed. A full compiled API+job run and actual Actions results remain future work. No P2/P3 code or final verification was started by the P1 request.
+
+## Later iteration: Phase2 Express API, validation and configuration complete
+
+**Candidate:**4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c on published codemod/modernize and issue-029 branch. **Code parent:** independently verified P1 d709c019b9d725e0014a6a6bd8f72e8918e06df8. **Fixed source:**6068ea38722178b7ddae5ccffa89602c06ec437a. Both API and invoice job now run compiled target code; earlier no-dist/server/legacy-only statements are historical snapshots. WORK-028/029/030 are Done after scoped independent checks and standing acceptance. P3 and final verification remain unrun.
+
+| P2 event | Recorded time / evidence | Approval or output |
+| --- | --- | --- |
+| Implementation start |2026-12-08T22:11:25+00:00, WORK-029 |P2 request and standing technical authority; verified P1 gate |
+| Baseline HTTP capture |2026-12-08T19:12:29-03:00 commit time |db9400e,21 source HTTP steps captured before port; only generated timestamps normalized for fixture inputs |
+| Initial implementation |2026-12-08T19:16:56-03:00 commit time |79814b5, compiled API/job development run passed before review exposed gaps |
+| Independent initial review |2026-12-08T22:19:34Z |Two required security findings, synthetic Node22 probes |
+| Repairs |2026-12-08T19:19:28-03:00 and19:20:23-03:00 commit times |c6383a8 and4b921e6; guard all supported bind paths and reject asset symlinks |
+| Affected re-review |2026-12-08T22:21:30Z |Both findings resolved,16 startup probes plus static checks |
+| Integrated implementation acceptance |2026-12-08T22:23:37+00:00 |WORK-029/028; expected-parent fast-forward and remote sameSHA |
+| Independent phase execution |Original exact UTC run times in [P2 verification report](../.codemod/migrations/legacy-orders-modernization/reports/phase-2-verification.md) |Non-author fresh build/full-suite and independent challenges; no source execution |
+| Phase exit |2026-12-08T22:29:22+00:00 UTC |WORK-030 verified and standing-authorized acceptance; no new personal approval claimed |
+
+These are observed records/commit checkpoints. Active/idle timing coverage is incomplete; no elapsed-effort or completion-time estimate is inferred.
+
+### Actual Phase2 changed files and line counts
+
+Command: `git diff --numstat d709c019b9d725e0014a6a6bd8f72e8918e06df8 4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c`. Git text lines added/deleted include dependency lock metadata, fixtures and docs, not code-only LOC. This is the actual Phase2 code diff, excluding state-record/report edits.
+
+| File | Added | Deleted |
+| --- | ---: | ---: |
+| README.md | 14 | 8 |
+| config.js | 2 | 6 |
+| lib/store.js | 2 | 25 |
+| package-lock.json | 943 | 0 |
+| package.json | 4 | 0 |
+| scripts/capture-api-baseline.cjs | 16 | 0 |
+| scripts/probe-api-comparison.cjs | 23 | 0 |
+| server.js | 3 | 86 |
+| src/config.ts | 6 | 2 |
+| src/server.ts | 99 | 0 |
+| src/validation.ts | 27 | 0 |
+| support/api-scenarios.cjs | 77 | 0 |
+| test/api-contract.test.cjs | 118 | 0 |
+| test/fixtures/api-baseline.json | 116 | 0 |
+
+Invoice calculation/store implementation, job launcher, original test/parity.test.js, public/admin.html, tracked seed data and Jenkinsfile remain byte-identical to the P1 parent. Phase3 has no actual implementation diff/line counts yet.
+
+### Every Phase2 code-review finding and repair
+
+Exact initial [review](../.codemod/migrations/legacy-orders-modernization/reports/p2-code-review-initial.md) and [affected re-review](../.codemod/migrations/legacy-orders-modernization/reports/p2-code-rereview.md) are preserved; these are independent findings, not author claims.
+
+| ID / classification | Quoted original finding | Repair and current disposition |
+| --- | --- | --- |
+| P2-CR-01 / high, required |“Importing without listening must remain silent and allowed, but starting the exported server is still HTTP startup under V3.” Initial synthetic no-key imported listen served health200. |Central listen guard now rejects missing/empty key before every supported bind with exit1/no callback/value-free diagnostic; start delegates, imports stay silent. Repaired c6383a8/4b921e6; independent16 startup cases and re-review resolved. |
+| P2-CR-02 / high, required |“URL allowlisting alone does not establish V4's ‘only this tracked asset within public/’ boundary.” Initial file/directory symlinks served outside synthetic sentinel bytes200. |lstat rejects file/directory symlinks and wrong kinds; realpath identities checked before read; both rejected plain404/noMIME, normal HTML bytes preserved. Repaired c6383a8; independent re-review resolved. No adversarial local-writer race guarantee claimed. |
+
+The first sandboxed initial-review probe could not bind loopback (EPERM); its authorized retry reproduced the findings. This is a resolved reviewer environment attempt, not a third target defect. Public review copy omits an approximate duration; no timing estimate is inferred. The phase verifier found the normalized HTTP oracle alone could accept an old but syntactically valid timestamp. It added an independent current-time/persisted-time assertion and a disposable year2000 timestamp mutation: request201 still succeeded, the intended assertion failed, and restored bytes passed. This is a covered harness limitation/verification-strengthening observation, not a target defect or committed-code repair. All behavioral checks passed. One supplemental process-inventory query was sandbox-denied and preserved in the report/log; required server cleanup independently passed a closed-port ECONNREFUSED assertion. No outstanding required finding; full R1–R4 evidence is linked below.
+
+### Executed full target command and complete development output
+
+Node22.23.2/npm10.9.8; locked TypeScript5.9.3, Express5.3.0 and @types/express5.0.6. Typecheck/build exited0 before the run. Exact command from the candidate code checkout, with temporary-loopback permission:
+
+```bash
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
+```
+
+Unlike P1 this uses **both new commands**, satisfying the requested target invocation for the current candidate. The unchanged harness receives its isolated fixture key through its existing environment setup; runtime application code has no fallback. The suite's42 tests comprise16 API/policy checks,21 retained invoice/storage checks and5 original parity checks. All state is synthetic/temporary; no live finance job or configured repository seed writes.
+
+Full actual final development output:
+
+```text
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 93.610792
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 80.960208
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 84.305292
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 71.938375
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 80.614958
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 76.203708
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 78.3885
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 388.911
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 77.367458
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 86.073375
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 402.201041
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 79.833333
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.536958
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 76.487375
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 100.829625
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 75.924833
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 17 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 73.201208
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 18 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 84.121125
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 19 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 67.340083
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 20 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 63.314042
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 21 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 42.681625
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 22 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.23875
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 23 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 36.689125
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 24 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.446417
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 25 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 38.327625
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 26 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 41.198166
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 27 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 36.400542
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 28 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 48.297375
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 29 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 35.559583
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 30 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.775541
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 31 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 34.062542
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 32 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.950625
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 33 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 38.468583
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 34 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 32.139916
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 35 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 39.23075
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 36 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 37.426125
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 37 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.5915
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 38 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 112.453125
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 39 - hold and release require the API key
+  ---
+  duration_ms: 1.672625
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 40 - invoice job skips held orders until released
+  ---
+  duration_ms: 71.808083
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 41 - invoice totals match finance rules
+  ---
+  duration_ms: 0.3875
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 42 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.784291
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1913.539291
+```
+
+Six author-owned executing regression controls were rejected in disposable runtime copies: changed health status, weakened whitespace validation and the four retained invoice/stdout/path controls. These are expected assertion failures, not target failures or a substitute for independent verification.
+
+### Independent phase evidence and remaining work
+
+[Independent P2 verification](../.codemod/migrations/legacy-orders-modernization/reports/phase-2-verification.md) and [full original independent log](../.codemod/migrations/legacy-orders-modernization/reports/p2-independent-output.txt) preserve exact input/run identities, original attempts, actual counts and meaningful verifier-owned controls. Verifier did not author production code/tests or execute source. Captured source oracles are attributed historical inputs; current target output is not its own oracle. Coordinator accepts only this bounded phase under standing POC authority.
+
+The approved V1–V5 changes are now implemented; the source behavior catalog itself remains the approved description, not silently rewritten to match target. Existing invoice Number arithmetic, serialization and two-file partial-save/concurrency limitations remain. This phase does not claim production scheduler/finance continuity, exhaustive security, live-secret-store inspection or malicious concurrent filesystem-writer protection. Jenkins/hosted CI replacement and handover belong to P3; whole-target independent verification remains separate. No main merge, deployment or P3 execution occurred.

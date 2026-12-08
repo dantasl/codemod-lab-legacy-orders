@@ -5,14 +5,17 @@ code modernization with OpenAI Codex and the CodeMod plugin. It is a demo app: d
 
 ## Migration progress
 
-The modernization is tracked on [`codex/codemod/state/legacy-orders-modernization`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization). Each checkpoint is a separate commit so earlier iterations remain reviewable. The implementation branch is `codemod/modernize`; Phase1 code is published and later phases remain queued.
+The modernization is tracked on [`codex/codemod/state/legacy-orders-modernization`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization). Each checkpoint is a separate commit so earlier iterations remain reviewable. The implementation branch is `codemod/modernize`; Phases1–2 code is published; Phase3 and final verification remain queued.
 
 **Goal:** Node.js 22, TypeScript, Fastify or Express 5, input validation, secrets supplied outside code and CI, and GitHub Actions replacing Jenkins. Preserve the HTTP API and invoice-job CLI contracts and produce identical invoices.
 
-**Current status (2026-12-08):** Phase1 invoice/storage pilot is implemented and independently verified at code commit `d709c019b9d725e0014a6a6bd8f72e8918e06df8` on `codemod/modernize`. Strict TypeScript build and all26 mixed checks pass (legacy API + compiled invoice job; original five-test harness unchanged). Two assertion-quality review findings were repaired and re-reviewed. Phase2 Express API/validation/configuration, Phase3 Actions/handover and whole-target verification remain; this is not a completed migration. No production schedule or finance handoff is verified. No completion-time estimate is inferred.
+**Current status (2026-12-08):** Phases1 and2 are implemented and independently verified. Current code `4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c` on `codemod/modernize` includes Express5/TypeScript, approved input/body limits, external HTTP key configuration, safe errors and known-static-asset containment. All42 full compiled API+job checks pass, including the unchanged original five tests and invoice byte comparisons. Two Phase2 security findings were repaired/re-reviewed. Phase3 GitHub Actions/handover and whole-target verification remain; Jenkins is not yet replaced. No production continuity/deployment or whole-migration completion is claimed.
 
 - [Evidence-only lab report](docs/LAB-REPORT.md) — stage snapshots, behavior catalog, independent review and privacy correction
 - [Migration home](.codemod/migrations/legacy-orders-modernization/README.md)
+- [Current API/job code and run instructions](https://github.com/dantasl/codemod-lab-legacy-orders/blob/4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c/README.md#phase-2-api-and-invoice-service)
+- [Phase2 transformation report](.codemod/migrations/legacy-orders-modernization/reports/phase-2-transformation.md)
+- [Independent Phase2 verification](.codemod/migrations/legacy-orders-modernization/reports/phase-2-verification.md)
 - [Phase1 code and run instructions](https://github.com/dantasl/codemod-lab-legacy-orders/blob/d709c019b9d725e0014a6a6bd8f72e8918e06df8/README.md#phase-1-pilot)
 - [Phase1 transformation report](.codemod/migrations/legacy-orders-modernization/reports/phase-1-transformation.md)
 - [Independent Phase1 verification](.codemod/migrations/legacy-orders-modernization/reports/phase-1-verification.md)

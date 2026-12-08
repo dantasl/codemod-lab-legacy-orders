@@ -28,7 +28,7 @@ All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixtur
 
 Standing in-scope POC technical acceptance delegated to Codex; independent required checks remain. Implementation reviewer must not be its author; verifier is independent of implementation. Code integration: codemod/modernize; destination main for later cumulative review only, not merge. Authoritative records stay on the separate state branch.
 
-Proposed issue branch `codemod/issue-029-api` → immediate parent `codemod/modernize`, via direct integration after scoped tests/review and expected-parent verification. No branch/PR created by planning; exact tested/integrated SHA is pending.
+Proposed issue branch `codemod/issue-029-api` → immediate parent `codemod/modernize`, via direct integration after scoped tests/review and expected-parent verification. Planning created no branch; actual tested/integrated delivery is recorded below.
 
 ## Result
 

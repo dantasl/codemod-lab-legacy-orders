@@ -77,4 +77,6 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | Migration brief | [reports/migration-brief.md](reports/migration-brief.md) — Accepted under standing POC authorization |
 | P1 transformation | [reports/phase-1-transformation.md](reports/phase-1-transformation.md) — complete |
 | P1 independent verification | [reports/phase-1-verification.md](reports/phase-1-verification.md) — verified |
+| P2 transformation | [reports/phase-2-transformation.md](reports/phase-2-transformation.md) — complete |
+| P2 independent verification | [reports/phase-2-verification.md](reports/phase-2-verification.md) — verified |
 | Migration updates | updates.md |

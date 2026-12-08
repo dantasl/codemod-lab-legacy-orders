@@ -1,7 +1,7 @@
 # P2 — Express API, validation and configuration
 
 **Brief:** [Accepted brief](migration-brief.md), P2 at72190959ead133d561f417446c445a1ea0efc9ab. **Slice:** [WORK-029](../work/WORK-029.md). **Aggregate:** [WORK-028](../work/WORK-028.md). **Independent gate:** [WORK-030](../work/WORK-030.md).
-**Candidate:**4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c, published codemod/modernize and issue-029 branch; parent verified P1 d709c01. **Implementation:** accepted/transformed. **Phase exit:** pending independent verification.
+**Candidate:**4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c, published codemod/modernize and issue-029 branch; parent verified P1 d709c01. **Implementation:** accepted/transformed. **Phase exit:** complete after independent verification and standing-authorized acceptance.
 
 ## Scope and implementation evidence
 
@@ -13,7 +13,20 @@ C-01/C-03/C-04/C-05/C-07: Express5.3.0 compatibility adapter, strict TS validato
 
 ## Phase-exit reconciliation
 
-All implementation-owned criteria accepted. Independent WORK-030 must execute/judge exact integrated candidate, strengthen meaningful assertions and reconcile any required finding before phase exit. P3 remains blocked on that gate. Whole-migration final verification remains separate.
+All implementation-owned criteria accepted; [independent WORK-030](../work/WORK-030.md) is now [verified](phase-2-verification.md) on the same published candidate. Phase exit accepted at 2026-12-08T22:29:22+00:00 UTC. Whole-migration final verification remains separate.
+
+| Required P2 criterion | Current evidence / disposition |
+| --- | --- |
+| Express5/TS API with one shared store |Strict target build and candidate inspection; wrappers preserve public module/CLI paths |
+| Preserved HTTP and intentional V1–V5 |21 source-observed steps per root/compiled comparison plus explicit policy assertions; source descriptions remain unchanged |
+| Pure/no-write validation, finite guard,1MiB/abort handling |Target negative/boundary/purity/state assertions and independent challenge |
+| Required key on supported binds and silent imports |Missing/empty direct/start/listen cases repaired/re-reviewed, custom-key normal operation and independent execution |
+| Static known bytes/no symlink escape |Original HTML unchanged; positive/error/traversal/file+directory symlink checks; repaired independent finding |
+| Full target API→job and invoice regression |Original5-test parity bytes unchanged; all42 target checks pass, including21 invoice/store checks |
+| Independent review/verification |P2-CR-01/02 fixed and re-reviewed; independent phase report records current execution, meaningful controls and limits |
+| Integration/publication/fixtures |Expected-parent direct integration to4b921e6; seed/oracle/invoice arithmetic unchanged; only isolated synthetic runs |
+
+P3 CI/handover and final verification remain queued. Known concurrency/partial-save and external operations limits persist; no production readiness inferred.
 
 ## Try the migrated API and job
 

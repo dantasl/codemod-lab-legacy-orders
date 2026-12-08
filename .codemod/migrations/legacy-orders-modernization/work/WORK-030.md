@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-028](WORK-028.md) |
-| State | In Progress |
+| State | Done |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-028](WORK-028.md) |
@@ -28,12 +28,20 @@ All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixtur
 
 Standing in-scope POC technical acceptance delegated to Codex; independent required checks remain. Implementation reviewer must not be its author; verifier is independent of implementation. Code integration: codemod/modernize; destination main for later cumulative review only, not merge. Authoritative records stay on the separate state branch.
 
-No coding branch for this record. Candidate, tests and report are undefined until execution; do not create empty phase/verification reports.
+No coding branch for this verification record; exact executed candidate and substantive evidence are linked below.
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** verified
+
+**Report:** [Independent P2 verification](../reports/phase-2-verification.md).
+**Original output:** [Independent run log](../reports/p2-independent-output.txt).
+**Exact candidate:**4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c, published on codemod/modernize. Verifier p2_phase_verifier authored neither implementation nor tests. Read and executed target against approved obligations and saved source oracles, without source execution/golden regeneration. Report/log bind actual runtime, commands, times, counts, controls and restoration. Coordinator read originals, verified publication and accepted scoped result under standing technical delegation.
+
+**Acceptance checkpoint:** 2026-12-08T22:29:22+00:00 UTC. P2 full phase exit satisfied; P3 gate resolves, no P3/final work started. No live scheduler/finance/deployment/main-merge claim.
 
 ## Activity
 
 - 2026-12-08T22:23:37+00:00 — Codex: Accepted implementation aggregate Done; assigned exact published4b921e6 for separate independent phase execution. No source execution/fixture regeneration or whole-migration result implied.
+
+- 2026-12-08T22:29:22+00:00 — Codex: Saved/read independent phase evidence, accepted under standing authorization; WORK-030 Done.
