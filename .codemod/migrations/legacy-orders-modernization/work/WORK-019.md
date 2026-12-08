@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md) |
-| State | In Progress |
+| State | Done |
 | Assignee | Codex |
 | User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md) |
@@ -44,7 +44,7 @@ Research reusable conventions for Node.js 22, TypeScript, allowed framework, val
 **Guidance:** [Target-stack guidance](../reports/target-stack-guidance.md).
 **Research checkpoint:** 2026-12-08T21:49:15+00:00 (UTC).
 
-Explicit delegated direction: Express5, strict TypeScript5.9 with compiled CommonJS-compatible entrypoints, typed runtime validation, unchanged financial arithmetic and JSON model, external API-key configuration, Node22 Actions with effective check gates. Official references/date/applicability and researched-vs-executed limits are in the guidance. No code install/build/trial occurred. Independent technical review is pending; this child is not Done.
+Explicit delegated direction: Express5, strict TypeScript5.9 with compiled CommonJS-compatible entrypoints, typed runtime validation, unchanged financial arithmetic and JSON model, external API-key configuration, Node22 Actions with effective check gates. Official references/date/applicability and researched-vs-executed limits are in the guidance. No code install/build/trial occurred. Independent reviewer assessed the saved guidance at e6056f7; review is recorded on WORK-024. No blocking material issue; scoped clarifications are in the proposal/guidance. Technical child is Done under explicit standing delegation; no target execution is claimed.
 
 ## Activity
 

@@ -42,7 +42,7 @@ Completion records reviewed readiness and does not authorize implementation.
 
 ## Migration
 
-Implement only the accepted brief. No execution issues exist until brief planning prepares them.
+Implementation breakdown is queued under the [migration brief](reports/migration-brief.md): P1 [WORK-025](work/WORK-025.md), P2 [WORK-028](work/WORK-028.md), P3 [WORK-031](work/WORK-031.md), each with one implementation slice and a separate independent verification record. No implementation has started.
 
 ### Completion criteria
 
@@ -73,4 +73,6 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | Migration assessment | [reports/migration-assessment.md](reports/migration-assessment.md) — Accepted |
 | Source behaviors | [reports/migration-behaviors.md](reports/migration-behaviors.md) — Awaiting requester approval |
 | Behavior technical review | [reports/behavior-source-review.md](reports/behavior-source-review.md) |
+| Target-stack guidance | [reports/target-stack-guidance.md](reports/target-stack-guidance.md) |
+| Migration brief | [reports/migration-brief.md](reports/migration-brief.md) |
 | Migration updates | updates.md |

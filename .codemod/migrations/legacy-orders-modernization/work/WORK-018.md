@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-019 — Define target-stack guidance](WORK-019.md); [WORK-024 — Review target design](WORK-024.md); [WORK-011 — Assess migration — System — Migration](WORK-011.md); [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md) |
 
 **Procedure:** codemod:brief — skills/brief/SKILL.md and skills/brief/references/records.md
@@ -40,3 +40,7 @@ Synthesize accepted intent, reviewed assessment and approved behaviors into phas
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T21:52:59+00:00 — Codex: Guidance and independent design review complete; catalog explicitly approved. Started synthesis and full implementation backlog under standing POC authorization.

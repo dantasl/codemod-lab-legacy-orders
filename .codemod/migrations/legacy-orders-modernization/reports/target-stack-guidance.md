@@ -1,7 +1,7 @@
 # System — Target-stack guidance
 
 **Intent:** [Accepted intent](migration-intent.md). **Owner:** [WORK-019](../work/WORK-019.md).
-**Research date:** 2026-12-08. **Status:** Concrete guidance, independent technical review pending. No package install, code, build or tool trial performed by this planning work.
+**Research date:** 2026-12-08. **Status:** Independently reviewed; technical guidance complete under delegated authority. No package install, code, build or tool trial performed by this planning work.
 
 ## Applicability and authority
 
@@ -38,4 +38,4 @@ Agent-led port with reviewed diffs is proposed for the five small CommonJS files
 
 ## Review and setup implications
 
-Guidance is reusable within the accepted behaviors and brief, not authority to change their meaning. Registry access, exact dependency patches/lockfile, compiler/CommonJS output and Action SHAs require execution evidence later. No production scheduler/secret store is assumed. No reusable implementation lesson exists yet. WORK-019 completion requires independent review under delegated authority; final brief/breakdown is subject to the requester's standing in-scope POC authorization after concrete review.
+Guidance is reusable within the accepted behaviors and brief, not authority to change their meaning. Registry access, exact dependency patches/lockfile, compiler/CommonJS output and Action SHAs require execution evidence later. No production scheduler/secret store is assumed. No reusable implementation lesson exists yet. WORK-019 independent review is recorded on WORK-024 and completion is delegated; final brief/breakdown is subject to the requester's standing in-scope POC authorization after concrete review.

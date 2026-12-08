@@ -1,6 +1,6 @@
 # Target design proposal — repository-local POC
 
-**Status:** Proposed approach for independent review, not an approved implementation or phase plan. Owner WORK-024; inputs accepted intent/assessment/catalog and target guidance. Source baseline unchanged.
+**Status:** Independently reviewed target approach; its in-scope decisions are incorporated in the brief. No implementation has run. Owner WORK-024; inputs accepted intent/assessment/catalog and target guidance. Source baseline unchanged.
 
 ## Boundaries and delivery
 
@@ -30,3 +30,7 @@ P2 consumes independently verified P1. Port API to Express5/TS, keep both normal
 P3 consumes independently verified P2. Replace CI with Node22 build/typecheck/parity/comparison/configuration checks, lock and action pins, docs/run instructions. Capture complete target output and exact candidate. Final whole-migration verification independently checks all required behaviors and intentional deltas on one integrated SHA; phase success alone is insufficient.
 
 Any difference in normal HTTP/CLI or invoice bytes outside explicit deltas blocks acceptance and must be repaired or taken to the owning decision stage. Unavailable external production evidence is reported, never converted into a passing claim.
+
+## Review clarifications
+
+Independent review on WORK-024 found no material blocker. Finite-arithmetic validation is pure and causes no write; it applies only to newly created API input, not a new filter on persisted legacy orders. The job retains observed legacy calculation/eligibility/failure semantics for stored data. Implementation must test original and compiled launchers, imports, default/override data locations, and avoid a job API_KEY dependency. These clarify the proposal rather than changing its boundaries.
