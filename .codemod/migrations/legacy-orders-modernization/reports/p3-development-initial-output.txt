@@ -1,0 +1,21 @@
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+test/ci-policy.test.cjs: literal API credential
+[failed] repository policy

@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-031](WORK-031.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-031](WORK-031.md) |
@@ -33,3 +33,7 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+2026-12-08T22:40:15+00:00 — Codex: Implementation accepted on exact79842b32894a9d66cbabcce49d7524c262acad09. Separate task-only non-author verifier assigned; inspect originals/hosted execution, clean install, failure propagation and meaningful isolated controls. Final whole-target verification remains outside this assignment.

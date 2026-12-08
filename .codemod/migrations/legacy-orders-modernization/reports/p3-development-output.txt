@@ -1,0 +1,321 @@
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+[check] target tests
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 92.956584
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 82.763833
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 81.953875
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 72.318709
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 79.9695
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 78.341791
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 80.537292
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 382.2425
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 73.546292
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 81.083167
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 368.807917
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 67.16475
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.436917
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 69.485167
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 106.202458
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 75.762375
+  type: 'test'
+  ...
+# Subtest: CI pipeline stops on each failed stage instead of masking failures
+ok 17 - CI pipeline stops on each failed stage instead of masking failures
+  ---
+  duration_ms: 2.396416
+  type: 'test'
+  ...
+# Subtest: CI pipeline fails closed on spawn error, signal and missing result
+ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+  ---
+  duration_ms: 1.136375
+  type: 'test'
+  ...
+# Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+  ---
+  duration_ms: 0.283375
+  type: 'test'
+  ...
+# Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+  ---
+  duration_ms: 0.760875
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 21 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 67.242917
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 22 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 65.975125
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 23 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 64.108458
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 24 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 62.717916
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 25 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 31.17575
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 26 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.349083
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 27 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 37.1225
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 28 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.014542
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 29 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 45.890667
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 30 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 39.097667
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 31 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 46.153084
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 32 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.45575
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 33 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 39.470042
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 34 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 30.9285
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 35 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 34.408833
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 36 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 43.209625
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 37 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 35.138875
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 38 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.179375
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 31.083917
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 29.687458
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 41 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.539167
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 42 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 114.18375
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 43 - hold and release require the API key
+  ---
+  duration_ms: 1.232083
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 44 - invoice job skips held orders until released
+  ---
+  duration_ms: 74.120458
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 45 - invoice totals match finance rules
+  ---
+  duration_ms: 0.472125
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 46 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.746708
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1850.037167
+[check] API assertion controls
+Expected control: executing health-status regression rejected by baseline API comparison.
+Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+[check] invoice assertion controls
+Expected control: executable 9% tax mutation rejected by exact-output comparison.
+Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+Expected control: cwd-relative default rejected by exact-output comparison.
+All required check stages passed. No deployment performed.

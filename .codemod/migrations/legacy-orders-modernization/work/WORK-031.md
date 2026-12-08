@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | None |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-030](WORK-030.md); [WORK-032](WORK-032.md) |
@@ -32,4 +32,8 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** transformed
+
+## Accepted implementation
+
+2026-12-08T22:40:15+00:00 — Codex: Accepted exact integrated/published79842b32894a9d66cbabcce49d7524c262acad09 under standing POC technical delegation. Independent [code review](../reports/p3-code-review.md) found no blocking findings;46 local tests and six executing controls pass. Hosted issue-branch [run48178611868](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48178611868) completed success on the same SHA. [Phase report](../reports/phase-3-transformation.md) preserves original development failure and limitations. Direct integration verified expected parent4b921e6 and remote readback79842b3; issue branch codemod/issue-032-ci-handover → codemod/modernize. No issue PR under accepted direct integration. Aggregate implementation accepted; full phase exit awaits independent WORK-033. Work estimate Unknown; active time not measured.
