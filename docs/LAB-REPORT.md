@@ -1,6 +1,6 @@
 # CodeMod lab report — legacy-orders
 
-Latest iteration: [Whole-target verification](#whole-target-verification-iteration) records the current candidate; earlier sections remain dated historical snapshots.
+Latest iteration: [Run closeout](#run-closeout) records final readiness and workflow reconciliation; earlier sections remain dated historical snapshots.
 
 ## Evidence boundary
 
@@ -1867,3 +1867,20 @@ Whole-target conformance is distinct from exhaustive source parity or live finan
 ## Later repository presentation update
 
 2026-12-08T23:28:04+00:00 — Requester asked for updated GitHub descriptions/topics and a main README explaining the preserved unmerged stages, then explicitly confirmed main updates. Main881ab0dad753ff06908f9a5809d7dea991b96d01 changes README only (68 added/23 deleted); target84861e63d7946ecbf3411920c48a148e60bf5f8d changes README only over verified840ce04 (58 added/38 deleted). Both contain identical branch/evidence/quickstart guide. The original source remains6068ea38722178b7ddae5ccffa89602c06ec437a; application migration remains unmerged. No new implementation phase or58-group independent rerun is claimed. Hosted push48186661187 on84861e6 passes46 committed tests and six controls; [run/log evidence](../.codemod/migrations/legacy-orders-modernization/reports/presentation-run.json) recorded separately from final verification. Static validation found23 existing repository ref/file/compare links, no private path identifiers, identical guide bytes, and a clean main/target merge tree equal to target. GitHub description, report homepage and10 topics updated; rendered public page inspected using computer use. Initial direct-publication approval rejection was resolved by requester's explicit main authorization. Current README clarifies phase branches are already incorporated into the cumulative target, and records branch is evidence rather than runnable target. Native migration lifecycle/technical outcomes unchanged.
+
+## Run closeout
+
+2026-12-08T23:35:27+00:00 — Explicit user instruction: reconcile remaining preflight/CodeMod records and close this run, keeping PR#1 unmerged and preserving phase branches. Native migration lifecycle now **Completed**, accepted repository-local POC scope only. Complete inventory34 records:34 Done,0 unfinished,0 pending human action. No new behavior approval, contract change or broader production claim.
+
+| Closeout item | Recorded result/time | Owner/evidence |
+| --- | --- | --- |
+| Workflow access refresh | passed2026-12-08T23:32:05Z; current skill/provider/store/API access and substantive record write/readback | WORK-003 |
+| Deferred toolchain resolution | Node22.23.2/npm10.9.8, fresh exact84861e6 install/typecheck/build/module probe;23:32:09.037–23:32:12.095Z, all commands exit0 | WORK-007 Done; [complete readiness output](../.codemod/migrations/legacy-orders-modernization/reports/closeout-readiness-output.txt) |
+| Eight-check parent reconciliation |7 passed/1 not applicable, no required deferred/blocked/unrun part; accepted2026-12-08T23:33:55+00:00 | WORK-002 Done; historical failed/deferred statements retained under historical headings |
+| Stale acceptance/status fields | Cleared WORK-001 User required marker, reconciled WORK-016 approval prose and current environment summary with existing saved approvals/results | Existing requester acceptance/standing delegation; catalog/brief bytes unchanged |
+| Completion decision | All current accepted intent/brief criteria reconciled;34/34 native Done and dependency endpoints resolved; Completed 2026-12-08T23:35:27+00:00 | [Existing final report — workflow closeout](../.codemod/migrations/legacy-orders-modernization/reports/target-verification.md#workflow-closeout-reconciliation), no separate completion report |
+| Preservation | PR#1 state open/merged:false/ready; main881ab0d/target84861e6 and phase d709c01/4b921e6/79842b3 unchanged | [Read-only repository state](../.codemod/migrations/legacy-orders-modernization/reports/closeout-repository-state.json) |
+
+Fresh readiness commands: Node/npm version checks, `npm ci --ignore-scripts`, `npm run typecheck`, `npm run build`, and a direct module probe asserting Node22/TS5.9.3/Express5.3.0, invoiceFor1000.33→950.31/76.03/1026.34 and exported HTTP listen/start functions. No HTTP listener or invoice run started. All writes confined to disposable build scratch and these Git records. Source5/5 execution and final58-group campaign were reused from their actual recorded runs on fixed6068ea3 and verified840ce04, not repeated or relabeled; current84861e6 differs only in README. No CI/security scan or external review was triggered for readiness closeout; prior current-target CI is attributed separately. Event times are recorded boundaries, not an effort/cost estimate.
+
+The original operational limits remain: production scheduler/finance receipt/secret stores and stronger crash/concurrent-writer guarantees are not established; external cached-history removal remains unverified. Those are outside accepted repository-local scope and do not become false passing external checks. Completing the run does not merge PR#1, remove a phase branch, deploy or change a production schedule.

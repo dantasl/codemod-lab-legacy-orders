@@ -1,0 +1,39 @@
+Readiness-only probe, not a repeat of independent whole-target verification.
+Candidate 84861e63d7946ecbf3411920c48a148e60bf5f8d
+
+UTC 2026-12-08T23:32:09.037+00:00 COMMAND node --version
+v22.23.2
+EXIT 0 UTC 2026-12-08T23:32:09.084+00:00
+
+UTC 2026-12-08T23:32:09.084+00:00 COMMAND npm --version
+10.9.8
+EXIT 0 UTC 2026-12-08T23:32:09.226+00:00
+
+UTC 2026-12-08T23:32:09.226+00:00 COMMAND npm ci --ignore-scripts
+
+added 77 packages, and audited 78 packages in 580ms
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+EXIT 0 UTC 2026-12-08T23:32:09.866+00:00
+
+UTC 2026-12-08T23:32:09.866+00:00 COMMAND npm run typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+EXIT 0 UTC 2026-12-08T23:32:11.084+00:00
+
+UTC 2026-12-08T23:32:11.084+00:00 COMMAND npm run build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+EXIT 0 UTC 2026-12-08T23:32:12.035+00:00
+
+UTC 2026-12-08T23:32:12.035+00:00 COMMAND node -e [documented readiness assertions]
+Compiler, Express runtime, invoice module and side-effect-free HTTP import readiness probe passed; no server/job started.
+EXIT 0 UTC 2026-12-08T23:32:12.095+00:00
+Only README.md differs from independently verified snapshot840ce04. Original source6068ea3 and independent final outputs are reused under their actual timestamps, not rerun.

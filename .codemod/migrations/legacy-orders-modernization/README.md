@@ -2,6 +2,8 @@
 
 Modernize the legacy-orders Node.js order service while preserving the HTTP API and invoice-job CLI contracts and producing identical invoices.
 
+**Run closed — 2026-12-08T23:35:27+00:00.** Accepted repository-local scope is Completed:34/34 work records Done, preflight reconciled, whole-target verification accepted and documentation/handover complete. [Workflow closeout reconciliation](reports/target-verification.md#workflow-closeout-reconciliation). PR#1 remains open/unmerged; all phase branches are retained.
+
 ## Tracking configuration
 
 | Field | Value |
@@ -15,7 +17,7 @@ Modernize the legacy-orders Node.js order service while preserving the HTTP API 
 | Report store | reports/ |
 | Work mappings | Backlog; In Progress; In Review; Done (accepted); Canceled (not accepted) |
 | Human action | User required: Yes on unfinished work |
-| Lifecycle | In Progress |
+| Lifecycle | Completed |
 
 ## Migration readiness
 
@@ -36,13 +38,13 @@ Modernize the legacy-orders Node.js order service while preserving the HTTP API 
 - Source graph records exact baseline/boundary, relationships and coverage limits.
 - Assessment investigations and synthesis are reviewed with recommendations and open decisions explicit.
 - Behavior catalog is source-backed, coverage-reconciled and explicitly approved by the requester.
-- Requester accepts the brief and prepared Migration breakdown with phases, criteria, evidence, validation, assumptions and entry conditions explicit. Implementation remains queued.
+- Requester accepts the brief and prepared Migration breakdown with phases, criteria, evidence, validation, assumptions and entry conditions explicit. The accepted implementation breakdown has since been executed; see the Migration section.
 
 Completion records reviewed readiness and does not authorize implementation.
 
 ## Migration
 
-Implementation breakdown is tracked under the [migration brief](reports/migration-brief.md): P1 [WORK-025](work/WORK-025.md), P2 [WORK-028](work/WORK-028.md), P3 [WORK-031](work/WORK-031.md), each with one implementation slice and a separate independent verification record. All three implementation phases are integrated; independently verified snapshot840ce044c0fda0b171820d13c7c27fa76859158f is followed by README-only presentation commit84861e63d7946ecbf3411920c48a148e60bf5f8d. No runtime/test/fixture/workflow changes. P1/P2/P3 independent phase checks are complete. Whole-target verification is verified/accepted; cumulative PR#1 is ready for review, not merged. Migration lifecycle remains In Progress pending separately owned reconciliation; verification is not merge authorization.
+Implementation breakdown is tracked under the [migration brief](reports/migration-brief.md): P1 [WORK-025](work/WORK-025.md), P2 [WORK-028](work/WORK-028.md), P3 [WORK-031](work/WORK-031.md), each with one implementation slice and a separate independent verification record. All three implementation phases are integrated; independently verified snapshot840ce044c0fda0b171820d13c7c27fa76859158f is followed by README-only presentation commit84861e63d7946ecbf3411920c48a148e60bf5f8d. No runtime/test/fixture/workflow changes. P1/P2/P3 independent phase checks are complete. Whole-target verification is verified/accepted; cumulative PR#1 is ready for review, not merged. Migration lifecycle is Completed after the explicit requested closeout and complete34-record reconciliation; PR#1 stays unmerged and phase branches are preserved. Completion is not merge/deploy authorization.
 
 ### Completion criteria
 
@@ -88,3 +90,4 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | Whole-target final report | [reports/target-verification.md](reports/target-verification.md) — verified/accepted |
 | Synthesis review | [reports/final-synthesis-review.md](reports/final-synthesis-review.md) — no blockers |
 | Repository presentation | [Main guide and branch map](https://github.com/dantasl/codemod-lab-legacy-orders#branch-guide) — main881ab0d, target84861e6; documentation only |
+| Run closeout | [Existing final report — workflow reconciliation](reports/target-verification.md#workflow-closeout-reconciliation) — Completed;34/34 Done |

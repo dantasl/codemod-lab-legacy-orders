@@ -1,8 +1,10 @@
 # System — Migration execution environment
 
-Current execution choices and observed setup for the legacy-orders modernization.
+Current execution context with dated intake observations preserved below.
 
-**Tracking context:** Git provider; migration home at .codemod/migrations/legacy-orders-modernization/README.md on codex/codemod/state/legacy-orders-modernization; report store is the reports/ directory in that repository and branch. Records are local only.
+**Closeout context (2026-12-08T23:33:55+00:00):** Local Git-provider run; current target84861e6, independently verified runtime snapshot840ce04, source6068ea3. Node22.23.2/npm10.9.8, TypeScript5.9.3 and Express5.3.0 are proven by fresh isolated readiness checks and separately attributed final verification. [Current readiness](../work/WORK-007.md). No deferred target capability remains. No persistent default-PATH change, cloud setup, production scheduler or deployment was required. Installation paths/package identifiers stay omitted. Statements below describe intake/follow-up observations at their original times.
+
+**Tracking context:** Git provider; migration home at .codemod/migrations/legacy-orders-modernization/README.md on codex/codemod/state/legacy-orders-modernization; report store is the reports/ directory in that repository and branch. Verified checkpoint publication to the bound remote state branch is authorized and in use; original local-only intake state is historical.
 
 **Execution mode:** Local.
 
