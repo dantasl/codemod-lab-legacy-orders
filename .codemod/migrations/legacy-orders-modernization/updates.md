@@ -35,3 +35,7 @@ Requester authorized continuing assessment after the evidence-only lab report. W
 ## 2026-12-08T21:26:59+00:00 — Investigations accepted; assessment synthesis ready
 
 The requester explicitly accepted WORK-012–015; their states are Done and their limited findings remain unrepaired. Acceptance and synthesis start are recorded in 1f2cd95. [WORK-011](work/WORK-011.md) now links the substantive [assessment synthesis](reports/migration-assessment.md), ready for requester review. It connects journeys to components/flows, consolidates shared risks, and recommends contract-led planning with invoice comparison first. No behavior catalog, brief, target candidate, source change or new execution result was produced. The lab report and root README reflect this checkpoint. Synthesis acceptance is the next human action; downstream work stays queued.
+
+## 2026-12-08 — Public-record privacy correction
+
+Requester identified local filesystem paths and package-version details in public records and explicitly authorized rewriting the CodeMod branch history. Current text replaces them with redaction markers. Sanitized history retains original source baseline, checkpoint order, author/commit times, observed behavior and test results; checkpoint IDs change. Old GitHub cached views may require a separate removal request. Future records use repository-relative source paths and omit machine/package installation details.
