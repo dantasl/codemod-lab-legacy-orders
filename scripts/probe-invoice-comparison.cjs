@@ -25,4 +25,23 @@ try {
   assert.equal(noisy[0].exit, 0, 'stderr control must execute successfully');
   assert.throws(() => assert.deepStrictEqual(noisy, expected.results[cases[0].name]), assert.AssertionError);
   console.log('Expected control: successful CLI stderr mutation rejected by exact-output comparison.');
+  // Restore the diagnostic mutation before exercising independent path regressions.
+  fs.copyFileSync(path.join(__dirname, '../jobs/invoice.js'), launcher);
+  const storeFile = path.join(dir, 'dist/lib/store.js');
+  const storeSource = fs.readFileSync(storeFile, 'utf8');
+  const ignoreOverride = storeSource.replace('process.env.ORDERS_DB || ', '');
+  assert.notEqual(ignoreOverride, storeSource);
+  fs.writeFileSync(storeFile, ignoreOverride);
+  const wrongOverride = runCase(dir, cases[0]);
+  assert.equal(wrongOverride[0].exit, 0);
+  assert.throws(() => assert.deepStrictEqual(wrongOverride, expected.results[cases[0].name]), assert.AssertionError);
+  console.log('Expected control: ignored ORDERS_DB override rejected by exact-output comparison.');
+  const wrongDefault = storeSource.replace("path.join(__dirname, '..', '..', 'data', 'orders.json')", "path.join(process.cwd(), 'data', 'orders.json')");
+  assert.notEqual(wrongDefault, storeSource);
+  fs.writeFileSync(storeFile, wrongDefault);
+  const defaultCase = cases.find(c => c.defaultPaths);
+  const wrongCwd = runCase(dir, defaultCase);
+  assert.equal(wrongCwd[0].exit, 0);
+  assert.throws(() => assert.deepStrictEqual(wrongCwd, expected.results[defaultCase.name]), assert.AssertionError);
+  console.log('Expected control: cwd-relative default rejected by exact-output comparison.');
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }
