@@ -1,0 +1,116 @@
+{
+  "baseline": "6068ea38722178b7ddae5ccffa89602c06ec437a",
+  "runtime": "v22.23.2",
+  "result": {
+    "responses": [
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "{\"ok\":true,\"version\":\"1.4.2\"}"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "{\"ok\":true,\"version\":\"1.4.2\"}"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": ""
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"not found\"}"
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"not found\"}"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "[]"
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"order not found\"}"
+      },
+      {
+        "status": 201,
+        "type": "application/json",
+        "text": "{\"id\":\"ORD-1001\",\"customer\":\" Acme \",\"lines\":[{\"sku\":\"A\",\"qty\":1.5,\"price\":3.25,\"extra\":\"retain\"}],\"status\":\"open\",\"hold\":false,\"invoiced\":false,\"createdAt\":\"<generated ISO timestamp>\"}"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "{\"id\":\"ORD-1001\",\"customer\":\" Acme \",\"lines\":[{\"sku\":\"A\",\"qty\":1.5,\"price\":3.25,\"extra\":\"retain\"}],\"status\":\"open\",\"hold\":false,\"invoiced\":false,\"createdAt\":\"<generated ISO timestamp>\"}"
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"order not found\"}"
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"order not found\"}"
+      },
+      {
+        "status": 401,
+        "type": "application/json",
+        "text": "{\"error\":\"unauthorized\"}"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "{\"id\":\"ORD-1001\",\"customer\":\" Acme \",\"lines\":[{\"sku\":\"A\",\"qty\":1.5,\"price\":3.25,\"extra\":\"retain\"}],\"status\":\"open\",\"hold\":true,\"invoiced\":false,\"createdAt\":\"<generated ISO timestamp>\"}"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "{\"id\":\"ORD-1001\",\"customer\":\" Acme \",\"lines\":[{\"sku\":\"A\",\"qty\":1.5,\"price\":3.25,\"extra\":\"retain\"}],\"status\":\"open\",\"hold\":true,\"invoiced\":false,\"createdAt\":\"<generated ISO timestamp>\"}"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "{\"id\":\"ORD-1001\",\"customer\":\" Acme \",\"lines\":[{\"sku\":\"A\",\"qty\":1.5,\"price\":3.25,\"extra\":\"retain\"}],\"status\":\"open\",\"hold\":false,\"invoiced\":false,\"createdAt\":\"<generated ISO timestamp>\"}"
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"not found\"}"
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"not found\"}"
+      },
+      {
+        "status": 404,
+        "type": "application/json",
+        "text": "{\"error\":\"not found\"}"
+      },
+      {
+        "status": 400,
+        "type": "application/json",
+        "text": "{\"error\":\"bad json\"}"
+      },
+      {
+        "status": 200,
+        "type": null,
+        "text": "<!doctype html><html><head><title>Orders admin</title></head>\n<body><h1>Orders admin</h1><p>Use the API to place, hold and release orders.</p></body></html>\n"
+      },
+      {
+        "status": 200,
+        "type": "application/json",
+        "text": "[{\"id\":\"ORD-1001\",\"customer\":\" Acme \",\"lines\":[{\"sku\":\"A\",\"qty\":1.5,\"price\":3.25,\"extra\":\"retain\"}],\"status\":\"open\",\"hold\":false,\"invoiced\":false,\"createdAt\":\"<generated ISO timestamp>\"}]"
+      }
+    ],
+    "orders": "[\n  {\n    \"id\": \"ORD-1001\",\n    \"customer\": \" Acme \",\n    \"lines\": [\n      {\n        \"sku\": \"A\",\n        \"qty\": 1.5,\n        \"price\": 3.25,\n        \"extra\": \"retain\"\n      }\n    ],\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": false,\n    \"createdAt\": \"<generated ISO timestamp>\"\n  }\n]",
+    "invoices": "[]",
+    "stderr": ""
+  }
+}
