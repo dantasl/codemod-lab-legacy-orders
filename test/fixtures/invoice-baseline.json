@@ -6,6 +6,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 7 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1001\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": 3,\n        \"price\": 19.99\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-1002\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1003\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.01\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1004\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      },\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1005\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1.5,\n        \"price\": 666.675\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1006\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1007\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.33\n      }\n    ],\n    \"invoiced\": true\n  }\n]",
@@ -14,6 +15,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 0 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1001\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": 3,\n        \"price\": 19.99\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-1002\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1003\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.01\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1004\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      },\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1005\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1.5,\n        \"price\": 666.675\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1006\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1007\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.33\n      }\n    ],\n    \"invoiced\": true\n  }\n]",
@@ -24,6 +26,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 2 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"closed\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-2\",\n    \"status\": \"open\",\n    \"hold\": \"yes\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-3\",\n    \"status\": \"open\",\n    \"invoiced\": 1,\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-4\",\n    \"status\": \"OPEN\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-5\",\n    \"status\": \"open\",\n    \"hold\": 0,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": \"2\",\n        \"price\": \"3.25\",\n        \"sku\": \"legacy\"\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-6\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": -1,\n        \"price\": 2\n      }\n    ]\n  }\n]",
@@ -32,6 +35,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 0 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"closed\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-2\",\n    \"status\": \"open\",\n    \"hold\": \"yes\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-3\",\n    \"status\": \"open\",\n    \"invoiced\": 1,\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-4\",\n    \"status\": \"OPEN\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-5\",\n    \"status\": \"open\",\n    \"hold\": 0,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": \"2\",\n        \"price\": \"3.25\",\n        \"sku\": \"legacy\"\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-6\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": -1,\n        \"price\": 2\n      }\n    ]\n  }\n]",
@@ -42,6 +46,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 0 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[]",
@@ -52,6 +57,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 1 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  }\n]",
@@ -62,6 +68,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 1 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  }\n]",
@@ -72,6 +79,7 @@
       {
         "exit": 1,
         "stdout": "",
+        "stderr": null,
         "errorName": "SyntaxError",
         "errorCode": null,
         "orders": "{broken",
@@ -82,6 +90,7 @@
       {
         "exit": 1,
         "stdout": "",
+        "stderr": null,
         "errorName": "TypeError",
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-2\",\n    \"status\": \"open\",\n    \"lines\": null\n  }\n]",
@@ -92,6 +101,7 @@
       {
         "exit": 1,
         "stdout": "",
+        "stderr": null,
         "errorName": "Error",
         "errorCode": "ENOENT",
         "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  }\n]",
@@ -102,6 +112,7 @@
       {
         "exit": 0,
         "stdout": "invoiced 1 orders\n",
+        "stderr": "",
         "errorName": null,
         "errorCode": null,
         "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": \"not-a-number\"\n      }\n    ],\n    \"invoiced\": true\n  }\n]",

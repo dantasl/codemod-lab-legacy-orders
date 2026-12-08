@@ -40,7 +40,7 @@ function runCase(source, scenario, command = 'jobs/invoice.js') {
       const errorCode = result.stderr.match(/code: ['"]([^'"]+)['"]/)?.[1] || null;
       if (result.status !== 0 && !errorName) throw new Error('Unclassified scenario error');
       observations.push({
-        exit: result.status, stdout: result.stdout, errorName, errorCode,
+        exit: result.status, stdout: result.stdout, stderr: result.status === 0 ? result.stderr : null, errorName, errorCode,
         orders: fs.existsSync(orders) ? fs.readFileSync(orders, 'utf8') : null,
         invoices: fs.existsSync(invoices) ? fs.readFileSync(invoices, 'utf8') : null
       });
