@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | In Review |
+| State | Done |
 | Assignee | Open |
 | User required | Yes |
 | Blocked by | None |

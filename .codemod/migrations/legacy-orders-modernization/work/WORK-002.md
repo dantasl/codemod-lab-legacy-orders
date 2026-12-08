@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex |
 | User required | Yes |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md) |
