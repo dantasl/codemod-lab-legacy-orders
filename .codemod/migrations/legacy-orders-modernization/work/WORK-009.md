@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-002 — Preflight — System — Migration](WORK-002.md) |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-003 — Check workflow access](WORK-003.md); [WORK-004 — Check source access](WORK-004.md); [WORK-008 — Check source completeness](WORK-008.md) |
 
 **Procedure:** codemod:preflight — skills/preflight/references/checks/boundary-crossings.md.
@@ -39,4 +39,11 @@ Verify immediate inbound/outbound relationships across the repository boundary a
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** passed
+
+**Checked:** 2026-12-08T21:06:37Z (UTC). Inspected the recorded repository boundary, tracked source and local sibling layout.
+
+- Internal inbound API consumers: `test/parity.test.js` exercises HTTP endpoints and the CLI contract; README documents endpoints, header, and commands; `public/admin.html` is served as a static asset by `server.js`. The tracked HTML contains no API fetch references.
+- Internal outbound calls: service/job use Node built-ins and local JSON files through `lib/store.js`. Jenkins deploys to an external host using SSH/SCP. The invoice schedule is an external cron assumption documented in the job comment.
+- No sibling source repository or external consumer code is present in the accessible `codemod-lab` folder. The remote host, scheduler, finance ingestion, and API callers were not inspected. Local non-discovery does not establish that no external consumers exist.
+- Boundary is the complete legacy-orders repository. External interface/deployment owners and any consumers remain for assessment/intent follow-up.

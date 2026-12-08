@@ -11,3 +11,7 @@ Queued preflight, assessment, behavior planning, brief planning and whole-migrat
 ## 2026-12-08 — Intent accepted; preflight started
 
 The requester explicitly accepted the saved intent and requested preflight. WORK-001 is Done; the Preflight parent and Workflow access check are In Progress. Other checks remain queued until Workflow access is accepted.
+
+## 2026-12-08 — Preflight recorded
+
+The requested local preflight checked the accepted baseline and full repository boundary. The existing parity harness passed all 5 tests after granting its temporary server permission; target checks remain deferred, and authenticated GitHub CI history could not be read. Source was left unchanged. See WORK-002 through WORK-010 for evidence and gaps.

@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-002 — Preflight — System — Migration](WORK-002.md) |
-| State | Backlog |
+| State | Blocked |
 | Assignee | Codex |
 | User required | Yes |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-003 — Check workflow access](WORK-003.md) |
@@ -39,4 +39,10 @@ Establish Jenkins/build context and source/target toolchain readiness. Mixed sou
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** blocked
+
+**Checked:** 2026-12-08T21:06:37Z (UTC). **Source test:** `npm test` passed all 5 existing black-box parity tests (Node v26.8.1, npm 11.19.0; reported test duration 347.98 ms). The harness exercised HTTP order creation, auth, hold/release, invoice generation/totals, and hold rejection for invoiced orders. Its fixtures use temporary files. The initial sandboxed run failed because local socket binding returned EPERM; the same command passed with permission for its temporary local HTTP server. Source checkout remains unchanged.
+
+- Jenkinsfile selects Node 8.9.4 and masks test failures with `|| true`. GitHub CLI exists but `gh auth status` reports an invalid token; CI run history could not be inspected. No CI was triggered.
+- Installed Node is v26.8.1, not the target Node 22. TypeScript compiler is absent. No dependencies are declared, but the target framework is still intentionally deferred pending compatibility evidence and the migration brief. Therefore target-runtime/framework build validation is **deferred**, and CI evidence is **blocked** on valid GitHub read access.
+- No deployment, schedule, or live finance environment was exercised. Target checks require a later approved brief/tool choice; CI history needs authenticated read access.

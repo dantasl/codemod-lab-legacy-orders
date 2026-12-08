@@ -38,7 +38,24 @@ Summarize source and local execution readiness for the full repository across ei
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** blocked
+
+Preflight is partial for baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, boundary `.`.
+
+| Check | Outcome | Summary |
+| --- | --- | --- |
+| [WORK-003 — Workflow access](WORK-003.md) | passed | Local CodeMod skills and Git record store verified. |
+| [WORK-004 — Source access](WORK-004.md) | passed | Requested full baseline available; source tree preserved. |
+| [WORK-005 — Detect stack](WORK-005.md) | passed | 14 tracked paths; CommonJS JavaScript, built-in HTTP, JSON stores, Jenkins. |
+| [WORK-006 — Analysis tooling](WORK-006.md) | not_applicable | No extra analysis CLI is required; graph evidence uses direct inspection. |
+| [WORK-007 — Build toolchain](WORK-007.md) | blocked | Source parity passes 5/5; authenticated CI history unavailable. Target Node 22/TypeScript/framework build remains deferred. |
+| [WORK-008 — Source completeness](WORK-008.md) | passed | Tracked inputs and internal imports present; external schedule/deploy remain unknown. |
+| [WORK-009 — Boundary crossings](WORK-009.md) | passed | Local contracts and external deployment/schedule crossings mapped; external consumers unverified. |
+| [WORK-010 — Source relationships](WORK-010.md) | passed | Entrypoint/config/store/invoice relationships recorded from exact source lines. |
+
+**Readiness:** Source baseline checks are ready for assessment. Overall preflight is not clear: valid GitHub read access is needed for CI history, and target validation awaits the accepted migration brief/tool choice and a Node 22/TypeScript environment. Existing parity tests pass but do not establish identical invoice output against a second implementation. External cron/finance handoff and HTTP/CLI edge guarantees remain unresolved. No target was created and no source file was changed.
+
+**Follow-up:** Codex can continue with read-only assessment and behavior extraction after this preflight summary is reviewed. CI history, target toolchain setup, and external ownership remain explicit gaps.
 
 ## Checks
 

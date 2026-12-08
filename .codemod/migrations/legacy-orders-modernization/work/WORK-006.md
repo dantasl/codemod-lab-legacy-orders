@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-002 — Preflight — System — Migration](WORK-002.md) |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-003 — Check workflow access](WORK-003.md) |
 
 **Procedure:** codemod:preflight — skills/preflight/references/checks/analysis-tooling.md.
@@ -38,4 +38,8 @@ Check only tools required by accepted environment guidance or verified source st
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** not_applicable
+
+**Checked:** 2026-12-08T21:06:37Z (UTC).
+
+The accepted local environment does not select a static-analysis or code-metrics CLI, and the verified CommonJS JavaScript baseline can be inventoried directly. CodeGraph/source relationships are handled by WORK-010, which can use source references for this small repository. PATH probes for CodeGraph, ast-grep, scc, cloc, jscpd and lizard found no executable. No install or network access was attempted. No additional analysis tool is required to complete preflight.

@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-002 — Preflight — System — Migration](WORK-002.md) |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-003 — Check workflow access](WORK-003.md); [WORK-004 — Check source access](WORK-004.md) |
 
 **Procedure:** codemod:preflight — skills/preflight/references/checks/detect-the-stack.md.
@@ -39,4 +39,12 @@ Inventory languages, manifests, frameworks, dependencies, configured versions, b
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** passed
+
+**Checked:** 2026-12-08T21:06:37Z (UTC). **Baseline:** `main` at `6068ea38722178b7ddae5ccffa89602c06ec437a`; full tracked boundary; 14 tracked files, excluding Git metadata and the two untracked CodeMod directories.
+
+- Inventory: JavaScript 5 (35.7%); JSON 3 (21.4%); Markdown 3 (21.4%); HTML 1 (7.1%); extensionless 2 (14.3%, `.gitignore` and `Jenkinsfile`). Counts are file-type shares, not LOC.
+- Runtime/application: CommonJS JavaScript; Node built-in HTTP server and file-backed JSON stores. Entry points `server.js`, `jobs/invoice.js`; helpers `config.js`, `lib/store.js`; parity harness `test/parity.test.js`; admin page `public/admin.html`; data `data/orders.json`, `data/invoices.json`.
+- `package.json` declares no dependencies, scripts `start`, `invoice`, `test`, and engines Node >=6. README says Node 18+. Jenkinsfile selects Node 8.9.4; there is no lockfile or `.github/workflows` tree. This is source evidence only: current runtime and configured requirements differ.
+- Jenkinsfile contains install, test (with failures ignored), and deploy over SSH/SCP. No generator or compiled source is declared. Configuration is in `config.js` (port, API key placeholder, tax rate), with JSON storage paths overridable through environment variables.
+- **Coverage:** all tracked files in the recorded baseline; no vendored/generated trees identified. File counts come from `git ls-tree`; configured versions are kept distinct from installed local versions.

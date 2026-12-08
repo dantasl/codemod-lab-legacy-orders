@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-002 — Preflight — System — Migration](WORK-002.md) |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-003 — Check workflow access](WORK-003.md) |
 
 **Procedure:** codemod:preflight — skills/preflight/references/checks/source-access.md.
@@ -39,4 +39,13 @@ Verify actual Local task context and access to source main baseline and full bou
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** passed
+
+**Checked:** 2026-12-08T21:06:37Z (UTC). **Environment:** local macOS host; source checkout `[source checkout]`.
+
+- Git root and `pwd` resolve to the requested `legacy-orders` checkout; active branch is `codemod/modernize`.
+- Configured `origin` URL matches the migration record. Local `main`, `origin/main`, and `HEAD` all resolve to `6068ea38722178b7ddae5ccffa89602c06ec437a`; `git cat-file` confirms the commit exists. Boundary is the full repository (`.`). Repository is not shallow.
+- Working tree has no tracked changes. It contains the pre-existing untracked `codemod-package/` and `openai-codemod/`; both were preserved.
+- No fetch or live remote read was performed. Remote URL evidence is local Git configuration only. Check duration not measured.
+
+**Review:** Access is sufficient for local baseline checks. Live remote state is outside this result.

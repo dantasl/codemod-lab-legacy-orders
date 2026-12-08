@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-002 — Preflight — System — Migration](WORK-002.md) |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-003 — Check workflow access](WORK-003.md); [WORK-004 — Check source access](WORK-004.md) |
 
 **Procedure:** codemod:preflight — skills/preflight/references/checks/source-completeness.md.
@@ -39,4 +39,11 @@ Check required source/build inputs across the full recorded boundary.
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** passed
+
+**Checked:** 2026-12-08T21:06:37Z (UTC). Inspected the full tracked baseline at `6068ea38722178b7ddae5ccffa89602c06ec437a` and all 14 tracked paths.
+
+- The runtime imports (`server.js` → `config.js`, `lib/store.js`; `jobs/invoice.js` → `config.js`, `lib/store.js`; store → Node `fs`/`path`) resolve within tracked files or Node built-ins.
+- Both JSON data files are present. Package scripts and Jenkinsfile are present. No submodules, lockfile, LFS pointer, or tracked binary input was identified.
+- Invoice scheduling is described only by a 02:00 cron comment in `jobs/invoice.js`; no scheduler/deployment schedule definition is present in the repo. Jenkins deploy host and production data/config are external and unavailable here. These are ownership/environment gaps, not missing repository source.
+- No generated source or schemas are declared. Assessment must confirm external schedule/deploy ownership before changing job packaging.
