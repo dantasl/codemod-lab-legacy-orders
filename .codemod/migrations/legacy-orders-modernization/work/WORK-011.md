@@ -1,0 +1,42 @@
+# Assess migration — System — Migration
+
+| Field | Value |
+| --- | --- |
+| ID | WORK-011 |
+| Migration | [Legacy orders modernization](../README.md) |
+| Group | Migration readiness |
+| Parent | None |
+| State | Backlog |
+| Assignee | Codex |
+| User required | Yes |
+| Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-012 — Investigate architecture and migration impact](WORK-012.md); [WORK-013 — Identify actors and user journeys](WORK-013.md); [WORK-014 — Investigate maintainability and verification](WORK-014.md); [WORK-015 — Assess security](WORK-015.md) |
+
+**Procedure:** codemod:assess — skills/assess/SKILL.md and skills/assess/references/reporting.md
+
+**Intent:** [Migration intent](../reports/migration-intent.md).
+
+**Migration context:** Git provider; home ../README.md on codex/codemod/state/legacy-orders-modernization; report store ../reports/ on that branch; Local environment ../reports/execution-environment.md. Integration branch codemod/modernize; source main 6068ea38722178b7ddae5ccffa89602c06ec437a.
+
+## Scope
+
+Synthesize reviewed architecture, actors/journeys, maintainability/verification and security into an evidence-backed recommendation.
+
+| Repository | Baseline ref | Baseline commit | Boundary paths |
+| --- | --- | --- | --- |
+| https://github.com/dantasl/codemod-lab-legacy-orders.git | main | 6068ea38722178b7ddae5ccffa89602c06ec437a | . |
+
+## Steps
+
+1. Reconcile four investigation results/revisions/coverage.
+2. Connect journey and component/flow IDs; retain gaps.
+3. Create assessment document only with substantive synthesis, covering baseline, findings, target impact, trade-offs, recommendation and open decisions.
+4. Save/read back and hand off; do not create empty report or decide final architecture.
+
+## Required evidence
+
+- Reviewed evidence from WORK-012 through WORK-015.
+- Substantive assessment, limits/open decisions and review handoff.
+
+## Result
+
+**Outcome:** not_run
