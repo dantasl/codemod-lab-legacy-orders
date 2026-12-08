@@ -87,12 +87,11 @@ const instance = http.createServer(app);
 const originalListen = instance.listen;
 // Import remains side-effect-free, but every route to binding a socket requires a key.
 instance.listen = function (this: typeof instance, ...args: unknown[]) {
-  if (!config.apiKey) throw new Error('API_KEY is required');
+  if (!config.apiKey) { process.stderr.write('configuration error: API_KEY is required\n'); process.exitCode = 1; return this; }
   return Reflect.apply(originalListen, this, args) as typeof instance;
 } as typeof instance.listen;
 const server = Object.assign(instance, {
   start(): http.Server {
-    if (!config.apiKey) { process.stderr.write('configuration error: API_KEY is required\n'); process.exitCode = 1; return instance; }
     return instance.listen(config.port, () => console.log('orders listening on ' + config.port));
   }
 });

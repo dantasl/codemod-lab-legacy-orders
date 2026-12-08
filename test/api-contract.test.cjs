@@ -69,8 +69,8 @@ for(const entry of ['server.js','dist/server.js']) {
     const env={...process.env,PORT:'0'};if(key===undefined)delete env.API_KEY;else env.API_KEY=key;
     let r=cp.spawnSync(process.execPath,[path.join(dir,entry)],{cwd:dir,env,encoding:'utf8',timeout:3000});assert.equal(r.status,1);assert.equal(r.stdout,'');assert.equal(r.stderr,'configuration error: API_KEY is required\n');
     r=cp.spawnSync(process.execPath,['-e','require('+JSON.stringify(path.join(dir,entry))+')'],{cwd:dir,env,encoding:'utf8',timeout:3000});assert.equal(r.status,0);assert.equal(r.stdout,'');assert.equal(r.stderr,'');assert.equal(fs.existsSync(path.join(dir,'data')),false);
-    const guarded='const s=require('+JSON.stringify(path.join(dir,entry))+');try{s.listen(0)}catch(e){process.stdout.write(e.message)}';
-    r=cp.spawnSync(process.execPath,['-e',guarded],{cwd:dir,env,encoding:'utf8',timeout:3000});assert.equal(r.status,0);assert.equal(r.stdout,'API_KEY is required');assert.equal(r.stderr,'');
+    const guarded='const s=require('+JSON.stringify(path.join(dir,entry))+');s.listen(0,()=>console.log("unexpected listening"))';
+    r=cp.spawnSync(process.execPath,['-e',guarded],{cwd:dir,env,encoding:'utf8',timeout:3000});assert.equal(r.status,1);assert.equal(r.stdout,'');assert.equal(r.stderr,'configuration error: API_KEY is required\n');
    }
   } finally {fs.rmSync(dir,{recursive:true,force:true});}
  });
