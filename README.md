@@ -3,6 +3,26 @@
 A deliberately old-fashioned Node.js order service, used to demonstrate an evidence-led
 code modernization with OpenAI Codex and the CodeMod plugin. It is a demo app: do not deploy it.
 
+## Phase 1 pilot
+
+The invoice job and JSON storage implementation are now TypeScript. The HTTP API remains the legacy service until Phase 2. Invoice arithmetic, persisted JSON format, default data locations and the `node jobs/invoice.js` / `npm run invoice` commands are preserved after building.
+
+Use Node.js 22, then:
+
+```bash
+npm ci --ignore-scripts
+npm run typecheck
+npm run build
+npm run test:invoice
+SERVER_CMD="node server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
+```
+
+The last command deliberately combines the legacy API with the compiled invoice job. All comparison scenarios use temporary stores; no production scheduler or finance handoff is exercised. The ordinary invoice command uses the configured files (project `data/` by default). For manual experiments set `ORDERS_DB` and `INVOICES_DB` to isolated copies.
+
+`test/fixtures/invoice-baseline.json` records output from the fixed legacy commit, not target-generated expectations. `scripts/capture-invoice-baseline.cjs` regenerates those observations from that pinned Git source. Successful stderr is empty; failure diagnostics compare exception class/code rather than machine-specific stack paths. The negative-control script mutates only a disposable compiled copy and proves the exact-output assertion rejects changed tax results.
+
+API validation/key externalization and GitHub Actions are later phases. Existing demo-only legacy API configuration remains during this mixed pilot; Phase 1 does not claim whole-migration security or API modernization.
+
 ## What the service does
 
 - An HTTP API to place orders and to put them on hold or release them.
@@ -14,7 +34,7 @@ configuration in code and an aging CI setup.
 
 ## Run it
 
-Requires Node.js 18 or later. There are no dependencies to install.
+Requires Node.js 22. Install locked development tooling and build as shown above before invoking the invoice job.
 
 ```bash
 npm start            # API on http://localhost:3000
@@ -34,7 +54,7 @@ The same tests can run against the modernized version without changes:
 SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
 ```
 
-If the legacy and modernized versions both pass, the agreed behaviors have carried over.
+Passing these five tests establishes their assertions only; the pilot adds exact persisted-output comparisons, and later phases require independent verification.
 
 ## The lab
 
