@@ -2,7 +2,7 @@
 
 **Brief:** [Accepted brief](migration-brief.md), P1 at72190959ead133d561f417446c445a1ea0efc9ab. **Implementation:** [WORK-026](../work/WORK-026.md). **Aggregate:** [WORK-025](../work/WORK-025.md).
 **Candidate:** d709c019b9d725e0014a6a6bd8f72e8918e06df8, published on codemod/modernize and pilot issue branch. **Scope:** C-02/C-03/C-04/C-06, approved invoice/store/CLI behaviors and mixed API→job journey.
-**Implementation status:** transformed/accepted; **phase exit:** pending independent [WORK-027](../work/WORK-027.md).
+**Implementation status:** transformed/accepted; **phase exit:** complete after independent [WORK-027](../work/WORK-027.md) verification and standing-authorized acceptance.
 
 ## Changes and implementation evidence
 
@@ -20,7 +20,19 @@ Known two-file crash/concurrency limitation remains; no transaction/lock was add
 
 ## Phase-exit reconciliation
 
-Implementation-owned criteria accepted as above. Independent phase verification and its regression challenge remain authoritative on WORK-027 and its report; phase exit not yet declared. P2 cannot start until that gate is accepted.
+Implementation-owned criteria accepted as above; separate independent verification is now [verified](phase-1-verification.md). Phase exit accepted at 2026-12-08T22:08:13+00:00 under standing POC authority. All P1 criteria reconciled below; exact candidate unchanged since review and published.
+
+| P1 criterion | Evidence / owner / disposition |
+| --- | --- |
+| Strict typed job/store foundation | WORK-026 implementation; Node22 typecheck/build; independent verification passes |
+| Exact invoice/order/state/CLI observations |9 captured baseline scenarios, both launchers, complete output strings and failure classifications; independent checks pass |
+| Default/env/relative path behavior |Distinct app/caller/override paths and decoy store assertions; independent challenge demonstrates regression detection |
+| Original job CLI/import and no key dependency |Root/compiled invocations and imports with API_KEY unset; implementation and independent checks pass |
+| Mixed API→job interaction |Unchanged5-test parity harness plus21 pilot checks; independent26-check run passes |
+| Required assertion controls/review |CR-P1-01/02 repaired and re-reviewed; independent meaningful regression challenge passed as an expected rejection; no unresolved required finding |
+| Boundaries, integration and publication |Source API/parity/seed data unchanged; d709c01 integrated/published on code branch; records remain separate |
+
+P2 is eligible only as the next separately scoped phase; P1 execution does not establish its API/security criteria or whole-migration completion.
 
 ## Try the pilot
 

@@ -5,14 +5,17 @@ code modernization with OpenAI Codex and the CodeMod plugin. It is a demo app: d
 
 ## Migration progress
 
-The modernization is tracked on [`codex/codemod/state/legacy-orders-modernization`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization). Each checkpoint is a separate commit so earlier iterations remain reviewable. The implementation branch is `codemod/modernize`; implementation has not started.
+The modernization is tracked on [`codex/codemod/state/legacy-orders-modernization`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization). Each checkpoint is a separate commit so earlier iterations remain reviewable. The implementation branch is `codemod/modernize`; Phase1 code is published and later phases remain queued.
 
 **Goal:** Node.js 22, TypeScript, Fastify or Express 5, input validation, secrets supplied outside code and CI, and GitHub Actions replacing Jenkins. Preserve the HTTP API and invoice-job CLI contracts and produce identical invoices.
 
-**Current status (2026-12-08):** Intent, assessment and all15 source behaviors are approved. The three-phase migration brief is independently reviewed and accepted under the requester's standing POC authorization: P1 invoice/storage pilot, P2 Express5 API/validation/configuration, P3 GitHub Actions/handover. Implementation has not started. Three implementation slices and separate independent phase checks are queued; whole-target verification follows. Existing five **legacy** tests passed on Node22.23.2; no target build/parity or Actions success is claimed. Target toolchain proof and all code work remain; external scheduler/Jenkins/finance handoff remain unverified. No completion-time estimate is available from these records.
+**Current status (2026-12-08):** Phase1 invoice/storage pilot is implemented and independently verified at code commit `d709c019b9d725e0014a6a6bd8f72e8918e06df8` on `codemod/modernize`. Strict TypeScript build and all26 mixed checks pass (legacy API + compiled invoice job; original five-test harness unchanged). Two assertion-quality review findings were repaired and re-reviewed. Phase2 Express API/validation/configuration, Phase3 Actions/handover and whole-target verification remain; this is not a completed migration. No production schedule or finance handoff is verified. No completion-time estimate is inferred.
 
 - [Evidence-only lab report](docs/LAB-REPORT.md) — stage snapshots, behavior catalog, independent review and privacy correction
 - [Migration home](.codemod/migrations/legacy-orders-modernization/README.md)
+- [Phase1 code and run instructions](https://github.com/dantasl/codemod-lab-legacy-orders/blob/d709c019b9d725e0014a6a6bd8f72e8918e06df8/README.md#phase-1-pilot)
+- [Phase1 transformation report](.codemod/migrations/legacy-orders-modernization/reports/phase-1-transformation.md)
+- [Independent Phase1 verification](.codemod/migrations/legacy-orders-modernization/reports/phase-1-verification.md)
 - [Accepted migration brief and phase breakdown](.codemod/migrations/legacy-orders-modernization/reports/migration-brief.md)
 - [Reviewed target-stack guidance](.codemod/migrations/legacy-orders-modernization/reports/target-stack-guidance.md)
 - [Source behavior catalog](.codemod/migrations/legacy-orders-modernization/reports/migration-behaviors.md) — approved

@@ -1,0 +1,528 @@
+Privacy note: machine-local checkout and temporary-root prefixes are redacted. Control-source placeholders are not literal executable paths. Run results, counts, timings and diagnostics are otherwise retained.
+
+START 2026-12-08T22:05:28Z
+v22.23.2
+10.9.8
+d709c019b9d725e0014a6a6bd8f72e8918e06df8
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+error TS5033: Could not write file '<candidate-root>/dist/config.js': EPERM: operation not permitted, open '<candidate-root>/dist/config.js'.
+error TS5033: Could not write file '<candidate-root>/dist/jobs/invoice.js': EPERM: operation not permitted, open '<candidate-root>/dist/jobs/invoice.js'.
+error TS5033: Could not write file '<candidate-root>/dist/lib/store.js': EPERM: operation not permitted, open '<candidate-root>/dist/lib/store.js'.
+error TS5033: Could not write file '<candidate-root>/dist/types.js': EPERM: operation not permitted, open '<candidate-root>/dist/types.js'.
+BUILD_END 2026-12-08T22:05:30Z
+RUN_START 2026-12-08T22:05:43Z
+COMMAND npm run build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+COMMAND API_KEY_UNDER_TEST=<ephemeral-generated> SERVER_CMD=node_server.js JOB_CMD=node_dist/jobs/invoice.js npm test
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: money-boundaries via jobs/invoice.js
+ok 1 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 72.73175
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 2 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 71.559209
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 3 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 73.465333
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 4 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 72.143708
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 5 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 38.451709
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 6 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.862541
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 7 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 39.680959
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 8 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.98
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 9 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 37.300917
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 10 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.140167
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 11 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 41.625625
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 12 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.451459
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 13 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 35.070458
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 14 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.620958
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 15 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 35.03675
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 16 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.00125
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 17 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 39.002125
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 18 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.831625
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 19 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 35.876083
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 20 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 36.350041
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 21 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.458
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 22 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 114.286792
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 23 - hold and release require the API key
+  ---
+  duration_ms: 2.377208
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+not ok 24 - invoice job skips held orders until released
+  ---
+  duration_ms: 4.881125
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:71:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invoice totals match finance rules
+not ok 25 - invoice totals match finance rules
+  ---
+  duration_ms: 0.48875
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:82:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'tax')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:85:33)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an invoiced order cannot be put on hold
+not ok 26 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 2.32175
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:90:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'id')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:93:48)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 23
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 947.739667
+COMMAND node scripts/probe-invoice-comparison.cjs
+Expected control: executable 9% tax mutation rejected by exact-output comparison.
+Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+Expected control: cwd-relative default rejected by exact-output comparison.
+RUN_END 2026-12-08T22:05:45Z
+CORRECTED_RUN_START 2026-12-08T22:06:04Z
+COMMAND API_KEY_UNDER_TEST=<unchanged-legacy-demo-fixture-from-config> SERVER_CMD="node server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: money-boundaries via jobs/invoice.js
+ok 1 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 83.830167
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 2 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 77.411125
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 3 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 71.819625
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 4 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 67.353875
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 5 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 39.119417
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 6 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.901833
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 7 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 43.060917
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 8 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.652375
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 9 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 40.818625
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 10 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.785458
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 11 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 37.638625
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 12 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 39.534875
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 13 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 40.514167
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 14 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.06775
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 15 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 37.226542
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 16 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.172041
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 17 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 41.720666
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 18 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.947792
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 19 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 35.593875
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 20 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 38.117209
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 21 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.472125
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 22 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 114.695
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 23 - hold and release require the API key
+  ---
+  duration_ms: 1.337792
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 24 - invoice job skips held orders until released
+  ---
+  duration_ms: 78.244375
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 25 - invoice totals match finance rules
+  ---
+  duration_ms: 0.480792
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 26 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.994584
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 981.900791
+CORRECTED_RUN_END 2026-12-08T22:06:05Z
+INDEPENDENT_CONTROL_START 2026-12-08T22:06:26.532Z
+{"control":"strict-threshold","executed":true,"exit":0,"intendedAssertion":"ERR_ASSERTION","expected":{"orderId":"ORD-1002","subtotal":1000,"tax":80,"total":1080},"actual":{"orderId":"ORD-1002","subtotal":950,"tax":76,"total":1026}}
+{"control":"unrounded-tax-base","executed":true,"exit":0,"intendedAssertion":"ERR_ASSERTION","expected":{"orderId":"ORD-1007","subtotal":950.31,"tax":76.03,"total":1026.34},"actual":{"orderId":"ORD-1007","subtotal":950.31,"tax":76.02,"total":1026.33}}
+Clean candidate post-control money scenarios: 2 passed; original compiled hash unchanged 6fba84b664ffc41535a80cfea9a28704c355c7daa3c5e595f1e02cf21b84e22d
+INDEPENDENT_CONTROL_END 2026-12-08T22:06:26.814Z
+Oracle provenance: initial 9 scenarios exist in b65d514 before target port 65b999e; baseline identity fixed6068ea3; d709c01 projection equals65b999e before stderr/path fields. No source executed.
+SHA256 6fba84b664ffc41535a80cfea9a28704c355c7daa3c5e595f1e02cf21b84e22d dist/jobs/invoice.js
+SHA256 198d6ece8289edf98f8c87df531ff64aa3d6738805f6414d00b4d11abe61b717 dist/lib/store.js
+SHA256 7a7193fa408d7bf16d88ac0bb3f2fc28379f7815d53a4404504726f15936304c dist/config.js
+SHA256 d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230 dist/types.js
+SHA256 f104d61cbf5fbcf54ad5d27801f2c45c35377d5bc57c4737e9876a455841ca1f test/invoice-pilot.test.cjs
+SHA256 96f6afe88fce5d6c5197dff44ded9f29c6bfafb380615a99a0c07b56837d312d test/fixtures/invoice-baseline.json
+SHA256 7a42b1a15a87f932effe88bb8c233fbf6510e81265ae6f80e6a5ae4c670e451b test/fixtures/invoice-cases.json
+SHA256 b04371467092f2e494bd81ea3685e704e646838ed95d8cbca853a3be9cc96ed4 support/invoice-scenarios.cjs
+SHA256 91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b test/parity.test.js
+SHA256 fe9629f4e05192b4d47c2dae8fe92790c14c1dac483df07d71f7d703ecb7a4c5 package-lock.json
+ORACLE_CASE money-boundaries [{"exit":0,"stdout":"invoiced 7 orders\n","stderr":"","errorName":null,"errorCode":null},{"exit":0,"stdout":"invoiced 0 orders\n","stderr":"","errorName":null,"errorCode":null}]
+ORACLE_CASE eligibility-append [{"exit":0,"stdout":"invoiced 2 orders\n","stderr":"","errorName":null,"errorCode":null},{"exit":0,"stdout":"invoiced 0 orders\n","stderr":"","errorName":null,"errorCode":null}]
+ORACLE_CASE missing-stores [{"exit":0,"stdout":"invoiced 0 orders\n","stderr":"","errorName":null,"errorCode":null}]
+ORACLE_CASE default-paths [{"exit":0,"stdout":"invoiced 1 orders\n","stderr":"","errorName":null,"errorCode":null}]
+ORACLE_CASE relative-overrides [{"exit":0,"stdout":"invoiced 1 orders\n","stderr":"","errorName":null,"errorCode":null}]
+ORACLE_CASE corrupt-orders [{"exit":1,"stdout":"","stderr":null,"errorName":"SyntaxError","errorCode":null}]
+ORACLE_CASE bad-line-before-save [{"exit":1,"stdout":"","stderr":null,"errorName":"TypeError","errorCode":null}]
+ORACLE_CASE second-save-failure [{"exit":1,"stdout":"","stderr":null,"errorName":"Error","errorCode":"ENOENT"}]
+ORACLE_CASE non-finite-legacy [{"exit":0,"stdout":"invoiced 1 orders\n","stderr":"","errorName":null,"errorCode":null}]
+FINAL_CANDIDATE
+d709c019b9d725e0014a6a6bd8f72e8918e06df8
+UNCHANGED_BOUNDARIES_DIFF (empty expected)
+VERIFICATION_END 2026-12-08T22:06:40Z
+
+PRIVACY_REDACTION: local candidate checkout prefix replaced with <candidate-root>; all other original output retained.
+
+VERIFIER CONTROL REPRODUCTION: node <verifier-control-script> <candidate-root>
+'use strict';
+const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict'), crypto=require('node:crypto');
+const root=process.argv[2];
+const {copyRuntime,runCase,cases}=require(path.join(root,'support/invoice-scenarios.cjs'));
+const expected=require(path.join(root,'test/fixtures/invoice-baseline.json'));
+const scenario=cases.find(c=>c.name==='money-boundaries');
+const dir=fs.mkdtempSync('<temporary-root>/p1-independent-control-');
+const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const originalHash=hash(path.join(root,'dist/jobs/invoice.js'));
+console.log('INDEPENDENT_CONTROL_START '+new Date().toISOString());
+try {
+ copyRuntime(root,dir);
+ const file=path.join(dir,'dist/jobs/invoice.js'), original=fs.readFileSync(file,'utf8');
+ const mutations=[['strict-threshold','sub > 1000','sub >= 1000','ORD-1002'],['unrounded-tax-base','sub * config.taxRate','(Math.round(sub * 100) / 100) * config.taxRate','ORD-1007']];
+ for(const [name,from,to,id] of mutations){
+  const changed=original.replace(from,to); assert.notEqual(changed,original); fs.writeFileSync(file,changed);
+  const actual=runCase(dir,scenario,'dist/jobs/invoice.js');
+  assert.equal(actual[0].exit,0);assert.equal(actual[0].stderr,'');
+  let failure;try{assert.deepStrictEqual(actual,expected.results[scenario.name]);}catch(e){failure=e;}
+  assert(failure instanceof assert.AssertionError,'meaningful comparison must fail');
+  const select=rows=>JSON.parse(rows[0].invoices).find(i=>i.orderId===id);
+  console.log(JSON.stringify({control:name,executed:true,exit:actual[0].exit,intendedAssertion:failure.code,expected:select(expected.results[scenario.name]),actual:select(actual)}));
+ }
+ assert.equal(hash(path.join(root,'dist/jobs/invoice.js')),originalHash);
+ for(const command of ['jobs/invoice.js','dist/jobs/invoice.js'])assert.deepStrictEqual(runCase(root,scenario,command),expected.results[scenario.name]);
+ console.log('Clean candidate post-control money scenarios: 2 passed; original compiled hash unchanged '+originalHash);
+}finally{fs.rmSync(dir,{recursive:true,force:true});}
+console.log('INDEPENDENT_CONTROL_END '+new Date().toISOString());
+NPM_CLI_START 2026-12-08T22:07:47.113Z
+COMMAND npm run invoice; isolated money-boundaries iteration 1
+EXIT 0
+STDOUT_BEGIN
+
+> legacy-orders@1.4.2 invoice
+> node jobs/invoice.js
+
+invoiced 7 orders
+STDOUT_END
+STDERR_BEGIN
+STDERR_END
+COMMAND npm run invoice; isolated money-boundaries iteration 2
+EXIT 0
+STDOUT_BEGIN
+
+> legacy-orders@1.4.2 invoice
+> node jobs/invoice.js
+
+invoiced 0 orders
+STDOUT_END
+STDERR_BEGIN
+STDERR_END
+npm script contract:2/2 passed; npm prefix asserted separately; job stdout and full store bytes match captured oracle; API_KEY absent.
+NPM_CLI_END 2026-12-08T22:07:47.378Z
+
+NPM CLI CHECK REPRODUCTION: node <npm-cli-verifier-script> <candidate-root>
+const fs=require('node:fs'),cp=require('node:child_process'),path=require('node:path'),assert=require('node:assert/strict');
+const root=process.argv[2],{copyRuntime,cases}=require(path.join(root,'support/invoice-scenarios.cjs'));
+const baseline=require(path.join(root,'test/fixtures/invoice-baseline.json')).results['money-boundaries'];
+const scenario=cases.find(c=>c.name==='money-boundaries');
+const dir=fs.mkdtempSync('<temporary-root>/p1-npm-invoice-');
+console.log('NPM_CLI_START '+new Date().toISOString());
+try{
+ copyRuntime(root,dir);fs.copyFileSync(path.join(root,'package.json'),path.join(dir,'package.json'));
+ const env={...process.env,ORDERS_DB:path.join(dir,'orders.json'),INVOICES_DB:path.join(dir,'invoices.json')};delete env.API_KEY;
+ fs.writeFileSync(env.ORDERS_DB,JSON.stringify(scenario.orders,null,2));fs.writeFileSync(env.INVOICES_DB,JSON.stringify(scenario.invoices,null,2));
+ for(let i=0;i<2;i++){
+  const r=cp.spawnSync('npm',['run','invoice'],{cwd:dir,env,encoding:'utf8'});
+  console.log('COMMAND npm run invoice; isolated money-boundaries iteration '+(i+1));
+  console.log('EXIT '+r.status+'\nSTDOUT_BEGIN\n'+r.stdout+'STDOUT_END\nSTDERR_BEGIN\n'+r.stderr+'STDERR_END');
+  assert.equal(r.status,0);assert.equal(r.stderr,'');
+  const prefix='\n> legacy-orders@1.4.2 invoice\n> node jobs/invoice.js\n\n';
+  assert.equal(r.stdout,prefix+baseline[i].stdout);
+  assert.equal(fs.readFileSync(env.ORDERS_DB,'utf8'),baseline[i].orders);
+  assert.equal(fs.readFileSync(env.INVOICES_DB,'utf8'),baseline[i].invoices);
+ }
+ console.log('npm script contract:2/2 passed; npm prefix asserted separately; job stdout and full store bytes match captured oracle; API_KEY absent.');
+}finally{fs.rmSync(dir,{recursive:true,force:true});}
+console.log('NPM_CLI_END '+new Date().toISOString());
+POST_NPM_FINAL_STATE
+d709c019b9d725e0014a6a6bd8f72e8918e06df8
+HANDOFF_CHECK 2026-12-08T22:07:59Z

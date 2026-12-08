@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-025](WORK-025.md) |
-| State | In Progress |
+| State | Done |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-025](WORK-025.md) |
@@ -32,8 +32,16 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** verified
+
+**Verification report:** [Independent P1 verification](../reports/phase-1-verification.md).
+**Original output:** [Independent execution log](../reports/p1-independent-output.txt).
+**Exact candidate:** d709c019b9d725e0014a6a6bd8f72e8918e06df8, published codemod/modernize. Independent non-author verifier p1_phase_verifier executed Node22 checks and meaningful disposable regressions against this candidate and its captured fixed-source oracle; no source was executed in verification. Report binds scope, versions, timestamps, assertions and limitations. Coordinator read original review/output before accepting under standing technical authority. No whole-target or production continuity claim.
+
+**Acceptance checkpoint:** 2026-12-08T22:08:13+00:00 (UTC). Full P1 phase criteria are satisfied; P2 gate resolves. This does not start P2 or final verification.
 
 ## Activity
 
 - 2026-12-08T22:04:36+00:00 — Codex: Accepted implementation aggregate Done; assigned exact published d709c01 candidate for independent phase execution/judgment. No inherited source execution or target success assumed.
+
+- 2026-12-08T22:08:13+00:00 — Codex: Saved/read independent evidence and accepted scoped phase verification under standing delegation. WORK-027 Done.

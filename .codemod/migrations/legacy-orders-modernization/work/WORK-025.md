@@ -37,4 +37,8 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 **Transformation report:** [P1 invoice/storage pilot](../reports/phase-1-transformation.md).
 **Implementation acceptance checkpoint:** 2026-12-08T22:04:36+00:00 (UTC).
 
-WORK-026 is Done with checks/review/integration evidence; exact integrated candidate d709c019b9d725e0014a6a6bd8f72e8918e06df8. Aggregate reconciles all P1 implementation-owned criteria: typed job/store, original job launcher/default paths, source observation provenance, strict build,26 mixed checks, four meaningful controls, unchanged API/parity/seed files and code publication. No extra cross-slice code exists (one slice). Accepted under standing POC authority. Aggregate Done denotes accepted implementation only; phase exit remains pending independent WORK-027. No whole-migration success claimed.
+WORK-026 is Done with checks/review/integration evidence; exact integrated candidate d709c019b9d725e0014a6a6bd8f72e8918e06df8. Aggregate reconciles all P1 implementation-owned criteria: typed job/store, original job launcher/default paths, source observation provenance, strict build,26 mixed checks, four meaningful controls, unchanged API/parity/seed files and code publication. No extra cross-slice code exists (one slice). Accepted under standing POC authority. Aggregate Done denotes accepted implementation only; phase exit is complete after independently verified/accepted WORK-027; see phase report. No whole-migration success claimed.
+
+## Phase exit
+
+- 2026-12-08T22:08:13+00:00 — Codex: Independent WORK-027 verified same published candidate; full implementation and independent criteria reconciled in phase report. P1 complete. No main merge/deploy/whole-migration verification.

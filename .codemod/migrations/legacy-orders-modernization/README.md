@@ -75,4 +75,6 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | Behavior technical review | [reports/behavior-source-review.md](reports/behavior-source-review.md) |
 | Target-stack guidance | [reports/target-stack-guidance.md](reports/target-stack-guidance.md) |
 | Migration brief | [reports/migration-brief.md](reports/migration-brief.md) — Accepted under standing POC authorization |
+| P1 transformation | [reports/phase-1-transformation.md](reports/phase-1-transformation.md) — complete |
+| P1 independent verification | [reports/phase-1-verification.md](reports/phase-1-verification.md) — verified |
 | Migration updates | updates.md |

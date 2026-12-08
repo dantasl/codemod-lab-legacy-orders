@@ -468,3 +468,248 @@ The independent design and coherence reviews are preserved on [WORK-024](../.cod
 | Structural traceability check | Grouped shorthand IDs were semantically mapped but a full-ID substring check reported BEH-http-002 missing. | Expanded all grouped IDs explicitly in3ce0660; rerun passed all15 mappings. No behavior change or target failure. |
 
 All33 work-record prerequisite endpoints resolve and graph is acyclic; nine new execution records are Backlog with direct brief blockers. These are structural/documentation checks, not executable proof. No package installed, source changed, branch created, test/scan run or Actions triggered for the brief. Source capability evidence and unresolved external risks remain as previously recorded. Section6 target command/output is still unavailable because the target is unimplemented; full legacy output remains unchanged and clearly labeled.
+
+## Later iteration: Phase1 invoice/storage pilot complete
+
+**Code candidate:** `d709c019b9d725e0014a6a6bd8f72e8918e06df8`, published on codemod/modernize and codemod/issue-026-invoice-pilot. **Source:**6068ea38722178b7ddae5ccffa89602c06ec437a. Phase1 only: legacy API remains, invoice/storage implementation is TypeScript. Current records WORK-025/026/027 are Done after scoped independent verification and standing-authorized acceptance. Earlier unimplemented/pending statements remain historical snapshots, not current status.
+
+| P1 event | Record/checkpoint time | Evidence / approval |
+| --- | --- | --- |
+| Pilot start |2026-12-08T21:57:12+00:00 |WORK-026 start record; approved P1/standing authority |
+| Initial source characterization |2026-12-08T18:58:02-03:00 commit time |b65d514, nine isolated scenarios before target port |
+| Initial target implementation |2026-12-08T19:00:02-03:00 commit time |65b999e; later1000.33 tax-base refinement captured from fixed source, not claimed before port |
+| Initial code review |2026-12-08T22:01:21Z |Two required assertion findings on65b999e |
+| Corrections |2026-12-08T19:01:27-03:00 and19:02:25-03:00 commit times |af9ddd5 andd709c01; successful stderr and discriminating paths/control fixes |
+| Affected independent re-review |2026-12-08T22:02:50Z |Both findings resolved, no production change |
+| Integrated implementation acceptance |2026-12-08T22:04:36+00:00 |WORK-026/025; direct fast-forward from6068ea3 and remote d709c01 verified |
+| Independent phase execution |See original run times in [phase verification report](../.codemod/migrations/legacy-orders-modernization/reports/phase-1-verification.md) |Non-author execution on exact candidate; no source execution by verifier |
+| Phase-exit acceptance |2026-12-08T22:08:13+00:00 |WORK-027 Done, phase report reconciled; P2/P3/final remain unrun |
+
+The start/checkpoint times are actual records/commits; precise active/idle coverage is incomplete, so no active duration or time-to-completion is estimated. Implementation acceptance is distinct from independent verification and full phase exit.
+
+### Actual Phase1 changed files and line counts
+
+Command: `git diff --numstat 6068ea38722178b7ddae5ccffa89602c06ec437a d709c019b9d725e0014a6a6bd8f72e8918e06df8`. Counts are Git added/deleted text lines, including fixtures/docs, not code-only LOC. Scope is the code branch; state-record edits are excluded from this phase-code diff.
+
+| File | Added | Deleted |
+| --- | ---: | ---: |
+| .nvmrc | 1 | 0 |
+| README.md | 22 | 2 |
+| jobs/invoice.js | 4 | 37 |
+| package-lock.json | 51 | 0 |
+| package.json | 13 | 3 |
+| scripts/capture-invoice-baseline.cjs | 18 | 0 |
+| scripts/probe-invoice-comparison.cjs | 47 | 0 |
+| src/config.ts | 3 | 0 |
+| src/jobs/invoice.ts | 36 | 0 |
+| src/lib/store.ts | 32 | 0 |
+| src/types.ts | 23 | 0 |
+| support/invoice-scenarios.cjs | 65 | 0 |
+| test/fixtures/invoice-baseline.json | 167 | 0 |
+| test/fixtures/invoice-cases.json | 220 | 0 |
+| test/invoice-pilot.test.cjs | 40 | 0 |
+| tsconfig.json | 15 | 0 |
+
+Phase2 andPhase3 have no actual implementation diff/line counts yet. A Git diff check confirmed server.js, legacy config/store, original parity harness, seed data, admin HTML and Jenkinsfile unchanged. Express/validation/key externalization and Actions are not claimed delivered inP1.
+
+### Findings and repair status
+
+| Finding | Class / original candidate | Repair / re-review |
+| --- | --- | --- |
+| CR-P1-01 |Material test assertion gap at65b999e: successful stderr omitted |Repaired af9ddd5; exact empty successstderr oracle and executable noisy-success control; resolved in independent re-review atd709c01. No production defect/repair. |
+| CR-P1-02 |Material test assertion gap at65b999e: override/default/cwd locations coincided |Repaired d709c01: separate app/caller/fixture locations, decoy bytes, default othercwd and override/default executing controls; resolved by re-review. No production defect/repair. |
+| Independent runtime-permission attempt |Initial sandbox build TS5033/EPERM could not write ignored dist output |Resolved by authorized build retry on unchanged candidate. Original failed output preserved; not a target code defect. |
+| Independent verifier configuration |First mixed run23/26 passed,3 failed with a generated test key that did not match unchanged legacyAPI fixture configuration |Resolved by correcting verifier configuration to the legacy fixture key, without printing it; unchanged candidate/harness then26/26 passed. No expectation or target repair. |
+
+Original [code review](../.codemod/migrations/legacy-orders-modernization/reports/p1-code-review-initial.md) and [affected re-review](../.codemod/migrations/legacy-orders-modernization/reports/p1-code-rereview.md) preserve exact findings, locations and execution limits. Independent phase-verifier findings/control results are authoritative in its linked report below; no missing result is silently treated as a pass.
+
+### Exact executed mixed-phase command and full development output
+
+Environment: Node22.23.2/npm10.9.8; TypeScript5.9.3 and @types/node22.20.7 from package-lock. `npm run typecheck` and `npm run build` exited0. The final command below ran from the pilot code checkout at the tested candidate, with permission for the temporary local HTTP server. Each fixture uses isolated stores. No production job was run.
+
+```bash
+SERVER_CMD="node server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
+```
+
+This is **legacy API + target invoice job**, not a full-target API run. `dist/server.js` does not exist inP1, so the original request to run both new commands cannot yet be fulfilled. Existing test/parity.test.js remains byte-for-byte unchanged;21 additional pilot checks plus its5 tests produce26. Runtime-native failing stack paths are normalized only in the source-comparison fixtures (exception class/code retained); successful stdout/stderr and store strings are exact. These are nine scenarios, not nine exhaustive business contracts.
+
+Full actual development command output:
+
+```text
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: money-boundaries via jobs/invoice.js
+ok 1 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 62.914541
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 2 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 80.001834
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 3 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 70.789083
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 4 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 68.296417
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 5 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 39.178834
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 6 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.032667
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 7 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 38.83875
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 8 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.852084
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 9 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 39.385791
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 10 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.619291
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 11 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 38.657791
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 12 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.190541
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 13 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 39.632125
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 14 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.790916
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 15 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 36.700292
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 16 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.443291
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 17 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 39.002916
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 18 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.776166
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 19 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 41.246667
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 20 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 38.045542
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 21 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.463041
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 22 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 111.557292
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 23 - hold and release require the API key
+  ---
+  duration_ms: 1.573958
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 24 - invoice job skips held orders until released
+  ---
+  duration_ms: 76.160208
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 25 - invoice totals match finance rules
+  ---
+  duration_ms: 0.436417
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 26 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.472458
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 945.251959
+```
+
+### Independent phase evidence and remaining limits
+
+[Independent Phase1 verification report](../.codemod/migrations/legacy-orders-modernization/reports/phase-1-verification.md) and [full original independent output](../.codemod/migrations/legacy-orders-modernization/reports/p1-independent-output.txt) bind the exact accepted candidate, run times, actual counts, assertions and meaningful failing controls. The verifier did not author production code or tests and did not execute the source; its oracle is the recorded fixed-source observations plus approved contracts. Implementation-owned source comparison and independent target judgment are distinct evidence.
+
+Known source two-save/concurrency limitations are preserved, not repaired; tests exercise second-save failure on synthetic data rather than promising recovery. API hardcoded demo configuration/Jenkins remain later-phase issues. No external scheduler/Jenkins run, finance delivery, real-secret audit, production deployment, main merge or whole-migration verification is claimed. A full compiled API+job run and actual Actions results remain future work. No P2/P3 code or final verification was started by the P1 request.
