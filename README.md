@@ -3,6 +3,26 @@
 A deliberately old-fashioned Node.js order service, used to demonstrate an evidence-led
 code modernization with OpenAI Codex and the CodeMod plugin. It is a demo app: do not deploy it.
 
+## Migration progress
+
+The modernization is tracked on [`codex/codemod/state/legacy-orders-modernization`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization). Each checkpoint is a separate commit so earlier iterations remain reviewable. The implementation branch is `codemod/modernize`; implementation has not started.
+
+**Goal:** Node.js 22, TypeScript, Fastify or Express 5, input validation, secrets supplied outside code and CI, and GitHub Actions replacing Jenkins. Preserve the HTTP API and invoice-job CLI contracts and produce identical invoices.
+
+**Current status (2026-12-08):** Intent accepted; preflight recorded. The existing five parity tests pass on Node 22.23.2. GitHub access is verified; remote `main` remains at baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, with no Actions runs. Target compiler/framework validation is deferred until the migration brief defines the build. External scheduler, Jenkins history, and finance handoff remain unverified. Passing the current tests does not yet prove identical output from a migrated implementation.
+
+- [Migration home](.codemod/migrations/legacy-orders-modernization/README.md)
+- [Accepted intent](.codemod/migrations/legacy-orders-modernization/reports/migration-intent.md)
+- [Preflight results and remaining gaps](.codemod/migrations/legacy-orders-modernization/work/WORK-002.md)
+- [Dated migration updates](.codemod/migrations/legacy-orders-modernization/updates.md)
+- [Checkpoint history](https://github.com/dantasl/codemod-lab-legacy-orders/commits/codex/codemod/state/legacy-orders-modernization)
+
+| Iteration | Checkpoint |
+| --- | --- |
+| Intent accepted; preflight started | [`caf5eab`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/caf5eab8379a86e7f9389cd0390d3a3bdd7f02f9) |
+| Initial preflight results | [`542b629`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/542b629) |
+| GitHub restored; Node 22 parity passed | [`e3a125d`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/e3a125d) |
+
 ## What the service does
 
 - An HTTP API to place orders and to put them on hold or release them.

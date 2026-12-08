@@ -23,3 +23,7 @@ GitHub CLI browser authentication completed as dantasl, stored in the OS keyring
 The installed nvm runtime v22.23.2 was discovered outside the initial default PATH. Using `source [local nvm initialization script]; nvm use 22; npm test` in the source checkout passed 5/5 tests, 0 failures, reported duration 315.83 ms (npm 10.9.8). This corrects the earlier inference that Node 22 was unavailable. The default system Node remains v26.8.1. No source change or runtime install was needed.
 
 Remaining target compiler/framework validation is deferred until the migration brief defines the target build. External scheduler, Jenkins history, deployment host and finance handoff are not supplied by GitHub access; repository documentation alone does not establish their existence or accessibility. Existing parity tests do not prove whole-output equivalence for a future target.
+
+## 2026-12-08 — Repository publication authorized
+
+Requester authorized publishing iterations on a separate branch and updating the root README. The authoritative state branch will be published to origin/codex/codemod/state/legacy-orders-modernization. Root README now links intent, preflight evidence, updates and checkpoint history. Earlier local-only notes describe the prior policy.

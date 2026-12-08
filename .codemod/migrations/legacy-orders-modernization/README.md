@@ -9,7 +9,7 @@ Modernize the legacy-orders Node.js order service while preserving the HTTP API 
 | Provider | git |
 | Repository | https://github.com/dantasl/codemod-lab-legacy-orders.git |
 | State branch | codex/codemod/state/legacy-orders-modernization |
-| Publication | Local only; no push authorized |
+| Publication | Verified checkpoint pushes authorized by requester to origin/codex/codemod/state/legacy-orders-modernization; no force push |
 | Migration ID | legacy-orders-modernization |
 | Root | .codemod/migrations/legacy-orders-modernization/ |
 | Report store | reports/ |
