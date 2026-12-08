@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-028](WORK-028.md) |
-| State | In Progress |
+| State | In Review |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-027](WORK-027.md) |
@@ -34,6 +34,20 @@ Proposed issue branch `codemod/issue-029-api` → immediate parent `codemod/mode
 
 **Outcome:** not_run
 
+**Corrected implementation candidate:**4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c on codemod/issue-029-api; awaiting affected independent code re-review/integration.
+
+**Source characterization:**21 HTTP steps captured before port in db9400efd1d1755df8eba73c7191946fcc41319c from fixed6068ea3 in an isolated runtime; exact status/content-type/body/stored bytes/stderr, normalizing only generated ISO timestamps for those fixtures. Target oracle is committed API baseline data, not target output. Two entrypoint comparisons exercise preserved behavior; V1–V5 policy tests are separate expected deltas.
+
+**Implementation:** Express5.3.0 + types5.0.6; strict TS shared store/config wrappers. API validation is pure/no-coercion/no-write on rejection with finite arithmetic, byte cap1MiB, original auth/error/method/tail contracts except explicit deltas, runtime-only key, bounded500, allowlisted known staticbytes. Invoice/store algorithm and original test/static/seed bytes unchanged. Root/compiled commands and imports preserved.
+
+**Development evidence:** Node22.23.2/npm10.9.8, TS5.9.3; typecheck/build pass. Exact command SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test:42 collected/executed/passed,0 failed/skipped.16 API/policy tests +21 P1 checks +5 unchanged harness tests. [Full output](../reports/p2-development-output.txt). Six executing disposable regression controls (health, validation and prior invoice controls) rejected as intended; not target failures. Actual active duration Unknown; original command start/stop times were not separately captured.
+
+**Independent findings:** [Initial review](../reports/p2-code-review-initial.md) at79814b5 reproduced P2-CR-01 unguarded exported listen andP2-CR-02 file/directory symlink static escape on synthetic Node22 copies. Repaired in c6383a8b8804ce865050a8d53b1306d23fdd5feb and4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c; affected re-review pending. Added root/compiled missing/empty-key bind assertions (exit1/no callback/value-free diagnostic), file+dirsymlink404, and retained normalasset/sourceparity. No new policy beyond V3/V4; no adversarial local-writer race guarantee.
+
+**Scope limits:** No Jenkins/Actions implementation, live data, real secrets, scheduler/finance delivery, main merge or final whole-target verification. No test skipping or oracle weakening. Public records omit machine paths/package installation identifiers; review's approximate probe duration omitted from public copy, substantive result unchanged.
+
 ## Activity
 
 - 2026-12-08T22:11:25+00:00 — Codex: Started P2 from independently verified code parent d709c019b9d725e0014a6a6bd8f72e8918e06df8. Verified code integration parent/remote and no pilot-ref collision. Preserve untracked packages and source baseline. Estimate Unknown; no production operations.
+
+- 2026-12-08T22:21:40+00:00 — Codex: Corrected candidate development complete; handed to independent re-review. Work estimate/active split Unknown; review waiting not counted as active.
