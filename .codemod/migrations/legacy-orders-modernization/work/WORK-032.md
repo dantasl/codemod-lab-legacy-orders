@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-031](WORK-031.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-030](WORK-030.md) |
@@ -33,3 +33,7 @@ Proposed issue branch `codemod/issue-032-ci-handover` → immediate parent `code
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T22:32:48+00:00 — Codex: Started P3 from independently verified4b921e6. Direct integration feasible (push permission), no issue-ref/PR collision. Actions enabled; main branch protection absent (read-only observation, not changed). Official action release tags resolved before pinning. Work estimate Unknown; no production operations.
