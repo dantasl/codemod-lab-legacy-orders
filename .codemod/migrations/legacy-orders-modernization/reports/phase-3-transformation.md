@@ -41,3 +41,7 @@ Phase3 accepted complete 2026-12-08T22:44:23+00:00 under standing POC technical 
 | Required review/acceptance/publication | Independent code review no blockers; independent phase result verified; exact remote readback; standing-authorized acceptance recorded WORK-031/033 |
 
 No target/contract/required harness findings, no unresolved runtime findings; no repair needed. Initial verifier setup errors (unsupported archive keyword, install before correct extraction/missing lockfile, wrong helper-checkout read) were preserved and corrected without candidate edits. Initial author policy finding was repaired before reviewed candidate. Known storage partial-save/concurrency and external operations limits remain. Final verification, main merge, deploy and cutover remain outside this completed phase.
+
+## Later whole-target handoff
+
+2026-12-08T23:04:23+00:00 — Current candidate840ce044c0fda0b171820d13c7c27fa76859158f differs only in reviewed README/handover [WORK-034](../work/WORK-034.md). [Whole-target final report](target-verification.md) independently verifies this actual candidate,58 unique groups and required controls, accepted after independent synthesis review. Original P3 phase execution above remains attributed79842b3. Transform rechecked current head/checks and cumulative PR#1 is now ready for review, not merged. Migration-wide completion remains separately owned.

@@ -9,11 +9,16 @@ The modernization is tracked on [`codex/codemod/state/legacy-orders-modernizatio
 
 **Goal:** Node.js 22, TypeScript, Fastify or Express 5, input validation, secrets supplied outside code and CI, and GitHub Actions replacing Jenkins. Preserve the HTTP API and invoice-job CLI contracts and produce identical invoices.
 
-**Current status (2026-12-08):** All three phases are implemented and independently verified on `codemod/modernize`, current candidate79842b32894a9d66cbabcce49d7524c262acad09. Phase3 verification found no scoped issues; independent real failure controls and restoration passed. The Node22 Actions replacement passes46 tests and six executing regression controls on issue/integration/PR events. Jenkins is removed; workflow is check-only, pinned, read-only and uses generated test configuration. One cumulative [draft PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) remains draft pending whole-target verification. No main merge, production continuity/deployment or whole-migration completion is claimed.
+**Current status (2026-12-08):** Whole-target independent verification is **verified and accepted** on exact candidate840ce044c0fda0b171820d13c7c27fa76859158f, published on `codemod/modernize`. All58 unique required groups passed:46 committed tests and12 independent supplemental checks. Six existing and five independent controls proved assertion sensitivity/failure propagation; all required coverage and S1–S3 checks are met, with no target defects or required application repair. Current GitHub Actions push/PR runs pass. [PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) is ready for review and remains unmerged. README/handover navigation is updated on the code branch; this state branch owns the complete report/logs. No production continuity/deployment or migration-wide completion is claimed; historical preflight/lifecycle reconciliation remains separately owned.
 
 - [Evidence-only lab report](docs/LAB-REPORT.md) — stage snapshots, behavior catalog, independent review and privacy correction
 - [Migration home](.codemod/migrations/legacy-orders-modernization/README.md)
-- [Current API/job code and run instructions](https://github.com/dantasl/codemod-lab-legacy-orders/blob/79842b32894a9d66cbabcce49d7524c262acad09/README.md#phase-3-ci-and-handover)
+- [Current API/job code and run instructions](https://github.com/dantasl/codemod-lab-legacy-orders/blob/840ce044c0fda0b171820d13c7c27fa76859158f/README.md#migrated-service-and-verification)
+- [Final whole-target report](.codemod/migrations/legacy-orders-modernization/reports/target-verification.md)
+- [Independent execution and all per-case results](.codemod/migrations/legacy-orders-modernization/reports/final-execution.md)
+- [Independent synthesis review](.codemod/migrations/legacy-orders-modernization/reports/final-synthesis-review.md)
+- [Accepted whole-target coverage map](.codemod/migrations/legacy-orders-modernization/reports/final-behavior-coverage.md)
+- [Integrated final execution](.codemod/migrations/legacy-orders-modernization/work/WORK-022.md)
 - [Phase3 CI/handover report](.codemod/migrations/legacy-orders-modernization/reports/phase-3-transformation.md)
 - [Independent Phase3 verification](.codemod/migrations/legacy-orders-modernization/reports/phase-3-verification.md)
 - [Integrated hosted Actions success](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48178783336)

@@ -1,0 +1,209 @@
+{
+  "candidate": "840ce044c0fda0b171820d13c7c27fa76859158f",
+  "utc": "2026-12-08T22:56:04.430693+00:00",
+  "tracked": [
+    {
+      "file": ".env.example",
+      "gitBlob": "a874b59b9c39378af70689166b2b0890b6477159",
+      "sha256": "25cf9c93b3036e37abab61825f08ef1609aea033435938d5242853bc5367a0c3"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "gitBlob": "2231906aadfe32f03d9c76c6be2fa79cc1044f66",
+      "sha256": "d47c71eac50dc736964e524df7b38bda44f273be31409680c21bb6488c02f055"
+    },
+    {
+      "file": ".gitignore",
+      "gitBlob": "dd6ef195f876d17ebb078eb6384cec4f83eeb345",
+      "sha256": "b6036c5b28453d75d69928d9db27fad6ab3c4769a41396cb4d514137a0fc8608"
+    },
+    {
+      "file": ".nvmrc",
+      "gitBlob": "2bd5a0a98a36cc08ada88b804d3be047e6aa5b8a",
+      "sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
+    },
+    {
+      "file": "README.md",
+      "gitBlob": "474bbf7284c7beef11c5aade76efb9da547bd035",
+      "sha256": "4930e7e8ab49fb42c95ffab4ca218073008dda52344615745e3ff125cf4a8fec"
+    },
+    {
+      "file": "config.js",
+      "gitBlob": "7a35ef910788f49b9bd2228ac12bd49f3aebbd70",
+      "sha256": "ed6c761031391f41973633ed200310faf4cd45c5e0871c4dbe9eb7dbcd4df32c"
+    },
+    {
+      "file": "data/invoices.json",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "data/orders.json",
+      "gitBlob": "b6859c3cb5c67bf7af548f952bacd9851c157b03",
+      "sha256": "bbad179a43e5e8f22c5ac8d00479e6441f0fff5aed6bf648a2712df96f9b94c8"
+    },
+    {
+      "file": "docs/HANDOVER.md",
+      "gitBlob": "69cedaa3b32bd6c6fb807897770f955c8b3e6be1",
+      "sha256": "fdcefdb6fe9d98b10b27e227cb9cfeaa9cdd8dac2b20dd6778d31311a014d1ea"
+    },
+    {
+      "file": "docs/RESULTS.md",
+      "gitBlob": "6d6d1514e88f97ca82a6fcb53c2c6d226832465e",
+      "sha256": "bce7aa541308fc3f7d1eecb755b85b861d88d9099431ba5f2808f9be12f6b502"
+    },
+    {
+      "file": "docs/RUNBOOK.md",
+      "gitBlob": "b898406595617dfaa631e54f99f063ea372e4a18",
+      "sha256": "310c5120eb3f1c0a2d411f9c4514654540fec33fd818b7c7ecbf996c069ce49b"
+    },
+    {
+      "file": "jobs/invoice.js",
+      "gitBlob": "bfbf5bd515898758bab7c845191b6e042ce55e82",
+      "sha256": "358da0833c5c26fce1dc583ef295bd6eb605480a3e70388300c61b650572df54"
+    },
+    {
+      "file": "lib/store.js",
+      "gitBlob": "d1b1b3c4567ee3f29369ad0cb557be837ecb196a",
+      "sha256": "421bf708f3c688186c197a9bbb559d66765a0f2be1e4c501a1085bf0f82d2e5e"
+    },
+    {
+      "file": "package-lock.json",
+      "gitBlob": "916478805832642f379da67437a05df4c23d7e48",
+      "sha256": "851fc054c356dfc1fed34054997c85e64cd58d881cf38f000a677eeb3dc5d485"
+    },
+    {
+      "file": "package.json",
+      "gitBlob": "654d11330217c54a92f910e38fefbb175fa7458d",
+      "sha256": "e7ea67aea1b9ca8a66a11f06c7abfe8e0551fac3421094bf819b3d5681badd9c"
+    },
+    {
+      "file": "public/admin.html",
+      "gitBlob": "cf8c12c86f44831469a400dd41be8076565fbf2b",
+      "sha256": "235621060f947f5e7f2c69cfb19b926bdb2174ec914b8b95697b71d1873eae26"
+    },
+    {
+      "file": "scripts/capture-api-baseline.cjs",
+      "gitBlob": "98e76956f0875dd904ec33937fc65aa3cd8c76d2",
+      "sha256": "08f6c40d24b7b1af475570aafbbf79310d4606a4ab9f639cf89f8fc8e14b98f4"
+    },
+    {
+      "file": "scripts/capture-invoice-baseline.cjs",
+      "gitBlob": "39ab889f8ad4843d3353e92a0b231a14f9a7c831",
+      "sha256": "c71dfaa509ae5f4763b0679e3abbfb8cdda357dba60726d8dfbaf0a3f816ae7d"
+    },
+    {
+      "file": "scripts/check-repository-policy.cjs",
+      "gitBlob": "1edcd71a3c1dcd889a6133d503b0e05c4aa7c613",
+      "sha256": "4f1e661fefdfd2d3896c71570c78f069273155658013fdad3c52e102862fae13"
+    },
+    {
+      "file": "scripts/ci-check.cjs",
+      "gitBlob": "6efb45218d19c239005751da7496d17919a79c8c",
+      "sha256": "5d991c0034c809d2afbf9c5dc9028efb9519644ecd03d8a354701aed593c47bc"
+    },
+    {
+      "file": "scripts/probe-api-comparison.cjs",
+      "gitBlob": "abee3728e43f1aa40b6cd2d58935847ba2be63ac",
+      "sha256": "3d4ae91778c51b2cc7423e26a31c8f314e3fc608b4d6b65533f88d90d3e218bb"
+    },
+    {
+      "file": "scripts/probe-invoice-comparison.cjs",
+      "gitBlob": "89e1730c4ff1644fcb94011caea0cc7939efdd33",
+      "sha256": "ab1fbbc8b668040c92718b2c28ca9106b27d7c7c66b360a0a1c22c04ccbf98eb"
+    },
+    {
+      "file": "server.js",
+      "gitBlob": "f51daa66b0f61c92902d66c44ad85d59bd4cffde",
+      "sha256": "d321a88a29e06dbd48abcd9f824fc0cf7cd6bde5dd0b6d015ddb76d696b72e35"
+    },
+    {
+      "file": "src/config.ts",
+      "gitBlob": "e88b0f869b01fa50675d8882870654c2165018b5",
+      "sha256": "3578d77598fc29dc98e0c072800543c4bdd37d82169ff875379312235d735d3a"
+    },
+    {
+      "file": "src/jobs/invoice.ts",
+      "gitBlob": "c18ae74bee5890765162969bce184d67a78a3925",
+      "sha256": "c05986953c23b6cb85c0ee6e52bc78f1de6cbe145d12600aa0e9a5c4755bb131"
+    },
+    {
+      "file": "src/lib/store.ts",
+      "gitBlob": "b147202e960aed28badf7e5539a66f734c031eb6",
+      "sha256": "1dfa7a77be5f019d29279072f2500794f62daa3c65fc4beb29b4b89f5647b722"
+    },
+    {
+      "file": "src/server.ts",
+      "gitBlob": "99ba7e7e16ea9fed1b30540e5cbc3e9d86f741cd",
+      "sha256": "b3446cfcad7f633712cebe5c8486a7dcd3766feb4cddff8f90bace1a957e52aa"
+    },
+    {
+      "file": "src/types.ts",
+      "gitBlob": "95856833d6522491dc87050f61c2d69ab6afe282",
+      "sha256": "774448ec0be2d4c64f03eca58de4dd5fd885f5e44a920181a281b8d5e5acf367"
+    },
+    {
+      "file": "src/validation.ts",
+      "gitBlob": "c272600117f2554cf72b053505a2ff7b335996a5",
+      "sha256": "7b44ff9e450bb06147f5383ab2d90049bba4e7b3df3342ac921766fd086c0724"
+    },
+    {
+      "file": "support/api-scenarios.cjs",
+      "gitBlob": "dd8b2d67ce5459a7789916dd6e0cfb05001ccbda",
+      "sha256": "c62289342084c135e75277864fba9380841f1ab3b34293c45354c5a8a2196a92"
+    },
+    {
+      "file": "support/invoice-scenarios.cjs",
+      "gitBlob": "59c03c29bbb676364913415cdd6aac4419e21420",
+      "sha256": "b04371467092f2e494bd81ea3685e704e646838ed95d8cbca853a3be9cc96ed4"
+    },
+    {
+      "file": "test/api-contract.test.cjs",
+      "gitBlob": "697e00f1daf01c153531308ee78b7e0e70a7003a",
+      "sha256": "b6e5c88c9f7c1632a650bb6899a97389d5c3ecf9e69c39beff6d5e08e4689ca1"
+    },
+    {
+      "file": "test/ci-policy.test.cjs",
+      "gitBlob": "dea789e5a7aa191ca5373f731db15858f8c312c2",
+      "sha256": "568b33d3b2224c2833f62e686ee71207e810cdf5a94f614c115be17c1048a937"
+    },
+    {
+      "file": "test/fixtures/api-baseline.json",
+      "gitBlob": "8b536b689381b09965e54c6ec38573f096e267ff",
+      "sha256": "292e505508ec104e69a1408beb5fe4c1d03e60cd315c00b981db0407bef10a10"
+    },
+    {
+      "file": "test/fixtures/invoice-baseline.json",
+      "gitBlob": "340cb18e630ca0a957380a133ce6dde6614b8be7",
+      "sha256": "96f6afe88fce5d6c5197dff44ded9f29c6bfafb380615a99a0c07b56837d312d"
+    },
+    {
+      "file": "test/fixtures/invoice-cases.json",
+      "gitBlob": "91bd4d92acc4b6346edb3cd07cb899582612d2ac",
+      "sha256": "7a42b1a15a87f932effe88bb8c233fbf6510e81265ae6f80e6a5ae4c670e451b"
+    },
+    {
+      "file": "test/invoice-pilot.test.cjs",
+      "gitBlob": "ceae0fc744135335b3a7e80a5c2a562a12bf0bde",
+      "sha256": "f104d61cbf5fbcf54ad5d27801f2c45c35377d5bc57c4737e9876a455841ca1f"
+    },
+    {
+      "file": "test/parity.test.js",
+      "gitBlob": "1f4e173783fbf14745723450e2a71a24f48bea95",
+      "sha256": "91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b"
+    },
+    {
+      "file": "tsconfig.json",
+      "gitBlob": "45316ff3ae13cfa9edaa58b61f83509363af578e",
+      "sha256": "001b4656d5787655c5c962ae4d1edd19e6d102b24fdf25d768ef20fe424dea05"
+    }
+  ],
+  "compiled": {
+    "dist/config.js": "0eb7d886c6b06b7840f515e685179e45376be2f00c35bc59bc47918efd73dfb7",
+    "dist/jobs/invoice.js": "6fba84b664ffc41535a80cfea9a28704c355c7daa3c5e595f1e02cf21b84e22d",
+    "dist/lib/store.js": "198d6ece8289edf98f8c87df531ff64aa3d6738805f6414d00b4d11abe61b717",
+    "dist/server.js": "10eae857ce8ff0e4b7080686d7e24d1d9b65f2572d4091db7d2273ddb86d74b7",
+    "dist/types.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "dist/validation.js": "fa8eb6a5032e3210834854e37f88661efcf04ac02c3427c5b713df5cce148f7d"
+  }
+}

@@ -42,7 +42,7 @@ Completion records reviewed readiness and does not authorize implementation.
 
 ## Migration
 
-Implementation breakdown is tracked under the [migration brief](reports/migration-brief.md): P1 [WORK-025](work/WORK-025.md), P2 [WORK-028](work/WORK-028.md), P3 [WORK-031](work/WORK-031.md), each with one implementation slice and a separate independent verification record. All three implementation phases are integrated on codemod/modernize at79842b32894a9d66cbabcce49d7524c262acad09. P1/P2/P3 independent phase checks are complete. Whole-target verification remains pending; cumulative draft PR#1 is not merge authorization.
+Implementation breakdown is tracked under the [migration brief](reports/migration-brief.md): P1 [WORK-025](work/WORK-025.md), P2 [WORK-028](work/WORK-028.md), P3 [WORK-031](work/WORK-031.md), each with one implementation slice and a separate independent verification record. All three implementation phases are integrated; current codemod/modernize candidate840ce044c0fda0b171820d13c7c27fa76859158f includes a reviewed documentation-only follow-up. P1/P2/P3 independent phase checks are complete. Whole-target verification is verified/accepted; cumulative PR#1 is ready for review, not merged. Migration lifecycle remains In Progress pending separately owned reconciliation; verification is not merge authorization.
 
 ### Completion criteria
 
@@ -52,7 +52,7 @@ Implementation breakdown is tracked under the [migration brief](reports/migratio
 
 ## Final verification
 
-- [Verify target behavior — Whole migration](work/WORK-020.md) coordinates final mapping and integrated target verification after upstream acceptance.
+- [Verify target behavior — Whole migration](work/WORK-020.md) — Done/verified on840ce04 after accepted mapping, independent execution and independent synthesis review; [final report](reports/target-verification.md).
 
 ### Completion criteria
 
@@ -81,5 +81,9 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | P2 independent verification | [reports/phase-2-verification.md](reports/phase-2-verification.md) — verified |
 | Migration updates | updates.md |
 | P3 transformation | [reports/phase-3-transformation.md](reports/phase-3-transformation.md) — complete |
-| Cumulative draft review | [PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) — final verification pending |
+| Cumulative draft review | [PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) — ready for review, final verification accepted |
 | P3 independent verification | [reports/phase-3-verification.md](reports/phase-3-verification.md) — verified |
+| Final coverage | [reports/final-behavior-coverage.md](reports/final-behavior-coverage.md) — accepted |
+| Final execution | [reports/final-execution.md](reports/final-execution.md) — verified |
+| Whole-target final report | [reports/target-verification.md](reports/target-verification.md) — verified/accepted |
+| Synthesis review | [reports/final-synthesis-review.md](reports/final-synthesis-review.md) — no blockers |

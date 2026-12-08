@@ -1,6 +1,6 @@
 # CodeMod lab report — legacy-orders
 
-Latest iteration: [Phase3 CI and handover](#phase3-ci-and-handover-iteration) records the current candidate; earlier sections remain dated historical snapshots.
+Latest iteration: [Whole-target verification](#whole-target-verification-iteration) records the current candidate; earlier sections remain dated historical snapshots.
 
 ## Evidence boundary
 
@@ -1463,3 +1463,403 @@ All dates2026-12-08; these event timestamps are not stage effort. Hosted Node22.
 ### Independent phase result and remaining work
 
 Independent P3 verification is **verified**, completed2026-12-08T22:43Z and accepted 2026-12-08T22:44:23+00:00 under standing technical delegation. [Report](../.codemod/migrations/legacy-orders-modernization/reports/phase-3-verification.md) and [complete original sanitized output](../.codemod/migrations/legacy-orders-modernization/reports/p3-independent-output.txt) bind exact candidate79842b3, tests/fixtures/runtime, full local and hosted originals, and all39 restored tracked-file identities. Two independent full CI executions each collected/executed/passed46, failed/errored/cancelled/skipped/pending/unrun/unknown0, plus six existing executing controls per run. Three additional verifier-owned expected controls: epoch timestamp fails intended request-time assertion (1 executed/1 expected fail); real README path-policy failure exits1 before tests; real injected assertion executes47 tests/46 pass/1 expected fail, exits1 before controls. Every probe restored; final clean46/46. No scoped target/contract/required harness findings or unresolved runtime findings; no candidate repair needed. Initial unsupported archive-extraction argument, install without extracted lockfile and helper read in wrong checkout were corrected; originals remain in output, not relabeled as target failures. All required P3 exit criteria reconciled on WORK-031; Phase3 complete. Whole-migration final verification is unrun and required separately. Production finance receipt/scheduler behavior, external secret stores, crash/concurrent-writer guarantees and removal of cached prior-history copies remain unverified for the previously recorded reasons. No duration/effort or percent-complete estimate is made.
+
+
+## Whole-target verification iteration
+
+Explicit requester scope: whole-target independent checks, repair anything within standing pre-approved scope, update lab report and README. Technical review/acceptance remains delegated; no additional personal approval is requested or inferred. Source remains6068ea38722178b7ddae5ccffa89602c06ec437a. Current accepted integrated candidate840ce044c0fda0b171820d13c7c27fa76859158f is published on codemod/modernize. It differs from accepted P3 runtime candidate79842b3 only in README.md/docs/HANDOVER.md (7 additions/6 deletions); all runtime/check/fixture/dependency/workflow bytes are unchanged. Original phase results retain their actual candidate SHAs and unchanged-implementation compatibility basis; they do not substitute final execution.
+
+### Stage records and approval evidence
+
+| Stage | Start evidence | End evidence | Approval requested / recorded | Produced artifact/checkpoint |
+| --- | --- | --- | --- | --- |
+| Verify Target — coverage WORK-021 |8e34bc9 checkpoint2026-12-08T19:46:46-03:00 |a5c9934 checkpoint2026-12-08T19:50:23-03:00, map prepared/accepted | Standing POC technical delegation; independent non-author map reviewed by coordinator, G1–G5/S1–S3 explicitly required | [Coverage map](../.codemod/migrations/legacy-orders-modernization/reports/final-behavior-coverage.md), WORK-021 Done |
+| Transform — handover-only WORK-034 | WORK-034 recorded2026-12-08T22:48:14+00:00 | Code840ce04 commit2026-12-08T19:48:18-03:00; accepted integration2026-12-08T22:49:56+00:00, documented in a5c9934 | Independent non-author doc review no blockers; accepted under standing authority | README.md6 added/5 deleted; docs/HANDOVER.md1 added/1 deleted; [review](../.codemod/migrations/legacy-orders-modernization/reports/final-handover-doc-review.md) |
+| Verify Target — independent WORK-022 |a5c9934 checkpoint2026-12-08T19:50:23-03:00 after map acceptance/all phase gates | Final observations through22:56:54Z; coordinator accepted23:00:59Z | Explicit request/standing technical delegation; independent non-author execution | [Execution child](../.codemod/migrations/legacy-orders-modernization/reports/final-execution.md), WORK-022 Done |
+| Verify Target — parent WORK-020 | Substantive synthesis started23:00:59Z after accepted children | Parent accepted 2026-12-08T23:03:23+00:00 after independent synthesis review | Standing technical delegation, independent review no corrections/blockers | [Final report](../.codemod/migrations/legacy-orders-modernization/reports/target-verification.md), WORK-020 Done |
+
+These are recorded events/checkpoint times, not measured effort or estimated stage durations. All15 approved behaviors and their source-line links remain unchanged in earlier catalog section and current approved catalog; no behavior or brief amendment occurred here.
+
+### Required independent execution
+
+[Accepted map](../.codemod/migrations/legacy-orders-modernization/reports/final-behavior-coverage.md) SHA25600f4bb49e723e5cc8c8e14c61756d6bdd538ffaf52636f6b0e0db0c85b73299d binds840ce04, approved catalog bloba18149ff0c1592c93cb514e4ea36c924c934b3c3 and brief blob522efdcdf832c50c977e509a45bf26dc52ac442a. All15 behaviors/fourD/threeDC/V1–V6 map to exact existing assertions plus required verifier-owned G1–G5 integrated journey/dispatch/validation/persistence/CLI probes, and S1–S3 architecture/security/CI/hosted checks. Map acceptance is not target success. Independent whole_target_verifier has task-only context and authored neither implementation nor committed tests. No source execution or golden regeneration is authorized in verification.
+
+Current exact-candidate hosted [push48180485607](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48180485607) completed success2026-12-08T22:49:40Z–22:49:55Z; [PR48180495321](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48180495321) success22:49:44Z–22:50:02Z, API head840ce04. PR synthetic-merge checkout remains distinct from exact candidate push. These are current hosted executions; original79842b3 runs remain attributed historical evidence. Final local execution, required probes, controls/restoration, findings and synthesis are pending at this intermediate checkpoint. No target pass, repair or migration completion is claimed yet.
+
+
+### Final execution evidence and exact full output
+
+[Independent execution child](../.codemod/migrations/legacy-orders-modernization/reports/final-execution.md) is now verified/accepted under standing POC technical delegation; [full original sanitized bundle](../.codemod/migrations/legacy-orders-modernization/reports/final-output.txt) preserves all attempts, per-case observations, current hosted original logs, manifests and source code. Exact candidate840ce044c0fda0b171820d13c7c27fa76859158f. Approved catalog and brief unchanged; no source/golden execution.
+
+Node22.23.2/npm10.9.8. Actual commands: `npm ci --ignore-scripts`, `npm run ci:check` (typecheck/build/policy, **`SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test`**, six existing executing controls). Fixture key is generated/unlogged. Supplemental checks use Node's test runner with FINAL_CANDIDATE_ROOT pointing to the isolated exact candidate; independent controls invoke their published source with that disposable root argument. Machine absolute command paths are replaced by declared placeholders in the original bundle. [Supplemental source](../.codemod/migrations/legacy-orders-modernization/reports/final-probes.cjs), [control source](../.codemod/migrations/legacy-orders-modernization/reports/final-controls.cjs), [static source](../.codemod/migrations/legacy-orders-modernization/reports/final-static.py) and [full manifest](../.codemod/migrations/legacy-orders-modernization/reports/final-manifest.json) are reproducible artifacts, not changes to committed target tests.
+
+The complete restored CI output, including the entire requested compiled-target npm-test output, follows verbatim from the original bundle:
+
+```text
+CONTROL/RESTORATION UTC 2026-12-08T22:54:14.079392+00:00 COMMAND npm run ci:check
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+[check] target tests
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 83.195625
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 81.865292
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 86.535416
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 70.590375
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 74.601125
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 71.05475
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 79.028291
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 375.726833
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 73.025084
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 69.075875
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 359.247459
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 72.412583
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.432959
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 68.05675
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 100.119667
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 79.776083
+  type: 'test'
+  ...
+# Subtest: CI pipeline stops on each failed stage instead of masking failures
+ok 17 - CI pipeline stops on each failed stage instead of masking failures
+  ---
+  duration_ms: 1.520959
+  type: 'test'
+  ...
+# Subtest: CI pipeline fails closed on spawn error, signal and missing result
+ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+  ---
+  duration_ms: 0.79875
+  type: 'test'
+  ...
+# Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+  ---
+  duration_ms: 0.237417
+  type: 'test'
+  ...
+# Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+  ---
+  duration_ms: 0.674917
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 21 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 67.39
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 22 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 71.661666
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 23 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 63.055292
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 24 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 61.468708
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 25 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 32.94375
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 26 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.52
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 27 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 37.330625
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 28 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.333584
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 29 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 38.342459
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 30 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.1615
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 31 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 35.814208
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 32 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.258625
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 33 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 32.998208
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 34 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 36.503292
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 35 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 36.831125
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 36 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 31.750667
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 37 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 36.08875
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 38 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.5035
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 37.018208
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 37.406042
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 41 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.430292
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 42 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 111.951542
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 43 - hold and release require the API key
+  ---
+  duration_ms: 2.590666
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 44 - invoice job skips held orders until released
+  ---
+  duration_ms: 67.284333
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 45 - invoice totals match finance rules
+  ---
+  duration_ms: 0.448959
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 46 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.4465
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1796.465417
+[check] API assertion controls
+Expected control: executing health-status regression rejected by baseline API comparison.
+Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+[check] invoice assertion controls
+Expected control: executable 9% tax mutation rejected by exact-output comparison.
+Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+Expected control: cwd-relative default rejected by exact-output comparison.
+All required check stages passed. No deployment performed.
+EXIT 0 END 2026-12-08T22:54:18.708622+00:00
+```
+
+### Final counts, controls, findings and repairs
+
+| Actual run | Collected/executed | Passed | Failed | Disposition |
+| --- | --- | --- | --- | --- |
+| Initial sandbox committed suite22:50:46–22:50:54Z |46 |28 |18 | EPERM readiness/network attempt preserved; authorized retry below establishes actual target result |
+| Initial sandbox supplement22:52:22–22:52:23Z |11 |4 |7 | Network setup failures preserved; no target defect inferred |
+| Authorized full target CI22:52:45–22:52:50Z |46 |46 |0 | All six existing controls also pass |
+| Restored full target CI22:54:14–22:54:18Z |46 |46 |0 | All six existing controls also pass |
+| Final complete supplemental suite22:55:46–22:55:50Z |12 |12 |0 | Exact final source includes repeated-action persistence spy |
+| Unique required test groups |58 |58 |0 | Final errored/cancelled/skipped/pending/unknown/required-unrun0; repeated executions not added to unique count |
+
+Supplemental coverage closes G1–G5: exact shared API→hold→job→release→rerun bytes through both root/compiled pairings; duplicate reads/ID scan/error ordering; UTF8 body-byte and finite/pure validation; explicit load/save/failure sequence/serialization; real npm/start/invoice/import/config/shutdown paths; repeated actions each save orders and never invoices. Twelve observed groups and exact assertions appear individually in the execution child. Temporary actual-startup tests constrain native listen host to loopback using a disclosed verifier-only adapter, while candidate port/key/startup behavior is retained; no app file changed. Final serialized39/39 tracked files match accepted Git objects; removed scratch dist and clean rebuild22:56:04–22:56:05Z reproduces all six compiled hashes. Actual final child evidence bundle assembled22:56:54Z; no effort estimate inferred.
+
+All five new verifier-owned controls were effective: strict discount boundary, rounded tax-base regression, old valid timestamp, ignored held eligibility, and actual test-failure propagation. Four execute the app successfully then fail the intended assertion; fifth executes real CI with47 tests/46 pass/1 intended assertion fail and exit1 after passing build/policy, before later control stages. Restored same checks pass. Six existing controls remain distinct author-owned checks executed anew; they are not extra ordinary tests. Full failing-control output retained rather than suppressed.
+
+**Target findings0; unresolved required contract/harness/runtime findings0; application repairs0.** Initial EPERM setup attempts were resolved by authorized sandbox escalation. Early concurrent manifest sampling overlapped deliberate scratch test mutation and correctly found that temporary change; final serialized sampling after mutation restoration passed. Verifier-only documentation check initially required literal `concurrency` while handover says `concurrent-writer`; check corrected for equivalent meaning and passed. These two observations are verifier-harness corrections, not target repairs or approved-expectation changes. Original diagnostics remain in the bundle. No fixture or invoice expectation was weakened. Earlier P1/P2 findings/repairs remain preserved in their historical iterations.
+
+### Security, configuration and CI — final quoted evidence
+
+[Independent execution child](../.codemod/migrations/legacy-orders-modernization/reports/final-execution.md) states:
+
+> No runtime/pipeline key literal/fallback; generated fixture keys are not logged; tracked .env.example empty.
+
+> API500/error/auth/static checks disclose no stack/path/key. Harness/static/seeds exactly equal fixed baseline Git objects.
+
+> Fresh read-only npm audit returned0 vulnerabilities across77 dependencies; bounded registry advisory result, not exhaustive security proof.
+
+> Actual failed-test pipeline control proves failure propagation beyond regex/mock tests.
+
+> A static documentation assertion initially required literal word concurrency although HANDOVER says concurrent-writer; verifier-only check was corrected to accept equivalent documented meaning and passed.
+
+Current hosted push48180485607 exact checkout840ce04 completed46/46 plus6 controls on Node22.23.5/npm10.9.9 with read-only permission; complete original log and metadata retained. PR48180495321 is successful but separately attributed. Branch protection API still returned404 `Branch not protected`; no settings changed. The accepted policy allows the fixed demo literal only inside the byte-unchanged original parity harness, never runtime/pipeline fallback. External secret stores and arbitrary secret formats were not audited.
+
+### Synthesis and separately owned limits
+
+[Parent target verification](../.codemod/migrations/legacy-orders-modernization/reports/target-verification.md) reconciles every one of15 approved behaviors and V1–V6/verification-owned intent/brief criteria to met, precise case/source evidence and acceptance owner. Parent independent synthesis review is accepted 2026-12-08T23:03:23+00:00 after [review](../.codemod/migrations/legacy-orders-modernization/reports/final-synthesis-review.md) found no required corrections or blockers; WORK-020 Done/verified. Reviewed parent SHA256cc4f5d0e4f201e6d00315e701800cd205e0dc84d75c9db74813c2abada20c208, subsequently updated only acceptance/readiness metadata. Child execution and native technical acceptance remain distinct. Historical source description and approvals remain unchanged, no scope change or new approval inferred.
+
+Whole-target conformance is distinct from exhaustive source parity or live finance continuity. External scheduler/finance receipt/consumers, secret-store audit, production crash/concurrent-writer improvement and historical privacy cache removal remain unverified/outside scope on the accepted basis. Earlier preflight WORK-002/007 and migration-wide lifecycle reconciliation remain separately owned; this final-verification stage has not relabeled those records complete. No main merge, production data/schedule change, deployment or broader migration-completion claim. No elapsed-work, cost or percent-complete estimate is made.
+
+### Accepted final result and review handoff
+
+2026-12-08T23:04:23+00:00 — Whole-target verification accepted under standing technical delegation after independent synthesis review with no corrections/blockers. WORK-020/021/022 are Done, candidate840ce044c0fda0b171820d13c7c27fa76859158f, all required58 groups and11 unique controls complete. Transform re-read current head/remote/checks, marked [PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) ready for review and verified isDraft:false; [readiness evidence](../.codemod/migrations/legacy-orders-modernization/reports/final-pr-readiness.json). Main remains6068ea38722178b7ddae5ccffa89602c06ec437a. No merge, deploy or schedule change; migration-wide lifecycle remains separately owned. This final update supersedes this iteration's earlier explicitly intermediate pending status, while preserving original stage events and results.

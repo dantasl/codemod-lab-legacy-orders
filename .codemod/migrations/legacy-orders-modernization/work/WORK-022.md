@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Final verification |
 | Parent | [WORK-020 — Verify target behavior — Whole migration — System — Migration](WORK-020.md) |
-| State | In Progress |
+| State | Done |
 | Assignee | Codex |
 | User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md); [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md); [WORK-021 — Map final behavior and scenario coverage](WORK-021.md); [WORK-025](WORK-025.md); [WORK-027](WORK-027.md); [WORK-028](WORK-028.md); [WORK-030](WORK-030.md); [WORK-031](WORK-031.md); [WORK-033](WORK-033.md); [WORK-034](WORK-034.md) |
@@ -39,7 +39,7 @@ Independently execute accepted coverage against one integrated candidate after a
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** verified
 
 **Parent:** [Whole-migration verification](WORK-020.md).
 
@@ -52,3 +52,7 @@ Independently execute accepted coverage against one integrated candidate after a
 2026-12-08T22:49:56+00:00 — Codex: Candidate rebound to accepted doc-only840ce044c0fda0b171820d13c7c27fa76859158f, published codemod/modernize; WORK-034 Done. All executable/test/fixture/dependency/workflow bytes match accepted79842b3. Coverage identities refreshed before acceptance/execution; original phase evidence preserved with unchanged-runtime compatibility basis. Final execution still pending.
 
 2026-12-08T22:50:23+00:00 — Codex: All native prerequisites read/Done, including accepted WORK-021 and doc-only WORK-034. Explicitly started independent whole-target execution of accepted map on exact840ce04; original outputs and independent probes required. No broader completion/merge/deploy authorized.
+
+## Accepted execution
+
+2026-12-08T23:00:59+00:00 — Codex: Read original independent [execution evidence](../reports/final-execution.md), [complete output](../reports/final-output.txt), probe/control sources and manifests. Accepted under standing POC technical delegation. Exact published840ce044c0fda0b171820d13c7c27fa76859158f:46 committed +12 independent groups passed (58 unique), no required failed/errored/skipped/cancelled/pending/unrun/unknown groups. Six existing and five new controls proved sensitivity/failure propagation, restored fullCI46/46 and final supplement12/12. S1–S3 passed, all39 tracked and six compiled identities restored. No target defects or required repair. Original EPERM attempts and corrected verifier sampling/wording observations retained, not relabeled as target passes. Runtime22.23.2/npm10.9.8; current exact hosted push48180485607 independently inspected. No source/golden execution. Parent may synthesize accepted children on sameSHA now.

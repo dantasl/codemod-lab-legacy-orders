@@ -1,0 +1,2906 @@
+PRIVACY REDACTION: candidate, verifier-script, temporary, user, hosted-runner/tool-cache and hosted-system-bin absolute path prefixes replaced with labeled placeholders. Assertions/counts/statuses/original UTC timestamps retained. No keys printed. Initial environment and verifier auxiliary failures remain separately labeled.
+
+UTC 2026-12-08T22:50:46.076406+00:00 COMMAND node --version
+v22.23.2
+EXIT 0 UTC 2026-12-08T22:50:46.163022+00:00
+
+UTC 2026-12-08T22:50:46.163079+00:00 COMMAND npm --version
+10.9.8
+EXIT 0 UTC 2026-12-08T22:50:46.354398+00:00
+
+UTC 2026-12-08T22:50:46.354476+00:00 COMMAND npm ci --ignore-scripts
+
+added 77 packages in 410ms
+
+31 packages are looking for funding
+  run `npm fund` for details
+EXIT 0 UTC 2026-12-08T22:50:46.844420+00:00
+
+UTC 2026-12-08T22:50:46.844476+00:00 COMMAND npm run ci:check
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+[check] target tests
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+not ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 74.976167
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:10:3'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+not ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 75.195625
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:10:3'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+not ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 74.929958
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:14:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+not ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 70.012042
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:39:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+not ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 78.396375
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:49:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+not ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 76.363125
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:60:58'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+not ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 77.389542
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:60:58'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 370.567125
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+not ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 67.204916
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:60:58'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+not ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 69.579667
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:60:58'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 360.080167
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+not ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 66.074625
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:78:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.528375
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+not ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 65.746958
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:92:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+not ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 65.9105
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:98:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+not ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 65.216375
+  type: 'test'
+  location: '<candidate-root>/test/api-contract.test.cjs:107:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: CI pipeline stops on each failed stage instead of masking failures
+ok 17 - CI pipeline stops on each failed stage instead of masking failures
+  ---
+  duration_ms: 1.491292
+  type: 'test'
+  ...
+# Subtest: CI pipeline fails closed on spawn error, signal and missing result
+ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+  ---
+  duration_ms: 0.817625
+  type: 'test'
+  ...
+# Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+  ---
+  duration_ms: 0.3505
+  type: 'test'
+  ...
+# Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+  ---
+  duration_ms: 0.695333
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 21 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 73.785542
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 22 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 75.261959
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 23 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 70.677791
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 24 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 61.080792
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 25 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 40.978875
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 26 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.5685
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 27 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 42.336625
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 28 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.800125
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 29 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 42.772417
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 30 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.411
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 31 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 45.526208
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 32 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.035541
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 33 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 33.341167
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 34 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 39.123417
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 35 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 38.107958
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 36 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.139667
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 37 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 34.150291
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 38 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.691375
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 37.474792
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 32.472458
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 41 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.534875
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+not ok 42 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 5151.937458
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:54:1'
+  failureType: 'hookFailed'
+  error: 'server did not start'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:49:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: hold and release require the API key
+not ok 43 - hold and release require the API key
+  ---
+  duration_ms: 1.193375
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:63:1'
+  failureType: 'hookFailed'
+  error: 'server did not start'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:49:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: invoice job skips held orders until released
+not ok 44 - invoice job skips held orders until released
+  ---
+  duration_ms: 0.111458
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:68:1'
+  failureType: 'hookFailed'
+  error: 'server did not start'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:49:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: invoice totals match finance rules
+not ok 45 - invoice totals match finance rules
+  ---
+  duration_ms: 0.087541
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:82:1'
+  failureType: 'hookFailed'
+  error: 'server did not start'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:49:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: an invoiced order cannot be put on hold
+not ok 46 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 0.100167
+  type: 'test'
+  location: '<candidate-root>/test/parity.test.js:90:1'
+  failureType: 'hookFailed'
+  error: 'server did not start'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/parity.test.js:49:9)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 28
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5257.070292
+[failed] target tests
+EXIT 1 UTC 2026-12-08T22:50:54.662738+00:00
+
+PROBES START 2026-12-08T22:52:22.080809+00:00
+TAP version 13
+# Subtest: G1 exact integrated journey server.js + dist/jobs/invoice.js
+not ok 1 - G1 exact integrated journey server.js + dist/jobs/invoice.js
+  ---
+  duration_ms: 70.020625
+  type: 'test'
+  location: '<verifier-probes>:13:113'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: G1 exact integrated journey dist/server.js + jobs/invoice.js
+not ok 2 - G1 exact integrated journey dist/server.js + jobs/invoice.js
+  ---
+  duration_ms: 66.128709
+  type: 'test'
+  location: '<verifier-probes>:13:113'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: G2 dispatch, duplicate reads, persisted values and ID allocation
+not ok 3 - G2 dispatch, duplicate reads, persisted values and ID allocation
+  ---
+  duration_ms: 67.560125
+  type: 'test'
+  location: '<verifier-probes>:31:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: G3 validator pure schema/nonfinite matrix and same line references
+ok 4 - G3 validator pure schema/nonfinite matrix and same line references
+  ---
+  duration_ms: 0.891958
+  type: 'test'
+  ...
+# Subtest: G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+not ok 5 - G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+  ---
+  duration_ms: 65.449625
+  type: 'test'
+  location: '<verifier-probes>:49:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated server exited before readiness'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (<candidate-root>/support/api-scenarios.cjs:38:62)
+    Object.onceWrapper (node:events:634:26)
+    ChildProcess.emit (node:events:519:28)
+    ChildProcess._handle.onexit (node:internal/child_process:293:12)
+  ...
+# Subtest: G4 explicit invoice load/calculate/save sequence and failure effects
+ok 6 - G4 explicit invoice load/calculate/save sequence and failure effects
+  ---
+  duration_ms: 4.549792
+  type: 'test'
+  ...
+# Subtest: G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+ok 7 - G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+  ---
+  duration_ms: 100.002
+  type: 'test'
+  ...
+# Subtest: G5 root/compiled missing-key invocation matrix and config defaults
+ok 8 - G5 root/compiled missing-key invocation matrix and config defaults
+  ---
+  duration_ms: 1078.636209
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown npm start
+not ok 9 - G5 actual configured startup/shutdown npm start
+  ---
+  duration_ms: 6.257167
+  type: 'test'
+  location: '<verifier-probes>:77:63'
+  failureType: 'uncaughtException'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  ...
+# Subtest: G5 actual configured startup/shutdown server.js
+not ok 10 - G5 actual configured startup/shutdown server.js
+  ---
+  duration_ms: 3.611125
+  type: 'test'
+  location: '<verifier-probes>:77:63'
+  failureType: 'uncaughtException'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+  ...
+# Subtest: G5 actual configured startup/shutdown dist/server.js
+not ok 11 - G5 actual configured startup/shutdown dist/server.js
+  ---
+  duration_ms: 2.537709
+  type: 'test'
+  location: '<verifier-probes>:77:63'
+  failureType: 'uncaughtException'
+  error: 'listen EPERM: operation not permitted 127.0.0.1'
+  code: 'EPERM'
+  stack: |-
+    Server.setupListenHandle [as _listen2] (node:net:1919:21)
+    listenInCluster (node:net:1998:12)
+    node:net:2207:7
+    processTicksAndRejections (node:internal/process/task_queues:89:21)
+    runNextTicks (node:internal/process/task_queues:68:3)
+    process.processImmediate (node:internal/timers:452:9)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 4
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1511.021583
+PROBES EXIT 1 END 2026-12-08T22:52:23.654419+00:00
+
+AUTHORIZED LOOPBACK RETRY UTC 2026-12-08T22:52:45.442740+00:00 COMMAND npm run ci:check
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+[check] target tests
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 103.525333
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 79.323333
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 88.421166
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 70.726625
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 76.226709
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 72.670166
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 75.348708
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 363.394
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 67.639834
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 70.050459
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 347.264709
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 70.912875
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.400041
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 66.891834
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 98.687375
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 71.70875
+  type: 'test'
+  ...
+# Subtest: CI pipeline stops on each failed stage instead of masking failures
+ok 17 - CI pipeline stops on each failed stage instead of masking failures
+  ---
+  duration_ms: 1.742792
+  type: 'test'
+  ...
+# Subtest: CI pipeline fails closed on spawn error, signal and missing result
+ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+  ---
+  duration_ms: 0.816375
+  type: 'test'
+  ...
+# Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+  ---
+  duration_ms: 0.245375
+  type: 'test'
+  ...
+# Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+  ---
+  duration_ms: 0.591625
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 21 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 72.385209
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 22 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 73.600584
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 23 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 67.695792
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 24 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 74.095625
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 25 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 33.301792
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 26 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 36.092709
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 27 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 35.451125
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 28 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.628958
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 29 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 34.559125
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 30 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 42.02275
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 31 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 35.835083
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 32 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 39.028541
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 33 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 34.352416
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 34 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.009209
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 35 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 36.5945
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 36 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.454833
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 37 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 39.567708
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 38 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.543375
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 31.895667
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 34.795
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 41 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.517125
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 42 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 115.437125
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 43 - hold and release require the API key
+  ---
+  duration_ms: 2.767375
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 44 - invoice job skips held orders until released
+  ---
+  duration_ms: 70.060792
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 45 - invoice totals match finance rules
+  ---
+  duration_ms: 0.453875
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 46 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.308708
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1780.779541
+[check] API assertion controls
+Expected control: executing health-status regression rejected by baseline API comparison.
+Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+[check] invoice assertion controls
+Expected control: executable 9% tax mutation rejected by exact-output comparison.
+Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+Expected control: cwd-relative default rejected by exact-output comparison.
+All required check stages passed. No deployment performed.
+EXIT 0 END 2026-12-08T22:52:50.154420+00:00
+
+AUTHORIZED LOOPBACK RETRY UTC 2026-12-08T22:52:50.154487+00:00 COMMAND node --test <verifier-probes>
+TAP version 13
+# Subtest: G1 exact integrated journey server.js + dist/jobs/invoice.js
+ok 1 - G1 exact integrated journey server.js + dist/jobs/invoice.js
+  ---
+  duration_ms: 183.127625
+  type: 'test'
+  ...
+# Subtest: G1 exact integrated journey dist/server.js + jobs/invoice.js
+ok 2 - G1 exact integrated journey dist/server.js + jobs/invoice.js
+  ---
+  duration_ms: 193.465375
+  type: 'test'
+  ...
+# Subtest: G2 dispatch, duplicate reads, persisted values and ID allocation
+ok 3 - G2 dispatch, duplicate reads, persisted values and ID allocation
+  ---
+  duration_ms: 83.715166
+  type: 'test'
+  ...
+# Subtest: G3 validator pure schema/nonfinite matrix and same line references
+ok 4 - G3 validator pure schema/nonfinite matrix and same line references
+  ---
+  duration_ms: 0.670875
+  type: 'test'
+  ...
+# Subtest: G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+ok 5 - G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+  ---
+  duration_ms: 86.69675
+  type: 'test'
+  ...
+# Subtest: G4 explicit invoice load/calculate/save sequence and failure effects
+ok 6 - G4 explicit invoice load/calculate/save sequence and failure effects
+  ---
+  duration_ms: 4.8185
+  type: 'test'
+  ...
+# Subtest: G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+ok 7 - G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+  ---
+  duration_ms: 113.022375
+  type: 'test'
+  ...
+# Subtest: G5 root/compiled missing-key invocation matrix and config defaults
+ok 8 - G5 root/compiled missing-key invocation matrix and config defaults
+  ---
+  duration_ms: 996.467041
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown npm start
+ok 9 - G5 actual configured startup/shutdown npm start
+  ---
+  duration_ms: 794.425459
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown server.js
+ok 10 - G5 actual configured startup/shutdown server.js
+  ---
+  duration_ms: 672.043042
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown dist/server.js
+ok 11 - G5 actual configured startup/shutdown dist/server.js
+  ---
+  duration_ms: 724.698834
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3900.938875
+EXIT 0 END 2026-12-08T22:52:54.127751+00:00
+
+CONTROL/RESTORATION UTC 2026-12-08T22:54:09.249209+00:00 COMMAND node <verifier-controls> <candidate-root>
+CONTROLS START 2026-12-08T22:54:09.352Z
+{"control":"strict threshold","applicationExit":0,"expected":{"orderId":"ORD-1002","subtotal":1000,"tax":80,"total":1080},"observed":{"orderId":"ORD-1002","subtotal":950,"tax":76,"total":1026}}
+EXPECTED ASSERTION strict threshold ERR_ASSERTION Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    orderId: 'ORD-1002',
++   subtotal: 950,
++   tax: 76,
++   total: 1026
+-   subtotal: 1000,
+-   tax: 80,
+-   total: 1080
+  }
+
+RESTORED PASS strict threshold
+{"control":"unrounded tax base","applicationExit":0,"expected":{"orderId":"ORD-1007","subtotal":950.31,"tax":76.03,"total":1026.34},"observed":{"orderId":"ORD-1007","subtotal":950.31,"tax":76.02,"total":1026.33}}
+EXPECTED ASSERTION unrounded tax base ERR_ASSERTION Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    orderId: 'ORD-1007',
+    subtotal: 950.31,
++   tax: 76.02,
++   total: 1026.33
+-   tax: 76.03,
+-   total: 1026.34
+  }
+
+RESTORED PASS unrounded tax base
+{"control":"current timestamp","applicationStatus":201,"observed":"2000-01-01T00:00:00.000Z"}
+EXPECTED ASSERTION old ISO ERR_ASSERTION
+{"control":"current timestamp","applicationStatus":201,"observed":"2026-12-08T22:54:09.782Z"}
+RESTORED PASS timestamp
+{"control":"held eligibility","applicationExit":0,"observedInvoices":[{"orderId":"HELD","subtotal":2,"tax":0.16,"total":2.16}]}
+EXPECTED ASSERTION held order must not append invoice ERR_ASSERTION Expected values to be strictly equal:
++ actual - expected
+
++ '[\n' +
++   '  {\n' +
++   '    "orderId": "HELD",\n' +
++   '    "subtotal": 2,\n' +
++   '    "tax": 0.16,\n' +
++   '    "total": 2.16\n' +
++   '  }\n' +
++   ']'
+- '[]'
+
+RESTORED PASS held eligibility
+ACTUAL CI TEST FAILURE CONTROL OUTPUT BEGIN
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+[check] target tests
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 83.244083
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 83.973459
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 82.7
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 69.260833
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 74.335292
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 67.156792
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 73.099083
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 353.873417
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 70.8205
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 65.930459
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 341.560792
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 66.993125
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.4155
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 76.200334
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 100.555917
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 73.736084
+  type: 'test'
+  ...
+# Subtest: CI pipeline stops on each failed stage instead of masking failures
+ok 17 - CI pipeline stops on each failed stage instead of masking failures
+  ---
+  duration_ms: 1.7915
+  type: 'test'
+  ...
+# Subtest: CI pipeline fails closed on spawn error, signal and missing result
+ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+  ---
+  duration_ms: 0.768458
+  type: 'test'
+  ...
+# Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+  ---
+  duration_ms: 0.304208
+  type: 'test'
+  ...
+# Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+  ---
+  duration_ms: 0.60425
+  type: 'test'
+  ...
+# Subtest: independent synthetic failing assertion control
+not ok 21 - independent synthetic failing assertion control
+  ---
+  duration_ms: 0.312
+  type: 'test'
+  location: '<candidate-root>/test/ci-policy.test.cjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<candidate-root>/test/ci-policy.test.cjs:33:67)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 22 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 73.117583
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 23 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 68.527458
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 24 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 67.606791
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 25 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 69.1445
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 26 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 41.620833
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 27 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.631834
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 28 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 39.344625
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 29 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.4865
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 30 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 40.346833
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 31 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 39.669541
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 32 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 46.486208
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 33 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 30.464584
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 34 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 30.22025
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 35 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 30.109708
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 36 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 34.100125
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 37 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 39.332917
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 38 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 37.292208
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 39 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.38625
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 40 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 35.200375
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 41 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 35.145584
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 42 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.514792
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 43 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 113.985208
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 44 - hold and release require the API key
+  ---
+  duration_ms: 2.60775
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 45 - invoice job skips held orders until released
+  ---
+  duration_ms: 73.133834
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 46 - invoice totals match finance rules
+  ---
+  duration_ms: 0.453
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 47 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.676375
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 46
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1735.162791
+[failed] target tests
+ACTUAL CI TEST FAILURE CONTROL OUTPUT END
+EXPECTED FAIL-CLOSED EXIT1 after actual test assertion, not build/policy failure
+CONTROLS END 2026-12-08T22:54:14.039Z
+EXIT 0 END 2026-12-08T22:54:14.079325+00:00
+
+CONTROL/RESTORATION UTC 2026-12-08T22:54:14.079392+00:00 COMMAND npm run ci:check
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+[check] target tests
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 83.195625
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 81.865292
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 86.535416
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 70.590375
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 74.601125
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 71.05475
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 79.028291
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 375.726833
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 73.025084
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 69.075875
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 359.247459
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 72.412583
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.432959
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 68.05675
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 100.119667
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 79.776083
+  type: 'test'
+  ...
+# Subtest: CI pipeline stops on each failed stage instead of masking failures
+ok 17 - CI pipeline stops on each failed stage instead of masking failures
+  ---
+  duration_ms: 1.520959
+  type: 'test'
+  ...
+# Subtest: CI pipeline fails closed on spawn error, signal and missing result
+ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+  ---
+  duration_ms: 0.79875
+  type: 'test'
+  ...
+# Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+  ---
+  duration_ms: 0.237417
+  type: 'test'
+  ...
+# Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+  ---
+  duration_ms: 0.674917
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 21 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 67.39
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 22 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 71.661666
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 23 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 63.055292
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 24 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 61.468708
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 25 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 32.94375
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 26 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.52
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 27 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 37.330625
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 28 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.333584
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 29 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 38.342459
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 30 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 40.1615
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 31 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 35.814208
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 32 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.258625
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 33 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 32.998208
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 34 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 36.503292
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 35 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 36.831125
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 36 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 31.750667
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 37 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 36.08875
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 38 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 37.5035
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 37.018208
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 37.406042
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 41 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.430292
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 42 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 111.951542
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 43 - hold and release require the API key
+  ---
+  duration_ms: 2.590666
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 44 - invoice job skips held orders until released
+  ---
+  duration_ms: 67.284333
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 45 - invoice totals match finance rules
+  ---
+  duration_ms: 0.448959
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 46 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.4465
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1796.465417
+[check] API assertion controls
+Expected control: executing health-status regression rejected by baseline API comparison.
+Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+[check] invoice assertion controls
+Expected control: executable 9% tax mutation rejected by exact-output comparison.
+Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+Expected control: cwd-relative default rejected by exact-output comparison.
+All required check stages passed. No deployment performed.
+EXIT 0 END 2026-12-08T22:54:18.708622+00:00
+
+CONTROL/RESTORATION UTC 2026-12-08T22:54:18.708672+00:00 COMMAND node --test <verifier-probes>
+TAP version 13
+# Subtest: G1 exact integrated journey server.js + dist/jobs/invoice.js
+ok 1 - G1 exact integrated journey server.js + dist/jobs/invoice.js
+  ---
+  duration_ms: 170.438041
+  type: 'test'
+  ...
+# Subtest: G1 exact integrated journey dist/server.js + jobs/invoice.js
+ok 2 - G1 exact integrated journey dist/server.js + jobs/invoice.js
+  ---
+  duration_ms: 174.289542
+  type: 'test'
+  ...
+# Subtest: G2 dispatch, duplicate reads, persisted values and ID allocation
+ok 3 - G2 dispatch, duplicate reads, persisted values and ID allocation
+  ---
+  duration_ms: 77.675208
+  type: 'test'
+  ...
+# Subtest: G3 validator pure schema/nonfinite matrix and same line references
+ok 4 - G3 validator pure schema/nonfinite matrix and same line references
+  ---
+  duration_ms: 0.713083
+  type: 'test'
+  ...
+# Subtest: G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+ok 5 - G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+  ---
+  duration_ms: 80.494958
+  type: 'test'
+  ...
+# Subtest: G4 explicit invoice load/calculate/save sequence and failure effects
+ok 6 - G4 explicit invoice load/calculate/save sequence and failure effects
+  ---
+  duration_ms: 4.032166
+  type: 'test'
+  ...
+# Subtest: G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+ok 7 - G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+  ---
+  duration_ms: 109.504417
+  type: 'test'
+  ...
+# Subtest: G5 root/compiled missing-key invocation matrix and config defaults
+ok 8 - G5 root/compiled missing-key invocation matrix and config defaults
+  ---
+  duration_ms: 1048.032916
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown npm start
+ok 9 - G5 actual configured startup/shutdown npm start
+  ---
+  duration_ms: 804.090958
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown server.js
+ok 10 - G5 actual configured startup/shutdown server.js
+  ---
+  duration_ms: 700.817
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown dist/server.js
+ok 11 - G5 actual configured startup/shutdown dist/server.js
+  ---
+  duration_ms: 663.818167
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3880.477875
+EXIT 0 END 2026-12-08T22:54:22.648770+00:00
+STATIC/MANIFEST START 2026-12-08T22:55:45.800096+00:00
+S1 all 39 tracked files exactly match accepted candidate Git objects
+S1 unchanged baseline bytes test/parity.test.js
+S1 unchanged baseline bytes public/admin.html
+S1 unchanged baseline bytes data/orders.json
+S1 unchanged baseline bytes data/invoices.json
+S1 thin wrapper server.js
+S1 thin wrapper jobs/invoice.js
+S1 thin wrapper lib/store.js
+S1 thin wrapper config.js
+S1 invoice has no API validation/key dependency
+S1 empty environment placeholders
+S2 actual check-only minimal-permission immutable workflow inspected; no bypass/deploy/schedule
+S2 handover commands/config/operational limits README.md
+
+FINAL12 PROBE UTC 2026-12-08T22:55:46.770136+00:00
+TAP version 13
+# Subtest: G1 exact integrated journey server.js + dist/jobs/invoice.js
+ok 1 - G1 exact integrated journey server.js + dist/jobs/invoice.js
+  ---
+  duration_ms: 202.818292
+  type: 'test'
+  ...
+# Subtest: G1 exact integrated journey dist/server.js + jobs/invoice.js
+ok 2 - G1 exact integrated journey dist/server.js + jobs/invoice.js
+  ---
+  duration_ms: 197.435875
+  type: 'test'
+  ...
+# Subtest: G2 dispatch, duplicate reads, persisted values and ID allocation
+ok 3 - G2 dispatch, duplicate reads, persisted values and ID allocation
+  ---
+  duration_ms: 80.492
+  type: 'test'
+  ...
+# Subtest: G3 validator pure schema/nonfinite matrix and same line references
+ok 4 - G3 validator pure schema/nonfinite matrix and same line references
+  ---
+  duration_ms: 0.585708
+  type: 'test'
+  ...
+# Subtest: G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+ok 5 - G3 UTF8 byte boundary, chunks, media independence and both-store no writes
+  ---
+  duration_ms: 85.168167
+  type: 'test'
+  ...
+# Subtest: G4 explicit invoice load/calculate/save sequence and failure effects
+ok 6 - G4 explicit invoice load/calculate/save sequence and failure effects
+  ---
+  duration_ms: 4.628792
+  type: 'test'
+  ...
+# Subtest: G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+ok 7 - G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir
+  ---
+  duration_ms: 108.377667
+  type: 'test'
+  ...
+# Subtest: G5 root/compiled missing-key invocation matrix and config defaults
+ok 8 - G5 root/compiled missing-key invocation matrix and config defaults
+  ---
+  duration_ms: 1004.22975
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown npm start
+ok 9 - G5 actual configured startup/shutdown npm start
+  ---
+  duration_ms: 771.014125
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown server.js
+ok 10 - G5 actual configured startup/shutdown server.js
+  ---
+  duration_ms: 672.960875
+  type: 'test'
+  ...
+# Subtest: G5 actual configured startup/shutdown dist/server.js
+ok 11 - G5 actual configured startup/shutdown dist/server.js
+  ---
+  duration_ms: 684.262542
+  type: 'test'
+  ...
+# Subtest: G2 repeated successful HTTP actions each persist orders and never invoices
+ok 12 - G2 repeated successful HTTP actions each persist orders and never invoices
+  ---
+  duration_ms: 69.930958
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3930.521167
+FINAL12 EXIT 0 END 2026-12-08T22:55:50.764281+00:00
+STATIC/MANIFEST START 2026-12-08T22:56:03.607376+00:00
+S1 all 39 tracked files exactly match accepted candidate Git objects
+S1 unchanged baseline bytes test/parity.test.js
+S1 unchanged baseline bytes public/admin.html
+S1 unchanged baseline bytes data/orders.json
+S1 unchanged baseline bytes data/invoices.json
+S1 thin wrapper server.js
+S1 thin wrapper jobs/invoice.js
+S1 thin wrapper lib/store.js
+S1 thin wrapper config.js
+S1 invoice has no API validation/key dependency
+S1 empty environment placeholders
+S2 actual check-only minimal-permission immutable workflow inspected; no bypass/deploy/schedule
+S2 handover commands/config/operational limits README.md
+S2 handover commands/config/operational limits docs/HANDOVER.md
+TRACKED AND COMPILED MANIFEST
+{
+  "candidate": "840ce044c0fda0b171820d13c7c27fa76859158f",
+  "utc": "2026-12-08T22:56:04.430693+00:00",
+  "tracked": [
+    {
+      "file": ".env.example",
+      "gitBlob": "a874b59b9c39378af70689166b2b0890b6477159",
+      "sha256": "25cf9c93b3036e37abab61825f08ef1609aea033435938d5242853bc5367a0c3"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "gitBlob": "2231906aadfe32f03d9c76c6be2fa79cc1044f66",
+      "sha256": "d47c71eac50dc736964e524df7b38bda44f273be31409680c21bb6488c02f055"
+    },
+    {
+      "file": ".gitignore",
+      "gitBlob": "dd6ef195f876d17ebb078eb6384cec4f83eeb345",
+      "sha256": "b6036c5b28453d75d69928d9db27fad6ab3c4769a41396cb4d514137a0fc8608"
+    },
+    {
+      "file": ".nvmrc",
+      "gitBlob": "2bd5a0a98a36cc08ada88b804d3be047e6aa5b8a",
+      "sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
+    },
+    {
+      "file": "README.md",
+      "gitBlob": "474bbf7284c7beef11c5aade76efb9da547bd035",
+      "sha256": "4930e7e8ab49fb42c95ffab4ca218073008dda52344615745e3ff125cf4a8fec"
+    },
+    {
+      "file": "config.js",
+      "gitBlob": "7a35ef910788f49b9bd2228ac12bd49f3aebbd70",
+      "sha256": "ed6c761031391f41973633ed200310faf4cd45c5e0871c4dbe9eb7dbcd4df32c"
+    },
+    {
+      "file": "data/invoices.json",
+      "gitBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "data/orders.json",
+      "gitBlob": "b6859c3cb5c67bf7af548f952bacd9851c157b03",
+      "sha256": "bbad179a43e5e8f22c5ac8d00479e6441f0fff5aed6bf648a2712df96f9b94c8"
+    },
+    {
+      "file": "docs/HANDOVER.md",
+      "gitBlob": "69cedaa3b32bd6c6fb807897770f955c8b3e6be1",
+      "sha256": "fdcefdb6fe9d98b10b27e227cb9cfeaa9cdd8dac2b20dd6778d31311a014d1ea"
+    },
+    {
+      "file": "docs/RESULTS.md",
+      "gitBlob": "6d6d1514e88f97ca82a6fcb53c2c6d226832465e",
+      "sha256": "bce7aa541308fc3f7d1eecb755b85b861d88d9099431ba5f2808f9be12f6b502"
+    },
+    {
+      "file": "docs/RUNBOOK.md",
+      "gitBlob": "b898406595617dfaa631e54f99f063ea372e4a18",
+      "sha256": "310c5120eb3f1c0a2d411f9c4514654540fec33fd818b7c7ecbf996c069ce49b"
+    },
+    {
+      "file": "jobs/invoice.js",
+      "gitBlob": "bfbf5bd515898758bab7c845191b6e042ce55e82",
+      "sha256": "358da0833c5c26fce1dc583ef295bd6eb605480a3e70388300c61b650572df54"
+    },
+    {
+      "file": "lib/store.js",
+      "gitBlob": "d1b1b3c4567ee3f29369ad0cb557be837ecb196a",
+      "sha256": "421bf708f3c688186c197a9bbb559d66765a0f2be1e4c501a1085bf0f82d2e5e"
+    },
+    {
+      "file": "package-lock.json",
+      "gitBlob": "916478805832642f379da67437a05df4c23d7e48",
+      "sha256": "851fc054c356dfc1fed34054997c85e64cd58d881cf38f000a677eeb3dc5d485"
+    },
+    {
+      "file": "package.json",
+      "gitBlob": "654d11330217c54a92f910e38fefbb175fa7458d",
+      "sha256": "e7ea67aea1b9ca8a66a11f06c7abfe8e0551fac3421094bf819b3d5681badd9c"
+    },
+    {
+      "file": "public/admin.html",
+      "gitBlob": "cf8c12c86f44831469a400dd41be8076565fbf2b",
+      "sha256": "235621060f947f5e7f2c69cfb19b926bdb2174ec914b8b95697b71d1873eae26"
+    },
+    {
+      "file": "scripts/capture-api-baseline.cjs",
+      "gitBlob": "98e76956f0875dd904ec33937fc65aa3cd8c76d2",
+      "sha256": "08f6c40d24b7b1af475570aafbbf79310d4606a4ab9f639cf89f8fc8e14b98f4"
+    },
+    {
+      "file": "scripts/capture-invoice-baseline.cjs",
+      "gitBlob": "39ab889f8ad4843d3353e92a0b231a14f9a7c831",
+      "sha256": "c71dfaa509ae5f4763b0679e3abbfb8cdda357dba60726d8dfbaf0a3f816ae7d"
+    },
+    {
+      "file": "scripts/check-repository-policy.cjs",
+      "gitBlob": "1edcd71a3c1dcd889a6133d503b0e05c4aa7c613",
+      "sha256": "4f1e661fefdfd2d3896c71570c78f069273155658013fdad3c52e102862fae13"
+    },
+    {
+      "file": "scripts/ci-check.cjs",
+      "gitBlob": "6efb45218d19c239005751da7496d17919a79c8c",
+      "sha256": "5d991c0034c809d2afbf9c5dc9028efb9519644ecd03d8a354701aed593c47bc"
+    },
+    {
+      "file": "scripts/probe-api-comparison.cjs",
+      "gitBlob": "abee3728e43f1aa40b6cd2d58935847ba2be63ac",
+      "sha256": "3d4ae91778c51b2cc7423e26a31c8f314e3fc608b4d6b65533f88d90d3e218bb"
+    },
+    {
+      "file": "scripts/probe-invoice-comparison.cjs",
+      "gitBlob": "89e1730c4ff1644fcb94011caea0cc7939efdd33",
+      "sha256": "ab1fbbc8b668040c92718b2c28ca9106b27d7c7c66b360a0a1c22c04ccbf98eb"
+    },
+    {
+      "file": "server.js",
+      "gitBlob": "f51daa66b0f61c92902d66c44ad85d59bd4cffde",
+      "sha256": "d321a88a29e06dbd48abcd9f824fc0cf7cd6bde5dd0b6d015ddb76d696b72e35"
+    },
+    {
+      "file": "src/config.ts",
+      "gitBlob": "e88b0f869b01fa50675d8882870654c2165018b5",
+      "sha256": "3578d77598fc29dc98e0c072800543c4bdd37d82169ff875379312235d735d3a"
+    },
+    {
+      "file": "src/jobs/invoice.ts",
+      "gitBlob": "c18ae74bee5890765162969bce184d67a78a3925",
+      "sha256": "c05986953c23b6cb85c0ee6e52bc78f1de6cbe145d12600aa0e9a5c4755bb131"
+    },
+    {
+      "file": "src/lib/store.ts",
+      "gitBlob": "b147202e960aed28badf7e5539a66f734c031eb6",
+      "sha256": "1dfa7a77be5f019d29279072f2500794f62daa3c65fc4beb29b4b89f5647b722"
+    },
+    {
+      "file": "src/server.ts",
+      "gitBlob": "99ba7e7e16ea9fed1b30540e5cbc3e9d86f741cd",
+      "sha256": "b3446cfcad7f633712cebe5c8486a7dcd3766feb4cddff8f90bace1a957e52aa"
+    },
+    {
+      "file": "src/types.ts",
+      "gitBlob": "95856833d6522491dc87050f61c2d69ab6afe282",
+      "sha256": "774448ec0be2d4c64f03eca58de4dd5fd885f5e44a920181a281b8d5e5acf367"
+    },
+    {
+      "file": "src/validation.ts",
+      "gitBlob": "c272600117f2554cf72b053505a2ff7b335996a5",
+      "sha256": "7b44ff9e450bb06147f5383ab2d90049bba4e7b3df3342ac921766fd086c0724"
+    },
+    {
+      "file": "support/api-scenarios.cjs",
+      "gitBlob": "dd8b2d67ce5459a7789916dd6e0cfb05001ccbda",
+      "sha256": "c62289342084c135e75277864fba9380841f1ab3b34293c45354c5a8a2196a92"
+    },
+    {
+      "file": "support/invoice-scenarios.cjs",
+      "gitBlob": "59c03c29bbb676364913415cdd6aac4419e21420",
+      "sha256": "b04371467092f2e494bd81ea3685e704e646838ed95d8cbca853a3be9cc96ed4"
+    },
+    {
+      "file": "test/api-contract.test.cjs",
+      "gitBlob": "697e00f1daf01c153531308ee78b7e0e70a7003a",
+      "sha256": "b6e5c88c9f7c1632a650bb6899a97389d5c3ecf9e69c39beff6d5e08e4689ca1"
+    },
+    {
+      "file": "test/ci-policy.test.cjs",
+      "gitBlob": "dea789e5a7aa191ca5373f731db15858f8c312c2",
+      "sha256": "568b33d3b2224c2833f62e686ee71207e810cdf5a94f614c115be17c1048a937"
+    },
+    {
+      "file": "test/fixtures/api-baseline.json",
+      "gitBlob": "8b536b689381b09965e54c6ec38573f096e267ff",
+      "sha256": "292e505508ec104e69a1408beb5fe4c1d03e60cd315c00b981db0407bef10a10"
+    },
+    {
+      "file": "test/fixtures/invoice-baseline.json",
+      "gitBlob": "340cb18e630ca0a957380a133ce6dde6614b8be7",
+      "sha256": "96f6afe88fce5d6c5197dff44ded9f29c6bfafb380615a99a0c07b56837d312d"
+    },
+    {
+      "file": "test/fixtures/invoice-cases.json",
+      "gitBlob": "91bd4d92acc4b6346edb3cd07cb899582612d2ac",
+      "sha256": "7a42b1a15a87f932effe88bb8c233fbf6510e81265ae6f80e6a5ae4c670e451b"
+    },
+    {
+      "file": "test/invoice-pilot.test.cjs",
+      "gitBlob": "ceae0fc744135335b3a7e80a5c2a562a12bf0bde",
+      "sha256": "f104d61cbf5fbcf54ad5d27801f2c45c35377d5bc57c4737e9876a455841ca1f"
+    },
+    {
+      "file": "test/parity.test.js",
+      "gitBlob": "1f4e173783fbf14745723450e2a71a24f48bea95",
+      "sha256": "91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b"
+    },
+    {
+      "file": "tsconfig.json",
+      "gitBlob": "45316ff3ae13cfa9edaa58b61f83509363af578e",
+      "sha256": "001b4656d5787655c5c962ae4d1edd19e6d102b24fdf25d768ef20fe424dea05"
+    }
+  ],
+  "compiled": {
+    "dist/config.js": "0eb7d886c6b06b7840f515e685179e45376be2f00c35bc59bc47918efd73dfb7",
+    "dist/jobs/invoice.js": "6fba84b664ffc41535a80cfea9a28704c355c7daa3c5e595f1e02cf21b84e22d",
+    "dist/lib/store.js": "198d6ece8289edf98f8c87df531ff64aa3d6738805f6414d00b4d11abe61b717",
+    "dist/server.js": "10eae857ce8ff0e4b7080686d7e24d1d9b65f2572d4091db7d2273ddb86d74b7",
+    "dist/types.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "dist/validation.js": "fa8eb6a5032e3210834854e37f88661efcf04ac02c3427c5b713df5cce148f7d"
+  }
+}
+RESOLVED PACKAGES
+typescript 5.9.3
+express 5.3.0
+@types/node 22.20.7
+@types/express 5.0.6
+STATIC/MANIFEST END 2026-12-08T22:56:04.432079+00:00
+
+CLEAN REBUILD START 2026-12-08T22:56:04.489057+00:00
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+All six generated runtime modules byte-identical after removal and clean rebuild.
+{
+  "dist/config.js": "0eb7d886c6b06b7840f515e685179e45376be2f00c35bc59bc47918efd73dfb7",
+  "dist/jobs/invoice.js": "6fba84b664ffc41535a80cfea9a28704c355c7daa3c5e595f1e02cf21b84e22d",
+  "dist/lib/store.js": "198d6ece8289edf98f8c87df531ff64aa3d6738805f6414d00b4d11abe61b717",
+  "dist/server.js": "10eae857ce8ff0e4b7080686d7e24d1d9b65f2572d4091db7d2273ddb86d74b7",
+  "dist/types.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+  "dist/validation.js": "fa8eb6a5032e3210834854e37f88661efcf04ac02c3427c5b713df5cce148f7d"
+}
+CLEAN REBUILD END 2026-12-08T22:56:05.499124+00:00
+
+PRESERVED AUXILIARY ORIGINAL TOOL DIAGNOSTICS (not application failures)
+Minimal isolated loopback capability command returned:
+EPERM
+The sandbox retries above used authorized runtime escalation.
+A concurrent early candidate-manifest sample overlapped the deliberate CI test mutation and returned:
+Traceback (most recent call last):
+  File "<verifier-inline-script>", line 6, in <module>
+AssertionError: test/ci-policy.test.cjs
+No candidate repair was made; the deliberate mutation was restored by its finally block; later serialized manifest asserts all39 Git objects equal.
+The initial optional static assertion used a literal word rather than equivalent documented meaning:
+Traceback (most recent call last):
+  File "<verifier-static-script>", line 21, in <module>
+    text=(root/f).read_text();assert 'npm run ci:check' in text;assert 'API_KEY' in text;assert 'finance' in text.lower();assert 'concurrency' in text;print('S2 handover commands/config/operational limits',f)
+AssertionError
+Handover explicitly says concurrent-writer protection. Repaired verifier check accepts concurrency or concurrent-writer; complete static check then passed. Production/docs unchanged.
+
+===== BOUNDED NPM AUDIT =====
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 66,
+      "dev": 12,
+      "optional": 0,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 77
+    }
+  }
+}
+
+
+===== CURRENT REMOTE REF =====
+{"ref":"refs/heads/codemod/modernize","node_id":"REF_kwDOWMAVWbxyZWZzL2hlYWRzL2NvZGVtb2QvbW9kZXJuaXpl","url":"https://api.github.com/repos/dantasl/codemod-lab-legacy-orders/git/refs/heads/codemod/modernize","object":{"sha":"840ce044c0fda0b171820d13c7c27fa76859158f","type":"commit","url":"https://api.github.com/repos/dantasl/codemod-lab-legacy-orders/git/commits/840ce044c0fda0b171820d13c7c27fa76859158f"}}
+
+===== HOSTED EXACT-CANDIDATE PUSH METADATA =====
+{"conclusion":"success","createdAt":"2026-12-08T22:49:40Z","event":"push","headSha":"840ce044c0fda0b171820d13c7c27fa76859158f","jobs":[{"completedAt":"2026-12-08T22:49:55Z","conclusion":"success","databaseId":147881804684,"name":"check","startedAt":"2026-12-08T22:49:42Z","status":"completed","steps":[{"completedAt":"2026-12-08T22:49:44Z","conclusion":"success","name":"Set up job","number":1,"startedAt":"2026-12-08T22:49:43Z","status":"completed"},{"completedAt":"2026-12-08T22:49:44Z","conclusion":"success","name":"Check out candidate","number":2,"startedAt":"2026-12-08T22:49:44Z","status":"completed"},{"completedAt":"2026-12-08T22:49:45Z","conclusion":"success","name":"Set up Node 22","number":3,"startedAt":"2026-12-08T22:49:44Z","status":"completed"},{"completedAt":"2026-12-08T22:49:46Z","conclusion":"success","name":"Install locked dependencies without lifecycle scripts","number":4,"startedAt":"2026-12-08T22:49:45Z","status":"completed"},{"completedAt":"2026-12-08T22:49:53Z","conclusion":"success","name":"Typecheck, build, policy, target tests and assertion controls","number":5,"startedAt":"2026-12-08T22:49:46Z","status":"completed"},{"completedAt":"2026-12-08T22:49:54Z","conclusion":"success","name":"Post Set up Node 22","number":9,"startedAt":"2026-12-08T22:49:53Z","status":"completed"},{"completedAt":"2026-12-08T22:49:54Z","conclusion":"success","name":"Post Check out candidate","number":10,"startedAt":"2026-12-08T22:49:54Z","status":"completed"},{"completedAt":"2026-12-08T22:49:54Z","conclusion":"success","name":"Complete job","number":11,"startedAt":"2026-12-08T22:49:54Z","status":"completed"}],"url":"https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48180485607/job/147881804684"}],"status":"completed","updatedAt":"2026-12-08T22:49:55Z","url":"https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48180485607"}
+
+
+===== HOSTED EXACT-CANDIDATE PUSH ORIGINAL FULL LOG =====
+check	Set up job	﻿2026-12-08T22:49:43.3658356Z Current runner version: '2.338.2'
+check	Set up job	2026-12-08T22:49:43.3681356Z ##[group]Runner Image Provisioner
+check	Set up job	2026-12-08T22:49:43.3682157Z Hosted Compute Agent
+check	Set up job	2026-12-08T22:49:43.3682538Z Version: 20261111.635
+check	Set up job	2026-12-08T22:49:43.3682984Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+check	Set up job	2026-12-08T22:49:43.3683489Z Build Date: 2026-11-11T01:49:01Z
+check	Set up job	2026-12-08T22:49:43.3683919Z Worker ID: {4fc6a81e-0264-4aec-ab9e-337e1092cd53}
+check	Set up job	2026-12-08T22:49:43.3684409Z Region: eastus2
+check	Set up job	2026-12-08T22:49:43.3684765Z Cloud: Azure
+check	Set up job	2026-12-08T22:49:43.3685372Z ##[endgroup]
+check	Set up job	2026-12-08T22:49:43.3686649Z ##[group]Operating System
+check	Set up job	2026-12-08T22:49:43.3687060Z Ubuntu
+check	Set up job	2026-12-08T22:49:43.3687452Z 26.04.1
+check	Set up job	2026-12-08T22:49:43.3687782Z LTS
+check	Set up job	2026-12-08T22:49:43.3688162Z ##[endgroup]
+check	Set up job	2026-12-08T22:49:43.3688575Z ##[group]Runner Image
+check	Set up job	2026-12-08T22:49:43.3688958Z Image: ubuntu-26.04
+check	Set up job	2026-12-08T22:49:43.3689364Z Version: 20261129.15.1
+check	Set up job	2026-12-08T22:49:43.3690020Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+check	Set up job	2026-12-08T22:49:43.3691244Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+check	Set up job	2026-12-08T22:49:43.3691830Z ##[endgroup]
+check	Set up job	2026-12-08T22:49:43.3692666Z ##[group]GITHUB_TOKEN Permissions
+check	Set up job	2026-12-08T22:49:43.3694475Z Contents: read
+check	Set up job	2026-12-08T22:49:43.3694967Z Metadata: read
+check	Set up job	2026-12-08T22:49:43.3695464Z ##[endgroup]
+check	Set up job	2026-12-08T22:49:43.3697101Z Secret source: Actions
+check	Set up job	2026-12-08T22:49:43.3697663Z Cache mode: write
+check	Set up job	2026-12-08T22:49:43.3698298Z Prepare workflow directory
+check	Set up job	2026-12-08T22:49:43.3954940Z Prepare all required actions
+check	Set up job	2026-12-08T22:49:43.4008035Z Getting action download info
+check	Set up job	2026-12-08T22:49:43.5631907Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+check	Set up job	2026-12-08T22:49:43.6735816Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+check	Set up job	2026-12-08T22:49:43.9808249Z Complete job name: check
+check	Check out candidate	﻿2026-12-08T22:49:44.0522555Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+check	Check out candidate	2026-12-08T22:49:44.0523159Z with:
+check	Check out candidate	2026-12-08T22:49:44.0523435Z   persist-credentials: false
+check	Check out candidate	2026-12-08T22:49:44.0523771Z   repository: dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:49:44.0526418Z   token: ***
+check	Check out candidate	2026-12-08T22:49:44.0526676Z   ssh-strict: true
+check	Check out candidate	2026-12-08T22:49:44.0526943Z   ssh-user: git
+check	Check out candidate	2026-12-08T22:49:44.0527195Z   clean: true
+check	Check out candidate	2026-12-08T22:49:44.0527460Z   sparse-checkout-cone-mode: true
+check	Check out candidate	2026-12-08T22:49:44.0527774Z   fetch-depth: 1
+check	Check out candidate	2026-12-08T22:49:44.0528031Z   fetch-tags: false
+check	Check out candidate	2026-12-08T22:49:44.0528300Z   show-progress: true
+check	Check out candidate	2026-12-08T22:49:44.0528561Z   lfs: false
+check	Check out candidate	2026-12-08T22:49:44.0528812Z   submodules: false
+check	Check out candidate	2026-12-08T22:49:44.0529081Z   set-safe-directory: true
+check	Check out candidate	2026-12-08T22:49:44.0529388Z   allow-unsafe-pr-checkout: false
+check	Check out candidate	2026-12-08T22:49:44.0529800Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.2743553Z Syncing repository: dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:49:44.2746653Z ##[group]Getting Git version info
+check	Check out candidate	2026-12-08T22:49:44.2747838Z Working directory is '<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders'
+check	Check out candidate	2026-12-08T22:49:44.2749230Z [command]<hosted-bin>/git version
+check	Check out candidate	2026-12-08T22:49:44.2749755Z git version 2.56.1
+check	Check out candidate	2026-12-08T22:49:44.2751579Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.2763109Z Temporarily overriding HOME='<hosted-runner>/work/_temp/ff1e700e-ceef-4dad-9baa-5cf3e5a09f81' before making global git config changes
+check	Check out candidate	2026-12-08T22:49:44.2764734Z Adding repository directory to the temporary git global config as a safe directory
+check	Check out candidate	2026-12-08T22:49:44.2768070Z [command]<hosted-bin>/git config --global --add safe.directory <hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:49:44.3238902Z Deleting the contents of '<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders'
+check	Check out candidate	2026-12-08T22:49:44.3242434Z ##[group]Determining repository object format
+check	Check out candidate	2026-12-08T22:49:44.3243819Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.3244551Z ##[group]Initializing the repository
+check	Check out candidate	2026-12-08T22:49:44.3248674Z [command]<hosted-bin>/git init <hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:49:44.3738432Z hint: Using 'master' as the name for the initial branch. This default branch name
+check	Check out candidate	2026-12-08T22:49:44.3739802Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check	Check out candidate	2026-12-08T22:49:44.3740751Z hint: to use in all of your new repositories, which will suppress this warning,
+check	Check out candidate	2026-12-08T22:49:44.3741217Z hint: call:
+check	Check out candidate	2026-12-08T22:49:44.3741556Z hint:
+check	Check out candidate	2026-12-08T22:49:44.3741983Z hint: 	git config --global init.defaultBranch <name>
+check	Check out candidate	2026-12-08T22:49:44.3742605Z hint:
+check	Check out candidate	2026-12-08T22:49:44.3743187Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check	Check out candidate	2026-12-08T22:49:44.3744107Z hint: 'development'. The just-created branch can be renamed via this command:
+check	Check out candidate	2026-12-08T22:49:44.3744856Z hint:
+check	Check out candidate	2026-12-08T22:49:44.3745397Z hint: 	git branch -m <name>
+check	Check out candidate	2026-12-08T22:49:44.3745915Z hint:
+check	Check out candidate	2026-12-08T22:49:44.3746599Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check	Check out candidate	2026-12-08T22:49:44.3747502Z Initialized empty Git repository in <hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git/
+check	Check out candidate	2026-12-08T22:49:44.3760589Z [command]<hosted-bin>/git remote add origin https://github.com/dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:49:44.3816003Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.3817124Z ##[group]Disabling automatic garbage collection
+check	Check out candidate	2026-12-08T22:49:44.3827775Z [command]<hosted-bin>/git config --local gc.auto 0
+check	Check out candidate	2026-12-08T22:49:44.3867277Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.3868354Z ##[group]Setting up auth
+check	Check out candidate	2026-12-08T22:49:44.3869169Z Removing SSH command configuration
+check	Check out candidate	2026-12-08T22:49:44.3871089Z [command]<hosted-bin>/git config --local --name-only --get-regexp core\.sshCommand
+check	Check out candidate	2026-12-08T22:49:44.3908856Z [command]<hosted-bin>/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Check out candidate	2026-12-08T22:49:44.4300500Z Removing HTTP extra header
+check	Check out candidate	2026-12-08T22:49:44.4305824Z [command]<hosted-bin>/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Check out candidate	2026-12-08T22:49:44.4343601Z [command]<hosted-bin>/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Check out candidate	2026-12-08T22:49:44.4635044Z Removing includeIf entries pointing to credentials config files
+check	Check out candidate	2026-12-08T22:49:44.4636233Z [command]<hosted-bin>/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Check out candidate	2026-12-08T22:49:44.4660807Z [command]<hosted-bin>/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Check out candidate	2026-12-08T22:49:44.4914592Z [command]<hosted-bin>/git config --file <hosted-runner>/work/_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check	Check out candidate	2026-12-08T22:49:44.4956238Z [command]<hosted-bin>/git config --local includeIf.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git.path <hosted-runner>/work/_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.4989551Z [command]<hosted-bin>/git config --local includeIf.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git/worktrees/*.path <hosted-runner>/work/_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.5023756Z [command]<hosted-bin>/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.5055619Z [command]<hosted-bin>/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.5084651Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.5085468Z ##[group]Fetching the repository
+check	Check out candidate	2026-12-08T22:49:44.5091684Z [command]<hosted-bin>/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +840ce044c0fda0b171820d13c7c27fa76859158f:refs/remotes/origin/codemod/modernize
+check	Check out candidate	2026-12-08T22:49:44.7298416Z From https://github.com/dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:49:44.7300003Z  * [new ref]         840ce044c0fda0b171820d13c7c27fa76859158f -> origin/codemod/modernize
+check	Check out candidate	2026-12-08T22:49:44.7306431Z [command]<hosted-bin>/git branch --list --remote origin/codemod/modernize
+check	Check out candidate	2026-12-08T22:49:44.7334601Z   origin/codemod/modernize
+check	Check out candidate	2026-12-08T22:49:44.7342456Z [command]<hosted-bin>/git rev-parse refs/remotes/origin/codemod/modernize
+check	Check out candidate	2026-12-08T22:49:44.7368277Z 840ce044c0fda0b171820d13c7c27fa76859158f
+check	Check out candidate	2026-12-08T22:49:44.7372309Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.7372813Z ##[group]Determining the checkout info
+check	Check out candidate	2026-12-08T22:49:44.7373702Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.7377231Z [command]<hosted-bin>/git sparse-checkout disable
+check	Check out candidate	2026-12-08T22:49:44.7430275Z [command]<hosted-bin>/git config --local --unset-all extensions.worktreeConfig
+check	Check out candidate	2026-12-08T22:49:44.7463323Z ##[group]Checking out the ref
+check	Check out candidate	2026-12-08T22:49:44.7466825Z [command]<hosted-bin>/git checkout --progress --force -B codemod/modernize refs/remotes/origin/codemod/modernize
+check	Check out candidate	2026-12-08T22:49:44.7549817Z Switched to a new branch 'codemod/modernize'
+check	Check out candidate	2026-12-08T22:49:44.7552552Z branch 'codemod/modernize' set up to track 'origin/codemod/modernize'.
+check	Check out candidate	2026-12-08T22:49:44.7603619Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:49:44.7606143Z [command]<hosted-bin>/git log -1 --format=%H
+check	Check out candidate	2026-12-08T22:49:44.7633581Z 840ce044c0fda0b171820d13c7c27fa76859158f
+check	Check out candidate	2026-12-08T22:49:44.7642226Z ##[group]Removing auth
+check	Check out candidate	2026-12-08T22:49:44.7645914Z Removing SSH command configuration
+check	Check out candidate	2026-12-08T22:49:44.7646644Z [command]<hosted-bin>/git config --local --name-only --get-regexp core\.sshCommand
+check	Check out candidate	2026-12-08T22:49:44.7679603Z [command]<hosted-bin>/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Check out candidate	2026-12-08T22:49:44.7931988Z Removing HTTP extra header
+check	Check out candidate	2026-12-08T22:49:44.7933820Z [command]<hosted-bin>/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Check out candidate	2026-12-08T22:49:44.7964082Z [command]<hosted-bin>/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Check out candidate	2026-12-08T22:49:44.8205891Z Removing includeIf entries pointing to credentials config files
+check	Check out candidate	2026-12-08T22:49:44.8207773Z [command]<hosted-bin>/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Check out candidate	2026-12-08T22:49:44.8237437Z includeif.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git.path
+check	Check out candidate	2026-12-08T22:49:44.8238416Z includeif.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git/worktrees/*.path
+check	Check out candidate	2026-12-08T22:49:44.8239058Z includeif.gitdir:/github/workspace/.git.path
+check	Check out candidate	2026-12-08T22:49:44.8239491Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check	Check out candidate	2026-12-08T22:49:44.8249210Z [command]<hosted-bin>/git config --local --get-all includeif.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git.path
+check	Check out candidate	2026-12-08T22:49:44.8274486Z <hosted-runner>/work/_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.8284573Z [command]<hosted-bin>/git config --local --unset includeif.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-75780565\-af31\-482f\-b215\-7bc8a402ef68\.config
+check	Check out candidate	2026-12-08T22:49:44.8357852Z [command]<hosted-bin>/git config --local --get-all includeif.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git/worktrees/*.path
+check	Check out candidate	2026-12-08T22:49:44.8383015Z <hosted-runner>/work/_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.8392075Z [command]<hosted-bin>/git config --local --unset includeif.gitdir:<hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-75780565\-af31\-482f\-b215\-7bc8a402ef68\.config
+check	Check out candidate	2026-12-08T22:49:44.8431117Z [command]<hosted-bin>/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+check	Check out candidate	2026-12-08T22:49:44.8455892Z /github/runner_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.8463451Z [command]<hosted-bin>/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-75780565\-af31\-482f\-b215\-7bc8a402ef68\.config
+check	Check out candidate	2026-12-08T22:49:44.8497646Z [command]<hosted-bin>/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check	Check out candidate	2026-12-08T22:49:44.8520763Z /github/runner_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config
+check	Check out candidate	2026-12-08T22:49:44.8529000Z [command]<hosted-bin>/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-75780565\-af31\-482f\-b215\-7bc8a402ef68\.config
+check	Check out candidate	2026-12-08T22:49:44.8564348Z [command]<hosted-bin>/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Check out candidate	2026-12-08T22:49:44.8827910Z Removing credentials config '<hosted-runner>/work/_temp/git-credentials-75780565-af31-482f-b215-7bc8a402ef68.config'
+check	Check out candidate	2026-12-08T22:49:44.8833342Z ##[endgroup]
+check	Set up Node 22	﻿2026-12-08T22:49:44.9153287Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+check	Set up Node 22	2026-12-08T22:49:44.9154373Z with:
+check	Set up Node 22	2026-12-08T22:49:44.9154925Z   node-version-file: .nvmrc
+check	Set up Node 22	2026-12-08T22:49:44.9155693Z   package-manager-cache: false
+check	Set up Node 22	2026-12-08T22:49:44.9156376Z   check-latest: false
+check	Set up Node 22	2026-12-08T22:49:44.9156984Z   allow-alpha: false
+check	Set up Node 22	2026-12-08T22:49:44.9162600Z   token: ***
+check	Set up Node 22	2026-12-08T22:49:44.9163156Z ##[endgroup]
+check	Set up Node 22	2026-12-08T22:49:45.0184073Z Node version file is not TOML file
+check	Set up Node 22	2026-12-08T22:49:45.0185307Z Resolved .nvmrc as 22
+check	Set up Node 22	2026-12-08T22:49:45.0227672Z Found in cache @ <hosted-tool-cache>/node/22.23.5/x64
+check	Set up Node 22	2026-12-08T22:49:45.0992231Z ##[group]Environment details
+check	Set up Node 22	2026-12-08T22:49:45.3546811Z node: v22.23.5
+check	Set up Node 22	2026-12-08T22:49:45.3547871Z npm: 10.9.9
+check	Set up Node 22	2026-12-08T22:49:45.3548537Z yarn: 1.22.22
+check	Set up Node 22	2026-12-08T22:49:45.3550658Z ##[endgroup]
+check	Install locked dependencies without lifecycle scripts	﻿2026-12-08T22:49:45.3707321Z ##[group]Run npm ci --ignore-scripts
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:45.3708343Z ^[[36;1mnpm ci --ignore-scripts^[[0m
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:45.3749516Z shell: <hosted-bin>/bash -e {0}
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:45.3750313Z ##[endgroup]
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:46.4115829Z 
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:46.4122325Z added 77 packages, and audited 78 packages in 987ms
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:46.4122617Z 
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:46.4122769Z 31 packages are looking for funding
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:46.4123132Z   run `npm fund` for details
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:46.4123239Z 
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:49:46.4123328Z found 0 vulnerabilities
+check	Typecheck, build, policy, target tests and assertion controls	﻿2026-12-08T22:49:46.4547466Z ##[group]Run npm run ci:check
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.4547738Z ^[[36;1mnpm run ci:check^[[0m
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.4578638Z shell: <hosted-bin>/bash -e {0}
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.4578836Z ##[endgroup]
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.5340051Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.5341134Z > legacy-orders@1.4.2 ci:check
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.5341623Z > node scripts/ci-check.cjs
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.5341787Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.5597895Z [check] typecheck
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.6295752Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.6296757Z > legacy-orders@1.4.2 typecheck
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.6297330Z > tsc -p tsconfig.json --noEmit
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:46.6297517Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:48.7392918Z [check] build
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:48.8113665Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:48.8114776Z > legacy-orders@1.4.2 build
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:48.8115386Z > tsc -p tsconfig.json
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:48.8115554Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:50.8808226Z [check] repository policy
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:50.9555570Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:50.9557177Z > legacy-orders@1.4.2 check:policy
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:50.9558104Z > node scripts/check-repository-policy.cjs
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:50.9558639Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:50.9913663Z Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.0018074Z [check] target tests
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.0019549Z SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.0789953Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.0791071Z > legacy-orders@1.4.2 test
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.0791532Z > node --test
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.0791684Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.1326037Z TAP version 13
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.3467644Z # Subtest: preserved baseline HTTP sequence via server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.3468919Z ok 1 - preserved baseline HTTP sequence via server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.3469422Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.3469962Z   duration_ms: 178.549672
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.3470421Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.3496160Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.4942205Z # Subtest: preserved baseline HTTP sequence via dist/server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.4943644Z ok 2 - preserved baseline HTTP sequence via dist/server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.4944276Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.4944686Z   duration_ms: 146.583456
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.4946501Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.4947220Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.6353619Z # Subtest: validation, exact boundary, no-write rejection and extra fields
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.6354666Z ok 3 - validation, exact boundary, no-write rejection and extra fields
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.6356282Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.6356640Z   duration_ms: 143.174907
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.6357125Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.6357514Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.7443785Z # Subtest: custom-key precedence, repeated actions, invoiced release and response state
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.7444874Z ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.7445699Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.7446371Z   duration_ms: 108.713708
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.7446669Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.7446869Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.8468607Z # Subtest: static asset bytes retained; other paths never expose files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.8478792Z ok 5 - static asset bytes retained; other paths never expose files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.8479522Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.8479995Z   duration_ms: 101.620346
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.8480393Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.8480724Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.9392750Z # Subtest: server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.9394212Z ok 6 - server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.9394540Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.9394753Z   duration_ms: 93.528724
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.9394976Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:51.9395446Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4778323Z # Subtest: server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4779371Z ok 7 - server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4780062Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4780441Z   duration_ms: 92.817467
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4780838Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4781613Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4782192Z # Subtest: server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4782973Z ok 8 - server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4783511Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4783865Z   duration_ms: 445.651291
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4784251Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.4784683Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.5628645Z # Subtest: dist/server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.5629353Z ok 9 - dist/server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.5629711Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.5629923Z   duration_ms: 84.631762
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.5630155Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:52.5630363Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0818125Z # Subtest: dist/server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0819262Z ok 10 - dist/server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0821674Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0821960Z   duration_ms: 85.443046
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0822207Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0822403Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0822880Z # Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0823830Z ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0824222Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0824410Z   duration_ms: 433.727179
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0824626Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.0824814Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1685979Z # Subtest: store failures become bounded JSON500 without a path or accidental write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1686769Z ok 12 - store failures become bounded JSON500 without a path or accidental write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1687172Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1687392Z   duration_ms: 86.030753
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1687661Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1687869Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1688293Z # Subtest: validation is pure on frozen input and rejects finite-value overflow
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1688921Z ok 13 - validation is pure on frozen input and rejects finite-value overflow
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1689291Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1689479Z   duration_ms: 0.892265
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1689725Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.1689920Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.2534873Z # Subtest: save error is JSON500, not bad JSON, and performs no write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.2535729Z ok 14 - save error is JSON500, not bad JSON, and performs no write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.2536203Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.2540549Z   duration_ms: 84.608958
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.2540779Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.2540974Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.3972694Z # Subtest: aborted body leaves state unchanged and server responsive
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.3973260Z ok 15 - aborted body leaves state unchanged and server responsive
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.3974182Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.3974629Z   duration_ms: 143.488016
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.3974966Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.3975304Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4813950Z # Subtest: static file and directory symlinks cannot expose outside bytes
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4814454Z ok 16 - static file and directory symlinks cannot expose outside bytes
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4814763Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4814967Z   duration_ms: 87.377714
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4815365Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4815555Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4892017Z # Subtest: CI pipeline stops on each failed stage instead of masking failures
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4892799Z ok 17 - CI pipeline stops on each failed stage instead of masking failures
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4893180Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4893400Z   duration_ms: 3.101677
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4893641Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4893842Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4894237Z # Subtest: CI pipeline fails closed on spawn error, signal and missing result
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4894822Z ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4895353Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4895542Z   duration_ms: 1.596297
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4896293Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4896483Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4896990Z # Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4897812Z ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4898274Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4898474Z   duration_ms: 0.387795
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4898704Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4898919Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4899415Z # Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4900158Z ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4900596Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4900790Z   duration_ms: 0.983724
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4901017Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4901203Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4901484Z # Subtest: money-boundaries via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4901875Z ok 21 - money-boundaries via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4902166Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4902362Z   duration_ms: 82.629313
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4902596Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4903047Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4903373Z # Subtest: money-boundaries via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4903778Z ok 22 - money-boundaries via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4904068Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4904259Z   duration_ms: 90.369127
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4904483Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4904670Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4904950Z # Subtest: eligibility-append via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4906060Z ok 23 - eligibility-append via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4906365Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4906559Z   duration_ms: 79.996703
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4906783Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4906974Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4907280Z # Subtest: eligibility-append via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4907699Z ok 24 - eligibility-append via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4907979Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4908153Z   duration_ms: 69.847246
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4908361Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4908545Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4908815Z # Subtest: missing-stores via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4909157Z ok 25 - missing-stores via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4909414Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4909601Z   duration_ms: 38.157205
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4909809Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4910020Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4910441Z # Subtest: missing-stores via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4910816Z ok 26 - missing-stores via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4911090Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4911275Z   duration_ms: 29.343314
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4911472Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4911657Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4911902Z # Subtest: default-paths via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4912216Z ok 27 - default-paths via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4912466Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4912651Z   duration_ms: 31.569976
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4912856Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4913019Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4913306Z # Subtest: default-paths via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4913649Z ok 28 - default-paths via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4913998Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4914164Z   duration_ms: 41.73399
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4914360Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4914532Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4914782Z # Subtest: relative-overrides via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4915406Z ok 29 - relative-overrides via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4915658Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4915834Z   duration_ms: 34.786637
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4916040Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4916222Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4916493Z # Subtest: relative-overrides via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4916877Z ok 30 - relative-overrides via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4917134Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4917305Z   duration_ms: 31.78384
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4917737Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4917909Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4918148Z # Subtest: corrupt-orders via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4918462Z ok 31 - corrupt-orders via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4918695Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4918859Z   duration_ms: 38.162769
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4919051Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4919217Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4919464Z # Subtest: corrupt-orders via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4919798Z ok 32 - corrupt-orders via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4920051Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4920218Z   duration_ms: 29.371055
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4920407Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4920582Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4920842Z # Subtest: bad-line-before-save via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4921196Z ok 33 - bad-line-before-save via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4921442Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4921610Z   duration_ms: 29.50665
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4921807Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4921971Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4922250Z # Subtest: bad-line-before-save via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4922666Z ok 34 - bad-line-before-save via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4922962Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4923351Z   duration_ms: 30.579203
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4923550Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4923667Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4923832Z # Subtest: second-save-failure via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4924097Z ok 35 - second-save-failure via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4924354Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4924524Z   duration_ms: 34.799361
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4924721Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4924901Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4925335Z # Subtest: second-save-failure via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4925726Z ok 36 - second-save-failure via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4926002Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4926176Z   duration_ms: 29.946148
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4926371Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4926538Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4926798Z # Subtest: non-finite-legacy via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4927131Z ok 37 - non-finite-legacy via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4927379Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4927541Z   duration_ms: 29.231747
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4927745Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4927911Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4936082Z # Subtest: non-finite-legacy via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4936491Z ok 38 - non-finite-legacy via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4936756Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4936938Z   duration_ms: 35.909124
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4937143Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4937319Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4937645Z # Subtest: import has no CLI or storage side effects: jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4938141Z ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4938439Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4938617Z   duration_ms: 28.15921
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4938824Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4938997Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4939286Z # Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4939601Z ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4939800Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4939920Z   duration_ms: 27.172555
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4940056Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4940172Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4940361Z # Subtest: nextId retains source floor and permissive parsing
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4940625Z ok 41 - nextId retains source floor and permissive parsing
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4940807Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4940923Z   duration_ms: 0.983313
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4941055Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4941171Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4941346Z # Subtest: places an order as open, not held, not invoiced
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4941588Z ok 42 - places an order as open, not held, not invoiced
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4941766Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4941905Z   duration_ms: 129.756157
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4942046Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4942174Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4942572Z # Subtest: hold and release require the API key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4942779Z ok 43 - hold and release require the API key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4942965Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4943099Z   duration_ms: 9.353066
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4943246Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4943366Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4943550Z # Subtest: invoice job skips held orders until released
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4943786Z ok 44 - invoice job skips held orders until released
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4943978Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4944102Z   duration_ms: 93.882085
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4944237Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4944364Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4944518Z # Subtest: invoice totals match finance rules
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4944735Z ok 45 - invoice totals match finance rules
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4944894Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4945029Z   duration_ms: 0.982552
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4945305Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4945506Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4945670Z # Subtest: an invoiced order cannot be put on hold
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4945912Z ok 46 - an invoiced order cannot be put on hold
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4946073Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4946211Z   duration_ms: 10.887077
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4946482Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4946597Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4946719Z 1..46
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4946849Z # tests 46
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4946979Z # suites 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4947091Z # pass 46
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4947220Z # fail 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4947349Z # cancelled 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4947471Z # skipped 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4947590Z # todo 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.4947732Z # duration_ms 2382.904459
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.5039557Z [check] API assertion controls
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.6369330Z Expected control: executing health-status regression rejected by baseline API comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.7214694Z Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.7270551Z [check] invoice assertion controls
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.8124589Z Expected control: executable 9% tax mutation rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.8653388Z Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.9180435Z Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.9479197Z Expected control: cwd-relative default rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:49:53.9588382Z All required check stages passed. No deployment performed.
+check	Post Set up Node 22	﻿2026-12-08T22:49:53.9772885Z Post job cleanup.
+check	Post Check out candidate	﻿2026-12-08T22:49:54.0867968Z Post job cleanup.
+check	Post Check out candidate	2026-12-08T22:49:54.1536674Z [command]<hosted-bin>/git version
+check	Post Check out candidate	2026-12-08T22:49:54.1575882Z git version 2.56.1
+check	Post Check out candidate	2026-12-08T22:49:54.1606934Z Temporarily overriding HOME='<hosted-runner>/work/_temp/8187624e-172c-42d2-ad5e-65e355fe6771' before making global git config changes
+check	Post Check out candidate	2026-12-08T22:49:54.1607795Z Adding repository directory to the temporary git global config as a safe directory
+check	Post Check out candidate	2026-12-08T22:49:54.1611655Z [command]<hosted-bin>/git config --global --add safe.directory <hosted-runner>/work/codemod-lab-legacy-orders/codemod-lab-legacy-orders
+check	Post Check out candidate	2026-12-08T22:49:54.1650998Z Removing SSH command configuration
+check	Post Check out candidate	2026-12-08T22:49:54.1657798Z [command]<hosted-bin>/git config --local --name-only --get-regexp core\.sshCommand
+check	Post Check out candidate	2026-12-08T22:49:54.1698235Z [command]<hosted-bin>/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Post Check out candidate	2026-12-08T22:49:54.2012264Z Removing HTTP extra header
+check	Post Check out candidate	2026-12-08T22:49:54.2018691Z [command]<hosted-bin>/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Post Check out candidate	2026-12-08T22:49:54.2056114Z [command]<hosted-bin>/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Post Check out candidate	2026-12-08T22:49:54.2323725Z Removing includeIf entries pointing to credentials config files
+check	Post Check out candidate	2026-12-08T22:49:54.2331016Z [command]<hosted-bin>/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Post Check out candidate	2026-12-08T22:49:54.2363865Z [command]<hosted-bin>/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Complete job	﻿2026-12-08T22:49:54.2761461Z Cleaning up orphan processes
+
+
+===== PR CHECK METADATA (separate event; not local execution) =====
+{"conclusion":"success","createdAt":"2026-12-08T22:49:44Z","event":"pull_request","headSha":"840ce044c0fda0b171820d13c7c27fa76859158f","jobs":[{"completedAt":"2026-12-08T22:50:01Z","conclusion":"success","databaseId":147881838787,"name":"check","startedAt":"2026-12-08T22:49:46Z","status":"completed","steps":[{"completedAt":"2026-12-08T22:49:48Z","conclusion":"success","name":"Set up job","number":1,"startedAt":"2026-12-08T22:49:47Z","status":"completed"},{"completedAt":"2026-12-08T22:49:49Z","conclusion":"success","name":"Check out candidate","number":2,"startedAt":"2026-12-08T22:49:48Z","status":"completed"},{"completedAt":"2026-12-08T22:49:49Z","conclusion":"success","name":"Set up Node 22","number":3,"startedAt":"2026-12-08T22:49:49Z","status":"completed"},{"completedAt":"2026-12-08T22:49:51Z","conclusion":"success","name":"Install locked dependencies without lifecycle scripts","number":4,"startedAt":"2026-12-08T22:49:49Z","status":"completed"},{"completedAt":"2026-12-08T22:49:59Z","conclusion":"success","name":"Typecheck, build, policy, target tests and assertion controls","number":5,"startedAt":"2026-12-08T22:49:51Z","status":"completed"},{"completedAt":"2026-12-08T22:49:59Z","conclusion":"success","name":"Post Set up Node 22","number":9,"startedAt":"2026-12-08T22:49:59Z","status":"completed"},{"completedAt":"2026-12-08T22:50:00Z","conclusion":"success","name":"Post Check out candidate","number":10,"startedAt":"2026-12-08T22:49:59Z","status":"completed"},{"completedAt":"2026-12-08T22:50:00Z","conclusion":"success","name":"Complete job","number":11,"startedAt":"2026-12-08T22:50:00Z","status":"completed"}],"url":"https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48180495321/job/147881838787"}],"status":"completed","updatedAt":"2026-12-08T22:50:02Z","url":"https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48180495321"}
+
+
+===== OFFICIAL CHECKOUT REF =====
+{"ref":"refs/tags/v7.0.1","node_id":"MDM6UmVmMTk3ODE0NjI5OnJlZnMvdGFncy92Ny4wLjE=","url":"https://api.github.com/repos/actions/checkout/git/refs/tags/v7.0.1","object":{"sha":"3d3c42e5aac5ba805825da76410c181273ba90b1","type":"commit","url":"https://api.github.com/repos/actions/checkout/git/commits/3d3c42e5aac5ba805825da76410c181273ba90b1"}}
+
+===== OFFICIAL SETUP NODE REF =====
+{"ref":"refs/tags/v7.2.0","node_id":"MDM6UmVmMTg5NDc2OTA0OnJlZnMvdGFncy92Ny4yLjA=","url":"https://api.github.com/repos/actions/setup-node/git/refs/tags/v7.2.0","object":{"sha":"8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce","type":"commit","url":"https://api.github.com/repos/actions/setup-node/git/commits/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"}}
+
+===== FINAL EXECUTABLE PROBE SOURCE =====
+'use strict';
+// Independent final verification. Usage: node --test this-file -- candidate-root
+// Candidate root is supplied through FINAL_CANDIDATE_ROOT to Node's test subprocess.
+const test=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),crypto=require('node:crypto'),http=require('node:http'),net=require('node:net');
+const root=path.resolve(process.env.FINAL_CANDIDATE_ROOT||process.argv[2]||'.');
+const {launch,request:unused}=require(path.join(root,'support/api-scenarios.cjs'));
+const {copyRuntime}=require(path.join(root,'support/invoice-scenarios.cjs'));
+const fresh=()=>crypto.randomBytes(24).toString('hex'),json=v=>JSON.stringify(v,null,2);
+function copied(){const d=fs.mkdtempSync(path.join(os.tmpdir(),'final-probe-'));copyRuntime(root,d);for(const f of ['server.js','package.json'])fs.copyFileSync(path.join(root,f),path.join(d,f));fs.cpSync(path.join(root,'public'),path.join(d,'public'),{recursive:true});fs.symlinkSync(path.join(root,'node_modules'),path.join(d,'node_modules'),'dir');return d;}
+function cleanEnv(){const e={...process.env};delete e.API_KEY;delete e.ORDERS_DB;delete e.INVOICES_DB;delete e.NODE_OPTIONS;return e;}
+function job(s,entry,count){const e=cleanEnv();e.ORDERS_DB=s.orders;e.INVOICES_DB=s.invoices;const r=cp.spawnSync(process.execPath,[path.join(s.app,entry)],{cwd:s.cwd,env:e,encoding:'utf8',timeout:5000});a.equal(r.error,undefined);a.equal(r.status,0);a.equal(r.stdout,`invoiced ${count} orders\n`);a.equal(r.stderr,'');}
+function stores(s,o,i){a.equal(fs.readFileSync(s.orders,'utf8'),json(o));a.equal(fs.readFileSync(s.invoices,'utf8'),json(i));}
+for(const [serverEntry,jobEntry] of [['server.js','dist/jobs/invoice.js'],['dist/server.js','jobs/invoice.js']])test('G1 exact integrated journey '+serverEntry+' + '+jobEntry,async()=>{
+ const initial=[{id:'ORD-1500',customer:'legacy',status:'open',hold:0,invoiced:'',lines:[{sku:'old',qty:'2',price:'3.25',extra:'preserve'}],other:{kept:1}},{id:'ORD-2000',status:'closed',hold:false,invoiced:false,lines:[]}];
+ const invoices=[{orderId:'ORD-1500',subtotal:9,tax:.72,total:9.72,extra:'retain'}],key=fresh(),s=await launch(root,{key,entry:serverEntry,ordersText:json(initial)});
+ try{
+ fs.writeFileSync(s.invoices,json(invoices));let r=await s.request('GET','/orders');a.equal(r.status,200);a.deepEqual(JSON.parse(r.text),initial);
+ const t=Date.now();r=await s.request('POST','/orders',{id:'ignored',customer:' Keep ',lines:[{sku:' A ',qty:1,price:1000.33,extra:{kept:true}}],status:'closed',hold:true,invoiced:true,createdAt:'ignored'});const end=Date.now();a.equal(r.status,201);
+ const created=JSON.parse(r.text);a.deepEqual(Object.keys(created),['id','customer','lines','status','hold','invoiced','createdAt']);a.ok(Date.parse(created.createdAt)>=t&&Date.parse(created.createdAt)<=end,'createdAt must be current');
+ const expected={id:'ORD-2001',customer:' Keep ',lines:[{sku:' A ',qty:1,price:1000.33,extra:{kept:true}}],status:'open',hold:false,invoiced:false,createdAt:created.createdAt};a.deepEqual(created,expected);initial.push(expected);stores(s,initial,invoices);
+ r=await s.request('POST','/orders',{customer:'No lines'});a.equal(r.status,201);const empty=JSON.parse(r.text);a.ok(Date.parse(empty.createdAt)>=t&&Date.parse(empty.createdAt)<=Date.now());initial.push({id:'ORD-2002',customer:'No lines',lines:[],status:'open',hold:false,invoiced:false,createdAt:empty.createdAt});stores(s,initial,invoices);
+ r=await s.request('POST','/orders/ORD-2001/hold/tail',undefined,key);a.equal(r.status,200);expected.hold=true;a.deepEqual(JSON.parse(r.text),expected);stores(s,initial,invoices);
+ r=await s.request('POST','/orders/ORD-2001/release',undefined,fresh());a.equal(r.status,401);stores(s,initial,invoices);
+ job(s,jobEntry,2);initial[0].invoiced=true;initial[3].invoiced=true;invoices.push({orderId:'ORD-1500',subtotal:6.5,tax:.52,total:7.02},{orderId:'ORD-2002',subtotal:0,tax:0,total:0});stores(s,initial,invoices);
+ r=await s.request('POST','/orders/ORD-2001/release/tail',undefined,key);a.equal(r.status,200);expected.hold=false;stores(s,initial,invoices);
+ job(s,jobEntry,1);expected.invoiced=true;invoices.push({orderId:'ORD-2001',subtotal:950.31,tax:76.03,total:1026.34});stores(s,initial,invoices);
+ r=await s.request('POST','/orders/ORD-2001/hold',undefined,key);a.equal(r.status,409);stores(s,initial,invoices);r=await s.request('POST','/orders/ORD-2001/release',undefined,key);a.equal(r.status,200);stores(s,initial,invoices);
+ job(s,jobEntry,0);stores(s,initial,invoices);a.deepEqual(JSON.parse((await s.request('GET','/orders/ORD-2001')).text),expected);a.equal(s.getStderr(),'');
+ }finally{await s.close();}
+});
+test('G2 dispatch, duplicate reads, persisted values and ID allocation',async()=>{
+ const s=await launch(root,{key:fresh(),ordersText:'{corrupt'});try{
+ for(const method of ['GET','POST','PUT','HEAD']){const r=await s.request(method,'/health');a.equal(r.status,200);a.equal(r.type,'application/json');a.equal(r.text,method==='HEAD'?'':'{"ok":true,"version":"1.4.2"}');}
+ a.equal((await s.request('POST','/static/admin.html')).text,fs.readFileSync(path.join(root,'public/admin.html'),'utf8'));a.deepEqual(await s.request('GET','/unknown'),{status:404,type:'application/json',text:'{"error":"not found"}'});
+ for(const b of ['{bad','null','{"customer":"valid"}'])a.deepEqual(await s.request('POST','/orders',b),{status:500,type:'application/json',text:'{"error":"internal error"}'});a.equal(fs.readFileSync(s.orders,'utf8'),'{corrupt');
+ const rows=[{id:'ORD-2200tail',status:'closed',lines:[]},{id:'same',value:'first'},{id:'same',value:'second'},{id:'ORD-x',weird:null},{id:'ORD-10'}];fs.writeFileSync(s.orders,json(rows));a.deepEqual(JSON.parse((await s.request('GET','/orders/same')).text),rows[1]);a.deepEqual(JSON.parse((await s.request('GET','/orders')).text),rows);
+ for(const [p,msg] of [['/orders','order not found'],['/orders/missing/nope','order not found'],['/orders/same/nope','not found']]){const r=await s.request('PUT',p);a.equal(r.status,404);a.equal(r.text,JSON.stringify({error:msg}));}
+ let r=await s.request('POST','/orders',{customer:'max scan'});a.equal(r.status,201);a.equal(JSON.parse(r.text).id,'ORD-2201');fs.writeFileSync(s.orders,'[]');r=await s.request('POST','/orders',{customer:'floor after removal'});a.equal(JSON.parse(r.text).id,'ORD-1001');
+ fs.writeFileSync(s.orders,'[{"id":null}]');r=await s.request('POST','/orders',{customer:'bad id'});a.equal(r.status,500);a.equal(r.text,'{"error":"internal error"}');a.equal(fs.readFileSync(s.orders,'utf8'),'[{"id":null}]');a.equal(s.getStderr(),'');
+ }finally{await s.close();}
+});
+test('G3 validator pure schema/nonfinite matrix and same line references',()=>{
+ const {validateOrder:v}=require(path.join(root,'dist/validation.js'));const line=Object.freeze({sku:' A ',qty:.5,price:0,extra:{keep:true}}),lines=Object.freeze([line]),input=Object.freeze({customer:' Keep ',lines}),before=JSON.stringify(input),r=v(input);a.equal(JSON.stringify(input),before);a.equal(r.lines,lines);a.equal(r.lines[0],line);a.equal(r.customer,' Keep ');
+ for(const qty of [NaN,Infinity,-Infinity,0,-1,'1',null])a.equal(v({customer:'X',lines:[{sku:'A',qty,price:1}]}),null);
+ for(const price of [NaN,Infinity,-Infinity,-1,'1',null])a.equal(v({customer:'X',lines:[{sku:'A',qty:1,price}]}),null);
+ for(const val of [null,[],false,{}, {customer:4},{customer:' '},{customer:'x',lines:null},{customer:'x',lines:[{sku:3,qty:1,price:0}]},{customer:'x',lines:[{sku:' ',qty:1,price:0}]},{customer:'x',lines:[{sku:'A',qty:1,price:1e306},{sku:'B',qty:1,price:1e306}]}])a.equal(v(val),null);
+ a.deepEqual(v({customer:'x'}),{customer:'x',lines:[]});
+});
+test('G3 UTF8 byte boundary, chunks, media independence and both-store no writes',async()=>{
+ const s=await launch(root,{key:fresh()});try{const invoices=fs.readFileSync(s.invoices);for(const body of ['{"customer":"x","lines":[{"sku":"A","qty":1e309,"price":1}]}','{"customer":"x","lines":[{"sku":"A","qty":1,"price":1e309}]}']){const before=fs.readFileSync(s.orders);const r=await s.request('POST','/orders',body);a.equal(r.status,400);a.equal(r.text,'{"error":"invalid order"}');a.deepEqual(fs.readFileSync(s.orders),before);a.deepEqual(fs.readFileSync(s.invoices),invoices);}
+ const base=JSON.stringify({customer:'é',padding:''}),n=1048576-Buffer.byteLength(base),body=base.replace('"padding":""','"padding":"'+'é'.repeat(Math.floor(n/2))+'x'.repeat(n%2)+'"');a.equal(Buffer.byteLength(body),1048576);a.equal((await s.request('POST','/orders',body,undefined,null)).status,201);const saved=fs.readFileSync(s.orders);a.deepEqual(await s.request('POST','/orders',body+' '),{status:413,type:'application/json',text:'{"error":"payload too large"}'});a.deepEqual(fs.readFileSync(s.orders),saved);
+ const buf=Buffer.from('{"customer":"é split","lines":[]}'),cut=buf.indexOf(Buffer.from('é'))+1;
+ const r=await new Promise((resolve,reject)=>{const q=http.request({host:'127.0.0.1',port:s.port,path:'/orders',method:'POST'},r=>{let text='';r.on('data',x=>text+=x);r.on('end',()=>resolve({status:r.statusCode,text}));});q.on('error',reject);q.write(buf.subarray(0,cut));setTimeout(()=>q.end(buf.subarray(cut)),5);});a.equal(r.status,201);a.equal(JSON.parse(r.text).customer,'é split');a.deepEqual(fs.readFileSync(s.invoices),invoices);a.equal((await s.request('GET','/health')).status,200);a.equal(s.getStderr(),'');
+ }finally{await s.close();}
+});
+test('G4 explicit invoice load/calculate/save sequence and failure effects',()=>{
+ const d=copied();try{const store=require(path.join(d,'dist/lib/store.js')),job=require(path.join(d,'dist/jobs/invoice.js'));let events=[],orders=[],invoices=[];
+ const reset=()=>{events=[];store.loadOrders=()=>{events.push('loadOrders');return orders};store.loadInvoices=()=>{events.push('loadInvoices');return invoices};store.saveOrders=()=>events.push('saveOrders');store.saveInvoices=()=>events.push('saveInvoices');};
+ reset();a.equal(job.run(),0);a.deepEqual(events,['loadOrders','loadInvoices','saveOrders','saveInvoices']);
+ orders=[{id:'X',status:'open',get lines(){throw Error('line traversal')}}];reset();store.loadInvoices=()=>{events.push('loadInvoices');throw Error('load invoices')};a.throws(()=>job.run(),/load invoices/);a.deepEqual(events,['loadOrders','loadInvoices']);
+ reset();a.throws(()=>job.run(),/line traversal/);a.deepEqual(events,['loadOrders','loadInvoices']);
+ orders=[];reset();store.saveOrders=()=>{events.push('saveOrders');throw Error('first save')};a.throws(()=>job.run(),/first save/);a.deepEqual(events,['loadOrders','loadInvoices','saveOrders']);
+ reset();store.saveInvoices=()=>{events.push('saveInvoices');throw Error('second save')};a.throws(()=>job.run(),/second save/);a.deepEqual(events,['loadOrders','loadInvoices','saveOrders','saveInvoices']);
+ a.deepEqual(job.invoiceFor({id:'threshold',lines:[{qty:1,price:1000}]}),{orderId:'threshold',subtotal:1000,tax:80,total:1080});a.deepEqual(job.invoiceFor({id:'taxbase',lines:[{qty:1,price:1000.33}]}),{orderId:'taxbase',subtotal:950.31,tax:76.03,total:1026.34});a.deepEqual(job.invoiceFor({id:'round',lines:[{qty:1,price:.335},{qty:1,price:.335}]}),{orderId:'round',subtotal:.68,tax:.05,total:.73});
+ }finally{fs.rmSync(d,{recursive:true,force:true});}
+});
+test('G4 real corrupt-invoice CLI and DC-json synchronous serialization/no mkdir',()=>{
+ const d=copied();try{const env=cleanEnv();env.ORDERS_DB=path.join(d,'orders.json');env.INVOICES_DB=path.join(d,'invoices.json');const orders='[{"id":"X","status":"open","lines":[]}]';fs.writeFileSync(env.ORDERS_DB,orders);fs.writeFileSync(env.INVOICES_DB,'{bad');const r=cp.spawnSync(process.execPath,[path.join(d,'dist/jobs/invoice.js')],{env,encoding:'utf8',timeout:5000});a.equal(r.status,1);a.equal(r.stdout,'');a.match(r.stderr,/SyntaxError/);a.equal(fs.readFileSync(env.ORDERS_DB,'utf8'),orders);a.equal(fs.readFileSync(env.INVOICES_DB,'utf8'),'{bad');
+ const code=`const s=require('./dist/lib/store');s.saveOrders([{z:undefined,n:NaN,p:Infinity,a:1}]);`;let p=cp.spawnSync(process.execPath,['-e',code],{cwd:d,env,encoding:'utf8',timeout:5000});a.equal(p.status,0);a.equal(fs.readFileSync(env.ORDERS_DB,'utf8'),'[\n  {\n    "n": null,\n    "p": null,\n    "a": 1\n  }\n]');env.ORDERS_DB=path.join(d,'absent','orders.json');p=cp.spawnSync(process.execPath,['-e',code],{cwd:d,env,encoding:'utf8',timeout:5000});a.equal(p.status,1);a.match(p.stderr,/ENOENT/);a.equal(fs.existsSync(path.join(d,'absent')),false);
+ }finally{fs.rmSync(d,{recursive:true,force:true});}
+});
+async function port(){const s=net.createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const p=s.address().port;await new Promise(r=>s.close(r));return p;}
+async function request(p,method,url,key){return new Promise((resolve,reject)=>{const q=http.request({host:'127.0.0.1',port:p,path:url,method,headers:key?{'x-api-key':key}:{}},r=>{let text='';r.on('data',x=>text+=x);r.on('end',()=>resolve({status:r.statusCode,text}));});q.on('error',reject);q.end();});}
+test('G5 root/compiled missing-key invocation matrix and config defaults',()=>{const d=copied();try{for(const entry of ['server.js','dist/server.js'])for(const key of [undefined,''])for(const mode of ['direct','import','start','listen']){const env=cleanEnv();if(key!==undefined)env.API_KEY=key;env.PORT='0';let args=mode==='direct'?[path.join(d,entry)]:['-e',`const s=require(${JSON.stringify(path.join(d,entry))});`+(mode==='start'?'s.start()':mode==='listen'?'s.listen(0,()=>console.log("unexpected listen"))':'')];const r=cp.spawnSync(process.execPath,args,{cwd:d,env,encoding:'utf8',timeout:3000});a.equal(r.error,undefined);a.equal(r.status,mode==='import'?0:1);a.equal(r.stdout,'');a.equal(r.stderr,mode==='import'?'':'configuration error: API_KEY is required\n');}
+ const env=cleanEnv();delete env.PORT;let r=cp.spawnSync(process.execPath,['-e',"const c=require('./dist/config');console.log(JSON.stringify({port:c.port,tax:c.taxRate,key:c.apiKey}))"],{cwd:d,env,encoding:'utf8'});a.equal(r.status,0);a.equal(r.stdout,'{"port":3000,"tax":0.08}\n');env.PORT='45678';r=cp.spawnSync(process.execPath,['-e',"console.log(require('./dist/config').port)"],{cwd:d,env,encoding:'utf8'});a.equal(r.stdout,'45678\n');a.equal(fs.existsSync(path.join(d,'data')),false);
+ }finally{fs.rmSync(d,{recursive:true,force:true});}});
+for(const entry of ['npm start','server.js','dist/server.js'])test('G5 actual configured startup/shutdown '+entry,async()=>{const d=copied();let child;try{const e=cleanEnv(),p=await port(),key=fresh();e.PORT=String(p);e.API_KEY=key;e.ORDERS_DB=path.join(d,'orders.json');e.INVOICES_DB=path.join(d,'invoices.json');fs.writeFileSync(e.ORDERS_DB,'[{"id":"ORD-1","status":"open","lines":[]}]');fs.writeFileSync(e.INVOICES_DB,'[]');
+ // Isolated host-only adapter restricts actual native listen to loopback; port/key/startup remain candidate behavior.
+ const preload=path.join(d,'loopback.cjs');fs.writeFileSync(preload,"const h=require('node:http');const f=h.Server.prototype.listen;h.Server.prototype.listen=function(p,...x){if(typeof x[0]==='function'||x.length===0)x.unshift('127.0.0.1');return f.call(this,p,...x)};\n");e.NODE_OPTIONS='--require '+preload;
+ child=cp.spawn(entry==='npm start'?'npm':process.execPath,entry==='npm start'?['start']:[path.join(d,entry)],{cwd:d,env:e,detached:true,stdio:['ignore','pipe','pipe']});let out='',err='';child.stdout.on('data',x=>out+=x);child.stderr.on('data',x=>err+=x);await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('startup timeout')),5000);child.stdout.on('data',()=>{if(out.endsWith('orders listening on '+p+'\n')){clearTimeout(timer);resolve()}});child.once('exit',()=>{clearTimeout(timer);reject(Error('early exit'))})});a.equal((await request(p,'POST','/health')).status,200);a.equal((await request(p,'POST','/orders/ORD-1/hold',fresh())).status,401);a.equal((await request(p,'POST','/orders/ORD-1/hold',key)).status,200);a.equal((await request(p,'POST','/orders/ORD-1/release',key)).status,200);a.equal(err,'');a.equal(out.includes(key),false);process.kill(-child.pid,'SIGTERM');await new Promise(r=>child.once('exit',r));child=null;await new Promise((resolve,reject)=>{const q=net.connect({host:'127.0.0.1',port:p});q.on('connect',()=>{q.destroy();reject(Error('listener survived shutdown'))});q.on('error',e=>{try{a.equal(e.code,'ECONNREFUSED');resolve()}catch(x){reject(x)}})});
+ delete e.API_KEY;for(const count of [1,0]){const r=cp.spawnSync('npm',['run','invoice'],{cwd:d,env:e,encoding:'utf8',timeout:5000});a.equal(r.status,0);a.equal(r.stderr,'');a.ok(r.stdout.endsWith(`invoiced ${count} orders\n`));a.equal(fs.readFileSync(e.ORDERS_DB,'utf8'),json([{id:'ORD-1',status:'open',lines:[],hold:false,invoiced:true}]));a.equal(fs.readFileSync(e.INVOICES_DB,'utf8'),json([{orderId:'ORD-1',subtotal:0,tax:0,total:0}]));}
+ for(const value of [undefined,'']){if(value===undefined)delete e.API_KEY;else e.API_KEY=value;const r=cp.spawnSync('npm',['start'],{cwd:d,env:e,encoding:'utf8',timeout:5000});a.equal(r.status,1);a.equal(r.stderr,'configuration error: API_KEY is required\n');a.equal(r.stdout.includes('orders listening'),false);}
+ }finally{if(child)process.kill(-child.pid,'SIGTERM');fs.rmSync(d,{recursive:true,force:true});}});
+test('G2 repeated successful HTTP actions each persist orders and never invoices',async()=>{
+ const d=copied(),base=fs.mkdtempSync(path.join(os.tmpdir(),'final-actions-'));let child;
+ try{const key=fresh(),env=cleanEnv();env.API_KEY=key;env.ORDERS_DB=path.join(base,'orders.json');env.INVOICES_DB=path.join(base,'invoices.json');const events=path.join(base,'events.jsonl');fs.writeFileSync(env.ORDERS_DB,json([{id:'ORD-1',status:'closed',hold:false,invoiced:true,lines:[]}]));fs.writeFileSync(env.INVOICES_DB,'[ ]');
+ const code=`const fs=require('node:fs'),s=require('./dist/lib/store'),original=s.saveOrders;s.saveOrders=rows=>{fs.appendFileSync(${JSON.stringify(events)},'saveOrders\\n');original(rows)};s.saveInvoices=()=>{throw Error('unexpected invoice save')};const server=require('./dist/server');server.listen(0,'127.0.0.1',()=>console.log(server.address().port));`;
+ child=cp.spawn(process.execPath,['-e',code],{cwd:d,env,stdio:['ignore','pipe','pipe']});let err='';child.stderr.on('data',x=>err+=x);const p=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('readiness timeout')),5000);child.stdout.once('data',x=>{clearTimeout(timer);resolve(Number(x.toString().trim()))});child.once('exit',()=>{clearTimeout(timer);reject(Error('early exit'))})});
+ for(let i=0;i<2;i++){const r=await request(p,'POST','/orders/ORD-1/release/tail',key);a.equal(r.status,200);a.equal(JSON.parse(r.text).hold,false);}
+ a.equal(fs.readFileSync(events,'utf8'),'saveOrders\nsaveOrders\n');a.equal(fs.readFileSync(env.INVOICES_DB,'utf8'),'[ ]');a.equal(err,'');
+ }finally{if(child){child.kill();await new Promise(r=>child.once('exit',r));}fs.rmSync(d,{recursive:true,force:true});fs.rmSync(base,{recursive:true,force:true});}
+});
+
+
+===== FINAL EXECUTABLE CONTROL SOURCE =====
+'use strict';
+// Independent executable regression controls. Root argument must be disposable candidate.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),a=require('node:assert/strict'),crypto=require('node:crypto');
+const root=path.resolve(process.argv[2]),{copyRuntime,runCase,cases}=require(path.join(root,'support/invoice-scenarios.cjs')),{launch}=require(path.join(root,'support/api-scenarios.cjs'));
+const oracle=require(path.join(root,'test/fixtures/invoice-baseline.json')),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+function copy(){const d=fs.mkdtempSync(path.join(os.tmpdir(),'final-control-'));copyRuntime(root,d);fs.copyFileSync(path.join(root,'server.js'),path.join(d,'server.js'));fs.cpSync(path.join(root,'public'),path.join(d,'public'),{recursive:true});fs.symlinkSync(path.join(root,'node_modules'),path.join(d,'node_modules'),'dir');return d;}
+function rejected(fn,label){let error;try{fn()}catch(e){error=e}a.ok(error instanceof a.AssertionError,label+' must trigger intended assertion');console.log('EXPECTED ASSERTION '+label+' '+error.code+' '+error.message);}
+(async()=>{console.log('CONTROLS START '+new Date().toISOString());const d=copy();try{
+ const file=path.join(d,'dist/jobs/invoice.js'),original=fs.readFileSync(file,'utf8'),scenario=cases.find(c=>c.name==='money-boundaries');
+ for(const [label,from,to,id,expected] of [['strict threshold','sub > 1000','sub >= 1000','ORD-1002',{orderId:'ORD-1002',subtotal:1000,tax:80,total:1080}],['unrounded tax base','sub * config.taxRate','(Math.round(sub * 100) / 100) * config.taxRate','ORD-1007',{orderId:'ORD-1007',subtotal:950.31,tax:76.03,total:1026.34}]]){
+  const changed=original.replace(from,to);a.notEqual(changed,original);try{fs.writeFileSync(file,changed);const observed=runCase(d,scenario,'dist/jobs/invoice.js');a.equal(observed[0].exit,0);a.equal(observed[0].stderr,'');const invoice=JSON.parse(observed[0].invoices).find(x=>x.orderId===id);console.log(JSON.stringify({control:label,applicationExit:0,expected,observed:invoice}));rejected(()=>a.deepEqual(invoice,expected),label);}finally{fs.writeFileSync(file,original);a.equal(hash(fs.readFileSync(file)),hash(original));}a.deepEqual(runCase(d,scenario,'dist/jobs/invoice.js'),oracle.results[scenario.name]);console.log('RESTORED PASS '+label);
+ }
+ const sf=path.join(d,'dist/server.js'),so=fs.readFileSync(sf,'utf8'),changed=so.replace('new Date().toISOString()',"'2000-01-01T00:00:00.000Z'");a.notEqual(so,changed);
+ async function current(){const s=await launch(d,{key:crypto.randomBytes(24).toString('hex')});try{const start=Date.now(),r=await s.request('POST','/orders',{customer:'timestamp'}),end=Date.now();a.equal(r.status,201);const stamp=JSON.parse(r.text).createdAt;console.log(JSON.stringify({control:'current timestamp',applicationStatus:r.status,observed:stamp}));a.ok(Date.parse(stamp)>=start&&Date.parse(stamp)<=end,'createdAt must be current request time');}finally{await s.close();}}
+ try{fs.writeFileSync(sf,changed);let error;try{await current()}catch(e){error=e}a.ok(error instanceof a.AssertionError&&error.message.includes('createdAt must'),'intended current-time assertion required');console.log('EXPECTED ASSERTION old ISO '+error.code);}finally{fs.writeFileSync(sf,so);a.equal(hash(fs.readFileSync(sf)),hash(so));}await current();console.log('RESTORED PASS timestamp');
+ const heldChange=original.replace("order.status === 'open' && !order.hold && !order.invoiced","order.status === 'open' && !order.invoiced");a.notEqual(heldChange,original);const held={name:'independent held-only',orders:[{id:'HELD',status:'open',hold:true,invoiced:false,lines:[{qty:1,price:2}]}],invoices:[]};
+ try{fs.writeFileSync(file,heldChange);const r=runCase(d,held,'dist/jobs/invoice.js');a.equal(r[0].exit,0);a.equal(r[0].stderr,'');console.log(JSON.stringify({control:'held eligibility',applicationExit:0,observedInvoices:JSON.parse(r[0].invoices)}));rejected(()=>a.equal(r[0].invoices,'[]'),'held order must not append invoice');}finally{fs.writeFileSync(file,original);a.equal(hash(fs.readFileSync(file)),hash(original));}const clean=runCase(d,held,'dist/jobs/invoice.js');a.equal(clean[0].invoices,'[]');a.equal(clean[0].stdout,'invoiced 0 orders\n');console.log('RESTORED PASS held eligibility');
+ }finally{fs.rmSync(d,{recursive:true,force:true});}
+ // Actual failing test through real CI pipeline; only disposable candidate test is changed.
+ const tf=path.join(root,'test/ci-policy.test.cjs'),originalTest=fs.readFileSync(tf);try{fs.appendFileSync(tf,"\ntest('independent synthetic failing assertion control',()=>assert.equal(1,2));\n");const r=cp.spawnSync('npm',['run','ci:check'],{cwd:root,env:process.env,encoding:'utf8',timeout:30000});console.log('ACTUAL CI TEST FAILURE CONTROL OUTPUT BEGIN\n'+r.stdout+r.stderr+'ACTUAL CI TEST FAILURE CONTROL OUTPUT END');a.equal(r.status,1);a.match(r.stdout,/not ok \d+ - independent synthetic failing assertion control/);a.match(r.stdout,/# tests 47\n/);a.match(r.stdout,/# pass 46\n/);a.match(r.stdout,/# fail 1\n/);a.match(r.stdout,/\[failed\] target tests/);a.equal(r.stdout.includes('[check] API assertion controls'),false);console.log('EXPECTED FAIL-CLOSED EXIT1 after actual test assertion, not build/policy failure');}finally{fs.writeFileSync(tf,originalTest);a.equal(hash(fs.readFileSync(tf)),hash(originalTest));}
+ console.log('CONTROLS END '+new Date().toISOString());
+})().catch(e=>{console.error(e);process.exitCode=1});
+
+
+===== FINAL STATIC/MANIFEST SOURCE =====
+from pathlib import Path
+import hashlib,subprocess,json,datetime,shutil,sys
+root=Path(sys.argv[1]);repo=Path(sys.argv[2]);sha='840ce044c0fda0b171820d13c7c27fa76859158f'
+print('STATIC/MANIFEST START',datetime.datetime.now(datetime.timezone.utc).isoformat())
+rows=[]
+for line in subprocess.check_output(['git','ls-tree','-r',sha],cwd=repo,text=True).splitlines():
+ meta,name=line.split('\t');expected=subprocess.check_output(['git','show',sha+':'+name],cwd=repo);actual=(root/name).read_bytes();assert expected==actual,name;rows.append({'file':name,'gitBlob':meta.split()[-1],'sha256':hashlib.sha256(actual).hexdigest()})
+print('S1 all',len(rows),'tracked files exactly match accepted candidate Git objects')
+for name in ['test/parity.test.js','public/admin.html','data/orders.json','data/invoices.json']:
+ expected=subprocess.check_output(['git','show','6068ea38722178b7ddae5ccffa89602c06ec437a:'+name],cwd=repo);assert expected==(root/name).read_bytes();print('S1 unchanged baseline bytes',name)
+for name,target in [('server.js','./dist/server'),('jobs/invoice.js','../dist/jobs/invoice'),('lib/store.js','../dist/lib/store'),('config.js','./dist/config')]:
+ text=(root/name).read_text();assert target in text;assert len(text.splitlines())<=5;print('S1 thin wrapper',name)
+config=(root/'src/config.ts').read_text();assert 'process.env.API_KEY' in config;assert 'taxRate: 0.08' in config
+job=(root/'src/jobs/invoice.ts').read_text();assert 'validation' not in job and 'apiKey' not in job and 'API_KEY' not in job;print('S1 invoice has no API validation/key dependency')
+example=(root/'.env.example').read_text();assert all(not line.split('=',1)[1] for line in example.splitlines() if '=' in line and not line.startswith('#'));print('S1 empty environment placeholders')
+w=(root/'.github/workflows/ci.yml').read_text();assert not (root/'Jenkinsfile').exists();assert 'contents: read' in w and 'persist-credentials: false' in w and 'package-manager-cache: false' in w;assert 'npm ci --ignore-scripts' in w and 'npm run ci:check' in w;assert "branches: [main, 'codemod/**']" in w;assert 'node-version-file: .nvmrc' in w
+for forbidden in ['continue-on-error','|| true','secrets.','pull_request_target','scp','ssh','pm2','schedule:','permissions: write']:assert forbidden not in w
+for pinned in ['actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1','actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce']:assert pinned in w
+assert (root/'.nvmrc').read_text().strip()=='22';print('S2 actual check-only minimal-permission immutable workflow inspected; no bypass/deploy/schedule')
+for f in ['README.md','docs/HANDOVER.md']:
+ text=(root/f).read_text();assert 'npm run ci:check' in text;assert 'API_KEY' in text;assert 'finance' in text.lower();assert 'concurrency' in text or 'concurrent-writer' in text;print('S2 handover commands/config/operational limits',f)
+manifest={'candidate':sha,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'tracked':rows,'compiled':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((root/'dist').rglob('*.js'))}}
+Path(sys.argv[3]).write_text(json.dumps(manifest,indent=2)+'\n')
+print('TRACKED AND COMPILED MANIFEST\n'+json.dumps(manifest,indent=2))
+print('RESOLVED PACKAGES')
+for name in ['typescript','express','@types/node','@types/express']:
+ package=json.loads((root/'node_modules'/name/'package.json').read_text());print(name,package['version'])
+print('STATIC/MANIFEST END',datetime.datetime.now(datetime.timezone.utc).isoformat())
+
+FINAL ORIGINAL CHECKOUT READBACK:840ce044c0fda0b171820d13c7c27fa76859158f; git status --short empty; git diff --exit-code acceptedSHA empty/exit0. No source/golden generation or authoritative record writes.
+Evidence bundle assembled UTC 2026-12-08T22:56:54.654026+00:00
