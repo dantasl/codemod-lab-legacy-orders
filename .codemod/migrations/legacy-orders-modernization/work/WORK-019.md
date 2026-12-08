@@ -39,7 +39,12 @@ Research reusable conventions for Node.js 22, TypeScript, allowed framework, val
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** prepared
+
+**Guidance:** [Target-stack guidance](../reports/target-stack-guidance.md).
+**Research checkpoint:** 2026-12-08T21:49:15+00:00 (UTC).
+
+Explicit delegated direction: Express5, strict TypeScript5.9 with compiled CommonJS-compatible entrypoints, typed runtime validation, unchanged financial arithmetic and JSON model, external API-key configuration, Node22 Actions with effective check gates. Official references/date/applicability and researched-vs-executed limits are in the guidance. No code install/build/trial occurred. Independent technical review is pending; this child is not Done.
 
 ## Activity
 
