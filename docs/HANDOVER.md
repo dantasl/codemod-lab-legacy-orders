@@ -25,4 +25,4 @@ Storage retains synchronous two-file writes, partial-save risk and no transactio
 
 ## Review and remaining gate
 
-The authoritative [CodeMod records and lab report](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization) record phase checks, findings, actual command output and candidate commits. Full-migration independent verification is a later stage on one integrated candidate; the cumulative migration PR remains draft while it is pending. Phase acceptance does not close the migration.
+The authoritative [CodeMod records and lab report](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization) record phase checks, findings, actual command output and candidate commits. Whole-migration independent verification is recorded for one exact integrated candidate in the authoritative records. The final report identifies its covered contract, outcomes and remaining limits; PR readiness follows current accepted verification and repository checks. A phase result alone does not close the migration.
