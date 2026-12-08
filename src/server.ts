@@ -39,7 +39,13 @@ app.use(async (req, res) => {
       try { decoded = decodeURIComponent(pathname); } catch { res.writeHead(404); res.end('not found'); return; }
       if (decoded !== '/static/admin.html') { res.writeHead(404); res.end('not found'); return; }
       try {
-        const asset = await fs.promises.readFile(path.join(__dirname, '..', 'public', 'admin.html'));
+        const assetRoot = path.join(__dirname, '..', 'public');
+        const assetPath = path.join(assetRoot, 'admin.html');
+        const [rootInfo, fileInfo] = await Promise.all([fs.promises.lstat(assetRoot), fs.promises.lstat(assetPath)]);
+        if (!rootInfo.isDirectory() || rootInfo.isSymbolicLink() || !fileInfo.isFile() || fileInfo.isSymbolicLink()) throw new Error('asset unavailable');
+        const [realRoot, realAsset] = await Promise.all([fs.promises.realpath(assetRoot), fs.promises.realpath(assetPath)]);
+        if (realRoot !== path.resolve(assetRoot) || realAsset !== path.join(realRoot, 'admin.html')) throw new Error('asset unavailable');
+        const asset = await fs.promises.readFile(assetPath);
         res.writeHead(200); res.end(asset);
       } catch { res.writeHead(404); res.end('not found'); }
       return;
@@ -78,6 +84,12 @@ app.use(async (req, res) => {
   }
 });
 const instance = http.createServer(app);
+const originalListen = instance.listen;
+// Import remains side-effect-free, but every route to binding a socket requires a key.
+instance.listen = function (this: typeof instance, ...args: unknown[]) {
+  if (!config.apiKey) throw new Error('API_KEY is required');
+  return Reflect.apply(originalListen, this, args) as typeof instance;
+} as typeof instance.listen;
 const server = Object.assign(instance, {
   start(): http.Server {
     if (!config.apiKey) { process.stderr.write('configuration error: API_KEY is required\n'); process.exitCode = 1; return instance; }

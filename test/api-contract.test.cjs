@@ -69,6 +69,8 @@ for(const entry of ['server.js','dist/server.js']) {
     const env={...process.env,PORT:'0'};if(key===undefined)delete env.API_KEY;else env.API_KEY=key;
     let r=cp.spawnSync(process.execPath,[path.join(dir,entry)],{cwd:dir,env,encoding:'utf8',timeout:3000});assert.equal(r.status,1);assert.equal(r.stdout,'');assert.equal(r.stderr,'configuration error: API_KEY is required\n');
     r=cp.spawnSync(process.execPath,['-e','require('+JSON.stringify(path.join(dir,entry))+')'],{cwd:dir,env,encoding:'utf8',timeout:3000});assert.equal(r.status,0);assert.equal(r.stdout,'');assert.equal(r.stderr,'');assert.equal(fs.existsSync(path.join(dir,'data')),false);
+    const guarded='const s=require('+JSON.stringify(path.join(dir,entry))+');try{s.listen(0)}catch(e){process.stdout.write(e.message)}';
+    r=cp.spawnSync(process.execPath,['-e',guarded],{cwd:dir,env,encoding:'utf8',timeout:3000});assert.equal(r.status,0);assert.equal(r.stdout,'API_KEY is required');assert.equal(r.stderr,'');
    }
   } finally {fs.rmSync(dir,{recursive:true,force:true});}
  });
@@ -99,5 +101,18 @@ test('aborted body leaves state unchanged and server responsive',async()=>{
   const req=http.request({host:'127.0.0.1',port:s.port,path:'/orders',method:'POST',headers:{'content-length':'10000'}},()=>{});
   req.on('error',()=>{});req.on('close',resolve);req.flushHeaders();req.write('{"customer":"partial');setTimeout(()=>req.destroy(),30);
  });assert.equal((await s.request('GET','/health')).status,200);assert.equal(fs.readFileSync(s.orders,'utf8'),before);assert.equal(s.getStderr(),'');
+ } finally {await s.close();}
+});
+
+test('static file and directory symlinks cannot expose outside bytes',async()=>{
+ const s=await launch(root,{key:freshKey()});
+ try {
+  const asset=path.join(s.app,'public/admin.html');const retained=path.join(s.app,'public/retained.html');const outside=path.join(s.cwd,'outside.txt');fs.writeFileSync(outside,'outside sentinel');
+  fs.renameSync(asset,retained);fs.symlinkSync(outside,asset);
+  let r=await s.request('GET','/static/admin.html');assert.deepStrictEqual(r,{status:404,type:null,text:'not found'});
+  fs.unlinkSync(asset);fs.renameSync(retained,asset);
+  const original=path.join(s.cwd,'outside-public');fs.renameSync(path.join(s.app,'public'),original);fs.symlinkSync(original,path.join(s.app,'public'),'dir');
+  r=await s.request('GET','/static/admin.html');assert.deepStrictEqual(r,{status:404,type:null,text:'not found'});
+  assert.equal((await s.request('GET','/health')).status,200);assert.equal(s.getStderr(),'');
  } finally {await s.close();}
 });
