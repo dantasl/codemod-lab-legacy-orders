@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-025](WORK-025.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-004](WORK-004.md); [WORK-010](WORK-010.md) |
@@ -33,3 +33,7 @@ Proposed issue branch `codemod/issue-026-invoice-pilot` → immediate parent `co
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T21:57:12+00:00 — Codex: Started P1 pilot. Verified direct integration feasible via repository push permission and empty remote pilot/integration refs. Baseline and integration parent6068ea3; preserved source checkout untracked packages. Work estimate Unknown. Capture source observations before target edits, then implement and independently review.
