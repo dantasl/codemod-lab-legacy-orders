@@ -9,7 +9,7 @@
 | State | Backlog |
 | Assignee | Codex |
 | User required | No |
-| Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md); [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md); [WORK-021 — Map final behavior and scenario coverage](WORK-021.md); [WORK-022 — Run integrated target verification](WORK-022.md); [WORK-025](WORK-025.md); [WORK-027](WORK-027.md); [WORK-028](WORK-028.md); [WORK-030](WORK-030.md); [WORK-031](WORK-031.md); [WORK-033](WORK-033.md) |
+| Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md); [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md); [WORK-021 — Map final behavior and scenario coverage](WORK-021.md); [WORK-022 — Run integrated target verification](WORK-022.md); [WORK-025](WORK-025.md); [WORK-027](WORK-027.md); [WORK-028](WORK-028.md); [WORK-030](WORK-030.md); [WORK-031](WORK-031.md); [WORK-033](WORK-033.md); [WORK-034](WORK-034.md) |
 
 **Procedure:** codemod:verify-target — skills/verify-target/SKILL.md and skills/verify-target/references/records.md
 
@@ -48,3 +48,5 @@ Coordinate independent whole-migration verification for one integrated candidate
 ## Current authorization and candidate
 
 2026-12-08T22:46:46+00:00 — Codex: Requester explicitly authorized whole-target independent checks, in-scope repairs and report/README updates. Prior standing POC technical delegation supplies routine review/acceptance authority; no main merge, deploy or schedule change. Exact integrated/published candidate79842b32894a9d66cbabcce49d7524c262acad09; state baseline96eefc1. Independent non-author whole_target_verifier assigned task-only context. Coverage WORK-021 must be saved/reviewed/accepted before WORK-022 execution; parent synthesis waits on accepted children. Existing phase/hosted evidence is input, not final verification. Estimate Unknown; no elapsed effort inferred.
+
+2026-12-08T22:49:56+00:00 — Codex: Candidate rebound to accepted doc-only840ce044c0fda0b171820d13c7c27fa76859158f, published codemod/modernize; WORK-034 Done. All executable/test/fixture/dependency/workflow bytes match accepted79842b3. Coverage identities refreshed before acceptance/execution; original phase evidence preserved with unchanged-runtime compatibility basis. Final execution still pending.
