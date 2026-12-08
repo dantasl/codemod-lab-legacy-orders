@@ -9,9 +9,9 @@ The modernization is tracked on [`codex/codemod/state/legacy-orders-modernizatio
 
 **Goal:** Node.js 22, TypeScript, Fastify or Express 5, input validation, secrets supplied outside code and CI, and GitHub Actions replacing Jenkins. Preserve the HTTP API and invoice-job CLI contracts and produce identical invoices.
 
-**Current status (2026-12-08):** Intent accepted; preflight recorded. The existing five parity tests pass on Node 22.23.2. GitHub access is verified; remote `main` remains at baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, with no Actions runs. Target compiler/framework validation is deferred until the migration brief defines the build. External scheduler, Jenkins history, and finance handoff remain unverified. Passing the current tests does not yet prove identical output from a migrated implementation.
+**Current status (2026-12-08):** Intent accepted; preflight recorded. Four source assessment investigations are now In Review, pending requester acceptance before synthesis. The existing five parity tests pass on Node 22.23.2. GitHub access is verified; remote `main` remains at baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, with no Actions runs. Target compiler/framework validation is deferred until the migration brief defines the build. External scheduler, Jenkins history, and finance handoff remain unverified. Passing the current tests does not yet prove identical output from a migrated implementation.
 
-- [Evidence-only lab report](docs/LAB-REPORT.md) — snapshot through preflight
+- [Evidence-only lab report](docs/LAB-REPORT.md) — preflight snapshot and assessment investigation addendum
 - [Migration home](.codemod/migrations/legacy-orders-modernization/README.md)
 - [Accepted intent](.codemod/migrations/legacy-orders-modernization/reports/migration-intent.md)
 - [Preflight results and remaining gaps](.codemod/migrations/legacy-orders-modernization/work/WORK-002.md)
