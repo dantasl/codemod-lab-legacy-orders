@@ -27,3 +27,7 @@ Remaining target compiler/framework validation is deferred until the migration b
 ## 2026-12-08 — Repository publication authorized
 
 Requester authorized publishing iterations on a separate branch and updating the root README. The authoritative state branch will be published to origin/codex/codemod/state/legacy-orders-modernization. Root README now links intent, preflight evidence, updates and checkpoint history. Earlier local-only notes describe the prior policy.
+
+## 2026-12-08 — Assessment investigations ready for review
+
+Requester authorized continuing assessment after the evidence-only lab report. WORK-012–015 now contain architecture, actors/journeys, maintainability/verification and security findings, all limited by unavailable external context and all In Review. The assessment parent WORK-011 remains Backlog until child review resolves. No synthesis report, approved behaviors, brief, implementation or target verifier exists. All security findings remain unrepaired; no source changes were made. The lab report preserves its earlier snapshot and adds this later investigation checkpoint.

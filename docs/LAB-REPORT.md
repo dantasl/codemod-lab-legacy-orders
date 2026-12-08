@@ -237,3 +237,76 @@ The following are Git added/deleted text-line counts from baseline to `2cda061`,
 46	0	.codemod/migrations/legacy-orders-modernization/work/WORK-022.md
 20	0	README.md
 ```
+
+## Later iteration: assessment investigations
+
+After the original snapshot above, the requester authorized assessment. Four source investigations are now recorded as `limited` and **In Review**. These are assessment observations, not verifier findings, repairs, accepted behaviors, or an approved brief. WORK-011 remains Backlog pending review of its children; no synthesis artifact has been produced.
+
+| Investigation | Recorded analysis time (UTC) | Result |
+| --- | --- | --- |
+| [Investigate architecture and migration impact](../.codemod/migrations/legacy-orders-modernization/work/WORK-012.md) | 2026-12-08T21:16:33Z | limited; In Review; acceptance not recorded |
+| [Identify actors and user journeys](../.codemod/migrations/legacy-orders-modernization/work/WORK-013.md) | 2026-12-08T21:16:39Z | limited; In Review; acceptance not recorded |
+| [Investigate maintainability and verification](../.codemod/migrations/legacy-orders-modernization/work/WORK-014.md) | 2026-12-08T21:18:39Z | limited; In Review; acceptance not recorded |
+| [Assess security](../.codemod/migrations/legacy-orders-modernization/work/WORK-015.md) | 2026-12-08T21:16:45Z | limited; In Review; acceptance not recorded |
+
+Actual assessment start and end times are unknown; the times above identify recorded analysis checkpoints. There is no stage-completion timestamp. The findings are not yet accepted, and all four reports require requester review because the intent leaves completion authority Open.
+
+The following are quotations of recorded assessment risks/recommendations relevant to security, configuration, CI and exact invoice preservation. They do not establish exploit verification or completed remediation. Source citations refer to baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`.
+
+### [WORK-012](../.codemod/migrations/legacy-orders-modernization/work/WORK-012.md)
+
+> | AI-01 | C-01, C-07 | Introducing Express or Fastify replaces manual dispatch and body parsing. Defaults for matching, methods, JSON errors and content types may change F-01/F-02/F-03/F-06. **High confidence** that these seams require explicit compatibility tests because their source behavior is visible; actual target differences remain untested. |
+
+> | AI-02 | C-02, C-03, C-04 | Invoice content depends on arithmetic order, eligibility, configuration, array order and persisted flags. Preserve these before restructuring. **High confidence** from F-04/F-05. Exact equivalence for a future target remains unverified. |
+
+> | AI-03 | C-01, C-02, C-03 | Service and separate CLI share synchronous file-backed state. The CLI saves orders before invoices (`jobs/invoice.js:31-32`); no transaction/lock mechanism appears in the inspected store/job. A failure between writes or concurrent processes can leave inconsistent state. **High confidence** in code structure; frequency/production exposure unknown. Do not introduce a datastore or concurrency redesign as incidental modernization. |
+
+> | AI-04 | C-04, C-01, C-07 | The request requires external secret configuration. `config.js:4` currently supplies a marked demo placeholder and does not read `API_KEY`, even though the harness sets that variable (`test/parity.test.js:14,19-23`). Environment configuration must be explicit and compatibility tests must prove the selected key is used. **High confidence** from source; no claim of an exposed real secret. |
+
+> | AI-05 | C-02, C-03, C-06 | TypeScript compilation/output paths may change module-relative default data paths and job invocation. `lib/store.js:4-5` uses `__dirname`; a compiled `dist/lib/store.js` changes that relative base unless deliberately handled. Existing package scripts are part of operator-facing wiring. **High confidence** in path coupling; exact target layout is open. |
+
+> | AI-06 | C-06 | CI replacement needs a build and test gate with Node 22 and external configuration, while deployment remains excluded by intent. Jenkins’s ignored failures must not be copied without an explicit decision. **High confidence** in the observed configuration; no Jenkins execution history available. |
+
+> | AI-07 | C-01, C-02, C-06 | Both allowed framework directions have documented minimum Node versions below requested Node 22: [Express 5 requires Node 18+](https://expressjs.com/en/guide/migrating-5/); [Fastify 5 requires Node 20+](https://fastify.dev/docs/latest/Guides/Migration-Guide-V5/). This removes a minimum-runtime conflict, but does not prove application compatibility or choose a framework. |
+
+### [WORK-014](../.codemod/migrations/legacy-orders-modernization/work/WORK-014.md)
+
+> | M-01 — prerequisite | C-02 arithmetic at jobs/invoice.js:5-17 embeds ordered rounding/discount steps. | Keep calculation isolated and unchanged during initial port; characterize threshold and fractional values before restructuring. A monetary library or arithmetic rewrite may change exact results and is not incidental cleanup. |
+
+> | M-02 — prerequisite | C-01 combines parsing, manual routing, persistence and auth at server.js:14-81; no business-field validation at :53-56. | Separate validation/handlers/store interfaces in TypeScript while preserving approved response/status/error order. Framework defaults and stricter input acceptance require explicit behavior decisions. |
+
+> | M-03 — prerequisite | C-03 uses module-relative default data paths (lib/store.js:4-5); C-06 source CLI wiring at package.json:6-9. | Define compiled-layout path resolution and preserve operator CLI contract. Require tests of default and overridden paths; do not assume dist-relative paths point at current data. |
+
+> | M-04 — prerequisite | C-04 ignores API_KEY env (config.js:2-5), although C-07 sets it (test/parity.test.js:19-23). | Externalize runtime key and define missing-config behavior; keep test-only key explicit. Current tests passing with matching fallback do not prove custom-key support. |
+
+> | M-05 — prerequisite evidence / scoped operational decision | C-03 overwrites complete files (lib/store.js:7-12); C-02 writes orders before invoices (jobs/invoice.js:31-32). | Confirm supported concurrency/recovery before any persistence change. Useful atomicity work must be scoped explicitly; datastore replacement is a broader design choice. |
+
+> | M-06 — prerequisite | C-06 masks test failure (Jenkinsfile:7), runtime declarations disagree (package.json:11; Jenkinsfile:3; baseline README.md:17). | Node22 build/typecheck/parity must fail CI when checks fail. Add locked target dependencies as part of implementation. No deployment step is authorized by a CI replacement. |
+
+### [WORK-015](../.codemod/migrations/legacy-orders-modernization/work/WORK-015.md)
+
+> | SEC-01 | `server.js:32-34` decodes the request-derived static suffix, joins it beneath `public`, and reads the resulting path without a containment check. | Candidate file-read escape through parent segments: source permits normalized paths outside the intended static root. No exploit request was run; actual exposure depends on routing/proxy normalization, process filesystem permissions and deployed files. | Restrict static serving to its root or an explicit asset allowlist; propose behavior changes for approval because `/static/*` treatment is still open. Not repaired. |
+
+> | SEC-02 | `server.js:14-18` appends request chunks without an application byte limit; `server.js:53-56` accepts `customer` and `lines` without schema/type checks; `jobs/invoice.js:9` assumes `lines.forEach`, and `jobs/invoice.js:5-16` performs arithmetic without validating numeric domain. | Large bodies can consume memory; malformed persisted order shapes can cause job failure or unsuitable invoice values. This follows control/data flow; limits from an external proxy and real request/data distributions are unknown. | Define approved validation and size/error contracts. Validate customer/line shape and numeric domain without changing finance rounding/order rules. Existing parity coverage does not test these inputs. Not repaired. |
+
+> | SEC-03 | `config.js:4` stores the API-key value in source, `Jenkinsfile:4` repeats a demo API-key value, and `test/parity.test.js:14` has a demo fallback. The literal explicitly identifies itself as demo-only. `config.js:3-5` reads only the port from the environment, not the API key. | This is evidence of a hardcoded credential pattern, not proof of a leaked live secret. Supplying `API_KEY` to the process currently does not change the application key. No external secret store or history-wide secret scan was inspected. | Use runtime-supplied key configuration with no production fallback; use an explicitly isolated test fixture. Preserve the `x-api-key` contract. Rotation is necessary only if an actual exposed credential is identified; none was established here. Not repaired. |
+
+> | SEC-04 | `server.js:48-64,71` permits order listing, creation and individual reads without an authentication branch; `server.js:73-78` requires the key only for hold/release. | Data access/control scope is limited to these observed checks. Whether public read/create is intended depends on deployment boundaries and caller contracts, which are unknown. | Do not silently add API-wide authentication under modernization. Record the current boundary for behavior approval and separately resolve any requested access change. Not repaired; contractual decision open. |
+
+> | SEC-05 | `lib/store.js:7-12` directly parses and overwrites JSON files; `jobs/invoice.js:21-32` loads both stores and saves orders before invoices, without a transaction, lock, or recovery step. | A failure between saves can mark orders invoiced without persisting their invoices; overlapping API/job or multiple job processes can overwrite changes. Crash/overlap behavior was not exercised. This is a source-level integrity risk to finance, not evidence that corruption has occurred. | Retain file-backed persistence unless a broader change is agreed, but define supported concurrency and recovery guarantees before implementation. Protect fixture isolation and exact invoice output. Not repaired. |
+
+> | SEC-06 | `Jenkinsfile:3` selects Node 8.9.4; `package.json:11` allows Node >=6, while README documents Node 18+. `Jenkinsfile:7` runs `npm test || true`; `Jenkinsfile:9-10` deploys on `master` using SCP/SSH and PM2. | Test failures are deliberately converted to successful shell status. Repository evidence does not establish runner/deploy permissions, host-key verification settings, live pipeline execution, or whether this deploy path is active. No specific CVE or support-lifecycle assertion is made. | Replace Jenkins with a Node 22 workflow that fails on failed checks. Treat deployment as outside current authorization and confirm any operational replacement separately. Not repaired. |
+
+> | SEC-07 | `package.json` declares no third-party dependencies; WORK-005 records no lockfile and no GitHub Actions workflow at the baseline. | Absence of declared dependencies does not establish security of Node, tools, OS or external deployment components. No dependency/advisory scan was run. | The target framework, TypeScript and validation packages introduce dependencies to review and lock in the brief/implementation. No target dependency security result exists yet. Not repaired; target review deferred. |
+
+> - Framework routing, body parsing, validation defaults and error handling may alter existing HTTP behavior. Select and configure Fastify or Express 5 against approved contract cases; security-related changes to accepted/rejected inputs and error responses need explicit review.
+
+> - Replacing the placeholder key requires a defined missing-configuration failure and a deliberate test configuration. Do not put real application keys in a workflow file or logs.
+
+> - The GitHub Actions workflow should use the minimum required token permissions and credentials. A build/test workflow does not require production deployment access. This is a recommendation, not an already approved workflow design.
+
+> - Preserve line rounding, discount threshold, tax arithmetic, invoice ordering and eligibility while addressing malformed input. Security hardening does not itself authorize changing finance results.
+
+> All findings remain unrepaired. Source review is ready for review with the above limitations. Behavior extraction must distinguish intended observable contracts from unsafe incidental behavior; the brief must propose concrete validation/configuration/CI changes and their verification evidence. Assessment does not authorize implementation or establish that the service is secure.
+
+The report's target-run limitation remains unchanged: no migrated candidate or new commands exist. The full Node 22 output in section 6 is still legacy-only evidence. No further tests were run during assessment. Physical source-line counts and verification gaps are in WORK-014; they are not per-phase changes. No implementation phase exists.
