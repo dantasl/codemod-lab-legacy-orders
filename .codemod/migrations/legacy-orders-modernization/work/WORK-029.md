@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-028](WORK-028.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-027](WORK-027.md) |
@@ -33,3 +33,7 @@ Proposed issue branch `codemod/issue-029-api` → immediate parent `codemod/mode
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T22:11:25+00:00 — Codex: Started P2 from independently verified code parent d709c019b9d725e0014a6a6bd8f72e8918e06df8. Verified code integration parent/remote and no pilot-ref collision. Preserve untracked packages and source baseline. Estimate Unknown; no production operations.
