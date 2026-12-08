@@ -42,7 +42,7 @@ Completion records reviewed readiness and does not authorize implementation.
 
 ## Migration
 
-Implementation breakdown is queued under the [migration brief](reports/migration-brief.md): P1 [WORK-025](work/WORK-025.md), P2 [WORK-028](work/WORK-028.md), P3 [WORK-031](work/WORK-031.md), each with one implementation slice and a separate independent verification record. No implementation has started.
+Implementation breakdown is tracked under the [migration brief](reports/migration-brief.md): P1 [WORK-025](work/WORK-025.md), P2 [WORK-028](work/WORK-028.md), P3 [WORK-031](work/WORK-031.md), each with one implementation slice and a separate independent verification record. All three implementation phases are integrated on codemod/modernize at79842b32894a9d66cbabcce49d7524c262acad09. P1/P2/P3 independent phase checks are complete. Whole-target verification remains pending; cumulative draft PR#1 is not merge authorization.
 
 ### Completion criteria
 
@@ -80,3 +80,6 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | P2 transformation | [reports/phase-2-transformation.md](reports/phase-2-transformation.md) — complete |
 | P2 independent verification | [reports/phase-2-verification.md](reports/phase-2-verification.md) — verified |
 | Migration updates | updates.md |
+| P3 transformation | [reports/phase-3-transformation.md](reports/phase-3-transformation.md) — complete |
+| Cumulative draft review | [PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) — final verification pending |
+| P3 independent verification | [reports/phase-3-verification.md](reports/phase-3-verification.md) — verified |

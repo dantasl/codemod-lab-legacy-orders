@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-031](WORK-031.md) |
-| State | In Progress |
+| State | Done |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-031](WORK-031.md) |
@@ -28,12 +28,16 @@ All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixtur
 
 Standing in-scope POC technical acceptance delegated to Codex; independent required checks remain. Implementation reviewer must not be its author; verifier is independent of implementation. Code integration: codemod/modernize; destination main for later cumulative review only, not merge. Authoritative records stay on the separate state branch.
 
-No coding branch for this record. Candidate, tests and report are undefined until execution; do not create empty phase/verification reports.
+No coding branch for this verification record. Exact accepted candidate and substantive original evidence are bound below.
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** verified
 
 ## Activity
 
 2026-12-08T22:40:15+00:00 — Codex: Implementation accepted on exact79842b32894a9d66cbabcce49d7524c262acad09. Separate task-only non-author verifier assigned; inspect originals/hosted execution, clean install, failure propagation and meaningful isolated controls. Final whole-target verification remains outside this assignment.
+
+## Accepted verification result
+
+2026-12-08T22:44:23+00:00 — Codex: Read/saved independent non-author verifier p3_phase_verifier original report and output; accepted under standing in-scope POC technical delegation. [Independent report](../reports/phase-3-verification.md), [full sanitized original output](../reports/p3-independent-output.txt). Exact published candidate79842b32894a9d66cbabcce49d7524c262acad09 verified, all39 tracked identities match restored/published candidate. Two clean candidate CI executions each46/46 tests plus six existing controls. Three verifier-owned expected regression/failure controls rejected with intended assertion/status and clean restoration. Independent hosted push48178783336 and48178611868 logs confirm exactSHA/success. Zero scoped target/contract/harness findings or unresolved runtime findings. Setup extraction/install/read failures preserved, corrected without candidate repair. Phase scope only; whole-target verification remains unrun. Estimate Unknown; no effort inferred from timestamps.

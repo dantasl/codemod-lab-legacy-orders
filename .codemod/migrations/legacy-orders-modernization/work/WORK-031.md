@@ -28,7 +28,7 @@ All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixtur
 
 Standing in-scope POC technical acceptance delegated to Codex; independent required checks remain. Implementation reviewer must not be its author; verifier is independent of implementation. Code integration: codemod/modernize; destination main for later cumulative review only, not merge. Authoritative records stay on the separate state branch.
 
-No coding branch for this record. Candidate, tests and report are undefined until execution; do not create empty phase/verification reports.
+No coding branch for this aggregate. Exact integrated candidate/report and accepted verification are linked below.
 
 ## Result
 
@@ -36,4 +36,8 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 
 ## Accepted implementation
 
-2026-12-08T22:40:15+00:00 — Codex: Accepted exact integrated/published79842b32894a9d66cbabcce49d7524c262acad09 under standing POC technical delegation. Independent [code review](../reports/p3-code-review.md) found no blocking findings;46 local tests and six executing controls pass. Hosted issue-branch [run48178611868](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48178611868) completed success on the same SHA. [Phase report](../reports/phase-3-transformation.md) preserves original development failure and limitations. Direct integration verified expected parent4b921e6 and remote readback79842b3; issue branch codemod/issue-032-ci-handover → codemod/modernize. No issue PR under accepted direct integration. Aggregate implementation accepted; full phase exit awaits independent WORK-033. Work estimate Unknown; active time not measured.
+2026-12-08T22:40:15+00:00 — Codex: Accepted exact integrated/published79842b32894a9d66cbabcce49d7524c262acad09 under standing POC technical delegation. Independent [code review](../reports/p3-code-review.md) found no blocking findings;46 local tests and six executing controls pass. Hosted issue-branch [run48178611868](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48178611868) completed success on the same SHA. [Phase report](../reports/phase-3-transformation.md) preserves original development failure and limitations. Direct integration verified expected parent4b921e6 and remote readback79842b3; issue branch codemod/issue-032-ci-handover → codemod/modernize. No issue PR under accepted direct integration. At implementation acceptance, full phase exit awaited independent WORK-033; that check is now verified/accepted and phase exit reconciled on WORK-031. Work estimate Unknown; active time not measured.
+
+## Phase exit
+
+2026-12-08T22:44:23+00:00 — Codex: Reconciled every P3 exit criterion against reviewed/published79842b3 and independent WORK-033. Phase complete: locked clean install/typecheck/build,46 full tests, original harness, six controls, no credential/path exposure in checked artifacts, immutable/read-only check-only Actions with actual hosted success, configuration/handover, cumulative draftPR#1 and preserved original findings/logs. All required scoped criteria satisfied and accepted under standing POC authority; no separately owned P3 gap. Whole-target WORK-020–022 remains pending. No main merge, deployment or production operation.

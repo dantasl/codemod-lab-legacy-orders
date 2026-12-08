@@ -1,0 +1,529 @@
+Privacy redaction: hosted runner workspace, home and toolcache paths replaced by bracketed placeholders; all log lines retained.
+check	Set up job	﻿2026-12-08T22:40:53.5990859Z Current runner version: '2.338.2'
+check	Set up job	2026-12-08T22:40:53.6013704Z ##[group]Runner Image Provisioner
+check	Set up job	2026-12-08T22:40:53.6014534Z Hosted Compute Agent
+check	Set up job	2026-12-08T22:40:53.6015208Z Version: 20261111.635
+check	Set up job	2026-12-08T22:40:53.6015845Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+check	Set up job	2026-12-08T22:40:53.6016482Z Build Date: 2026-11-11T01:49:01Z
+check	Set up job	2026-12-08T22:40:53.6017048Z Worker ID: {8ec31a07-100c-4c9b-b89b-8d2cf3e6a345}
+check	Set up job	2026-12-08T22:40:53.6017659Z Region: centralus
+check	Set up job	2026-12-08T22:40:53.6018359Z Cloud: Azure
+check	Set up job	2026-12-08T22:40:53.6018881Z ##[endgroup]
+check	Set up job	2026-12-08T22:40:53.6020076Z ##[group]Operating System
+check	Set up job	2026-12-08T22:40:53.6020576Z Ubuntu
+check	Set up job	2026-12-08T22:40:53.6021080Z 26.04.1
+check	Set up job	2026-12-08T22:40:53.6021541Z LTS
+check	Set up job	2026-12-08T22:40:53.6021993Z ##[endgroup]
+check	Set up job	2026-12-08T22:40:53.6022456Z ##[group]Runner Image
+check	Set up job	2026-12-08T22:40:53.6022952Z Image: ubuntu-26.04
+check	Set up job	2026-12-08T22:40:53.6023490Z Version: 20261129.15.1
+check	Set up job	2026-12-08T22:40:53.6024368Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+check	Set up job	2026-12-08T22:40:53.6025750Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+check	Set up job	2026-12-08T22:40:53.6026526Z ##[endgroup]
+check	Set up job	2026-12-08T22:40:53.6027505Z ##[group]GITHUB_TOKEN Permissions
+check	Set up job	2026-12-08T22:40:53.6029718Z Contents: read
+check	Set up job	2026-12-08T22:40:53.6030317Z Metadata: read
+check	Set up job	2026-12-08T22:40:53.6030783Z ##[endgroup]
+check	Set up job	2026-12-08T22:40:53.6032497Z Secret source: Actions
+check	Set up job	2026-12-08T22:40:53.6033281Z Cache mode: write
+check	Set up job	2026-12-08T22:40:53.6034215Z Prepare workflow directory
+check	Set up job	2026-12-08T22:40:53.6297726Z Prepare all required actions
+check	Set up job	2026-12-08T22:40:53.6352798Z Getting action download info
+check	Set up job	2026-12-08T22:40:53.8662960Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+check	Set up job	2026-12-08T22:40:53.9630272Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+check	Set up job	2026-12-08T22:40:54.4890464Z Complete job name: check
+check	Check out candidate	﻿2026-12-08T22:40:54.5579529Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+check	Check out candidate	2026-12-08T22:40:54.5580372Z with:
+check	Check out candidate	2026-12-08T22:40:54.5580750Z   persist-credentials: false
+check	Check out candidate	2026-12-08T22:40:54.5581226Z   repository: dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:40:54.5584243Z   token: ***
+check	Check out candidate	2026-12-08T22:40:54.5584608Z   ssh-strict: true
+check	Check out candidate	2026-12-08T22:40:54.5584981Z   ssh-user: git
+check	Check out candidate	2026-12-08T22:40:54.5585332Z   clean: true
+check	Check out candidate	2026-12-08T22:40:54.5585708Z   sparse-checkout-cone-mode: true
+check	Check out candidate	2026-12-08T22:40:54.5586133Z   fetch-depth: 1
+check	Check out candidate	2026-12-08T22:40:54.5586485Z   fetch-tags: false
+check	Check out candidate	2026-12-08T22:40:54.5586849Z   show-progress: true
+check	Check out candidate	2026-12-08T22:40:54.5587226Z   lfs: false
+check	Check out candidate	2026-12-08T22:40:54.5587566Z   submodules: false
+check	Check out candidate	2026-12-08T22:40:54.5588061Z   set-safe-directory: true
+check	Check out candidate	2026-12-08T22:40:54.5588476Z   allow-unsafe-pr-checkout: false
+check	Check out candidate	2026-12-08T22:40:54.5589049Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:54.7569776Z Syncing repository: dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:40:54.7571541Z ##[group]Getting Git version info
+check	Check out candidate	2026-12-08T22:40:54.7572504Z Working directory is '[RUNNER_WORKSPACE]'
+check	Check out candidate	2026-12-08T22:40:54.7573858Z [command]/usr/bin/git version
+check	Check out candidate	2026-12-08T22:40:54.7591044Z git version 2.56.1
+check	Check out candidate	2026-12-08T22:40:54.7609285Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:54.7618873Z Temporarily overriding HOME='[RUNNER_WORKSPACE]' before making global git config changes
+check	Check out candidate	2026-12-08T22:40:54.7620397Z Adding repository directory to the temporary git global config as a safe directory
+check	Check out candidate	2026-12-08T22:40:54.7623002Z [command]/usr/bin/git config --global --add safe.directory [RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:54.7683770Z Deleting the contents of '[RUNNER_WORKSPACE]'
+check	Check out candidate	2026-12-08T22:40:54.7685426Z ##[group]Determining repository object format
+check	Check out candidate	2026-12-08T22:40:54.7686382Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:54.7686996Z ##[group]Initializing the repository
+check	Check out candidate	2026-12-08T22:40:54.7688133Z [command]/usr/bin/git init [RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:54.7760658Z hint: Using 'master' as the name for the initial branch. This default branch name
+check	Check out candidate	2026-12-08T22:40:54.7762359Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check	Check out candidate	2026-12-08T22:40:54.7763586Z hint: to use in all of your new repositories, which will suppress this warning,
+check	Check out candidate	2026-12-08T22:40:54.7764502Z hint: call:
+check	Check out candidate	2026-12-08T22:40:54.7764985Z hint:
+check	Check out candidate	2026-12-08T22:40:54.7765596Z hint: 	git config --global init.defaultBranch <name>
+check	Check out candidate	2026-12-08T22:40:54.7766344Z hint:
+check	Check out candidate	2026-12-08T22:40:54.7767044Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check	Check out candidate	2026-12-08T22:40:54.7768382Z hint: 'development'. The just-created branch can be renamed via this command:
+check	Check out candidate	2026-12-08T22:40:54.7769310Z hint:
+check	Check out candidate	2026-12-08T22:40:54.7769806Z hint: 	git branch -m <name>
+check	Check out candidate	2026-12-08T22:40:54.7770384Z hint:
+check	Check out candidate	2026-12-08T22:40:54.7771187Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check	Check out candidate	2026-12-08T22:40:54.7921550Z Initialized empty Git repository in [RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:54.7932025Z [command]/usr/bin/git remote add origin https://github.com/dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:40:54.7986527Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:54.7987350Z ##[group]Disabling automatic garbage collection
+check	Check out candidate	2026-12-08T22:40:54.7989630Z [command]/usr/bin/git config --local gc.auto 0
+check	Check out candidate	2026-12-08T22:40:54.8026029Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:54.8039708Z ##[group]Setting up auth
+check	Check out candidate	2026-12-08T22:40:54.8040482Z Removing SSH command configuration
+check	Check out candidate	2026-12-08T22:40:54.8041525Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	Check out candidate	2026-12-08T22:40:54.8065747Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Check out candidate	2026-12-08T22:40:54.8430161Z Removing HTTP extra header
+check	Check out candidate	2026-12-08T22:40:54.8435744Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Check out candidate	2026-12-08T22:40:54.8462843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Check out candidate	2026-12-08T22:40:54.8695565Z Removing includeIf entries pointing to credentials config files
+check	Check out candidate	2026-12-08T22:40:54.8699755Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Check out candidate	2026-12-08T22:40:54.8728557Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Check out candidate	2026-12-08T22:40:54.8965948Z [command]/usr/bin/git config --file [RUNNER_WORKSPACE] http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check	Check out candidate	2026-12-08T22:40:54.8997284Z [command]/usr/bin/git config --local includeIf.gitdir:[RUNNER_WORKSPACE] [RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:54.9024825Z [command]/usr/bin/git config --local includeIf.gitdir:[RUNNER_WORKSPACE] [RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:54.9360539Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-656ed185-92c7-4b7b-921f-06d3b1572373.config
+check	Check out candidate	2026-12-08T22:40:54.9388984Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-656ed185-92c7-4b7b-921f-06d3b1572373.config
+check	Check out candidate	2026-12-08T22:40:54.9416655Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:54.9417441Z ##[group]Fetching the repository
+check	Check out candidate	2026-12-08T22:40:54.9422312Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c46aeedf068b47d0623434f536dae744d900cf30:refs/remotes/pull/1/merge
+check	Check out candidate	2026-12-08T22:40:55.2632389Z From https://github.com/dantasl/codemod-lab-legacy-orders
+check	Check out candidate	2026-12-08T22:40:55.2634294Z  * [new ref]         c46aeedf068b47d0623434f536dae744d900cf30 -> pull/1/merge
+check	Check out candidate	2026-12-08T22:40:55.2637613Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:55.2639245Z ##[group]Determining the checkout info
+check	Check out candidate	2026-12-08T22:40:55.2640551Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:55.2641312Z [command]/usr/bin/git sparse-checkout disable
+check	Check out candidate	2026-12-08T22:40:55.2688311Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+check	Check out candidate	2026-12-08T22:40:55.2717125Z ##[group]Checking out the ref
+check	Check out candidate	2026-12-08T22:40:55.2719771Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1/merge
+check	Check out candidate	2026-12-08T22:40:55.2785695Z Note: switching to 'refs/remotes/pull/1/merge'.
+check	Check out candidate	2026-12-08T22:40:55.2786600Z 
+check	Check out candidate	2026-12-08T22:40:55.2787511Z You are in 'detached HEAD' state. You can look around, make experimental
+check	Check out candidate	2026-12-08T22:40:55.2789808Z changes and commit them, and you can discard any commits you make in this
+check	Check out candidate	2026-12-08T22:40:55.2791888Z state without impacting any branches by switching back to a branch.
+check	Check out candidate	2026-12-08T22:40:55.2792862Z 
+check	Check out candidate	2026-12-08T22:40:55.2793499Z If you want to create a new branch to retain commits you create, you may
+check	Check out candidate	2026-12-08T22:40:55.2794850Z do so (now or later) by using -c with the switch command. Example:
+check	Check out candidate	2026-12-08T22:40:55.2795711Z 
+check	Check out candidate	2026-12-08T22:40:55.2796075Z   git switch -c <new-branch-name>
+check	Check out candidate	2026-12-08T22:40:55.2796661Z 
+check	Check out candidate	2026-12-08T22:40:55.2797025Z Or undo this operation with:
+check	Check out candidate	2026-12-08T22:40:55.2797637Z 
+check	Check out candidate	2026-12-08T22:40:55.2798343Z   git switch -
+check	Check out candidate	2026-12-08T22:40:55.2799027Z 
+check	Check out candidate	2026-12-08T22:40:55.2800208Z Turn off this advice by setting config variable advice.detachedHead to false
+check	Check out candidate	2026-12-08T22:40:55.2801333Z 
+check	Check out candidate	2026-12-08T22:40:55.2802499Z HEAD is now at c46aeed Merge 79842b32894a9d66cbabcce49d7524c262acad09 into 6068ea38722178b7ddae5ccffa89602c06ec437a
+check	Check out candidate	2026-12-08T22:40:55.2806753Z ##[endgroup]
+check	Check out candidate	2026-12-08T22:40:55.2836824Z [command]/usr/bin/git log -1 --format=%H
+check	Check out candidate	2026-12-08T22:40:55.2860977Z c46aeedf068b47d0623434f536dae744d900cf30
+check	Check out candidate	2026-12-08T22:40:55.2869425Z ##[group]Removing auth
+check	Check out candidate	2026-12-08T22:40:55.2871357Z Removing SSH command configuration
+check	Check out candidate	2026-12-08T22:40:55.2874013Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	Check out candidate	2026-12-08T22:40:55.2903898Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Check out candidate	2026-12-08T22:40:55.3143760Z Removing HTTP extra header
+check	Check out candidate	2026-12-08T22:40:55.3146521Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Check out candidate	2026-12-08T22:40:55.3177257Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Check out candidate	2026-12-08T22:40:55.3414645Z Removing includeIf entries pointing to credentials config files
+check	Check out candidate	2026-12-08T22:40:55.3416925Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Check out candidate	2026-12-08T22:40:55.3440247Z includeif.gitdir:[RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:55.3444290Z includeif.gitdir:[RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:55.3447299Z includeif.gitdir:/github/workspace/.git.path
+check	Check out candidate	2026-12-08T22:40:55.3449482Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check	Check out candidate	2026-12-08T22:40:55.3454786Z [command]/usr/bin/git config --local --get-all includeif.gitdir:[RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:55.3472260Z [RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:55.3484385Z [command]/usr/bin/git config --local --unset includeif.gitdir:[RUNNER_WORKSPACE] \/home\/runner\/work\/_temp\/git\-credentials\-656ed185\-92c7\-4b7b\-921f\-06d3b1572373\.config
+check	Check out candidate	2026-12-08T22:40:55.3515203Z [command]/usr/bin/git config --local --get-all includeif.gitdir:[RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:55.3536500Z [RUNNER_WORKSPACE]
+check	Check out candidate	2026-12-08T22:40:55.3547447Z [command]/usr/bin/git config --local --unset includeif.gitdir:[RUNNER_WORKSPACE] \/home\/runner\/work\/_temp\/git\-credentials\-656ed185\-92c7\-4b7b\-921f\-06d3b1572373\.config
+check	Check out candidate	2026-12-08T22:40:55.3578492Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+check	Check out candidate	2026-12-08T22:40:55.3599848Z /github/runner_temp/git-credentials-656ed185-92c7-4b7b-921f-06d3b1572373.config
+check	Check out candidate	2026-12-08T22:40:55.3607090Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-656ed185\-92c7\-4b7b\-921f\-06d3b1572373\.config
+check	Check out candidate	2026-12-08T22:40:55.3639016Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check	Check out candidate	2026-12-08T22:40:55.3659782Z /github/runner_temp/git-credentials-656ed185-92c7-4b7b-921f-06d3b1572373.config
+check	Check out candidate	2026-12-08T22:40:55.3667133Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-656ed185\-92c7\-4b7b\-921f\-06d3b1572373\.config
+check	Check out candidate	2026-12-08T22:40:55.3697643Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Check out candidate	2026-12-08T22:40:55.3934572Z Removing credentials config '[RUNNER_WORKSPACE]'
+check	Check out candidate	2026-12-08T22:40:55.3942215Z ##[endgroup]
+check	Set up Node 22	﻿2026-12-08T22:40:55.4815085Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+check	Set up Node 22	2026-12-08T22:40:55.4816751Z with:
+check	Set up Node 22	2026-12-08T22:40:55.4817598Z   node-version-file: .nvmrc
+check	Set up Node 22	2026-12-08T22:40:55.4818825Z   package-manager-cache: false
+check	Set up Node 22	2026-12-08T22:40:55.4819893Z   check-latest: false
+check	Set up Node 22	2026-12-08T22:40:55.4820831Z   allow-alpha: false
+check	Set up Node 22	2026-12-08T22:40:55.4830810Z   token: ***
+check	Set up Node 22	2026-12-08T22:40:55.4831660Z ##[endgroup]
+check	Set up Node 22	2026-12-08T22:40:55.5838693Z Node version file is not TOML file
+check	Set up Node 22	2026-12-08T22:40:55.5840397Z Resolved .nvmrc as 22
+check	Set up Node 22	2026-12-08T22:40:55.5882796Z Found in cache @ [RUNNER_TOOLCACHE]
+check	Set up Node 22	2026-12-08T22:40:55.6478706Z ##[group]Environment details
+check	Set up Node 22	2026-12-08T22:40:56.1924695Z node: v22.23.5
+check	Set up Node 22	2026-12-08T22:40:56.1925343Z npm: 10.9.9
+check	Set up Node 22	2026-12-08T22:40:56.1925667Z yarn: 1.22.22
+check	Set up Node 22	2026-12-08T22:40:56.1926712Z ##[endgroup]
+check	Install locked dependencies without lifecycle scripts	﻿2026-12-08T22:40:56.2059616Z ##[group]Run npm ci --ignore-scripts
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:56.2060014Z ^[[36;1mnpm ci --ignore-scripts^[[0m
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:56.2098595Z shell: /usr/bin/bash -e {0}
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:56.2098894Z ##[endgroup]
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:57.6582432Z 
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:57.6589219Z added 77 packages, and audited 78 packages in 1s
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:57.6589763Z 
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:57.6590030Z 31 packages are looking for funding
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:57.6590459Z   run `npm fund` for details
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:57.6590672Z 
+check	Install locked dependencies without lifecycle scripts	2026-12-08T22:40:57.6590818Z found 0 vulnerabilities
+check	Typecheck, build, policy, target tests and assertion controls	﻿2026-12-08T22:40:57.6968174Z ##[group]Run npm run ci:check
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.6968496Z ^[[36;1mnpm run ci:check^[[0m
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.7000476Z shell: /usr/bin/bash -e {0}
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.7000723Z ##[endgroup]
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.7804773Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.7805633Z > legacy-orders@1.4.2 ci:check
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.7806195Z > node scripts/ci-check.cjs
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.7806420Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.8055245Z [check] typecheck
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.8825651Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.8826433Z > legacy-orders@1.4.2 typecheck
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.8826956Z > tsc -p tsconfig.json --noEmit
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:40:57.8827623Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:00.0087509Z [check] build
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:00.0856844Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:00.0857582Z > legacy-orders@1.4.2 build
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:00.0858533Z > tsc -p tsconfig.json
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:00.0868750Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.1338694Z [check] repository policy
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.2093667Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.2094512Z > legacy-orders@1.4.2 check:policy
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.2095106Z > node scripts/check-repository-policy.cjs
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.2095484Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.2426992Z Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.2516939Z [check] target tests
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.2518034Z SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.3329437Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.3330149Z > legacy-orders@1.4.2 test
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.3330567Z > node --test
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.3330763Z 
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.3909403Z TAP version 13
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.6672425Z # Subtest: preserved baseline HTTP sequence via server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.6698800Z ok 1 - preserved baseline HTTP sequence via server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.6728488Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.6729149Z   duration_ms: 243.809663
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.6729492Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.6729804Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.8069959Z # Subtest: preserved baseline HTTP sequence via dist/server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.8071004Z ok 2 - preserved baseline HTTP sequence via dist/server.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.8071800Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.8072109Z   duration_ms: 141.807387
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.8072533Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.8072782Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.9626859Z # Subtest: validation, exact boundary, no-write rejection and extra fields
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.9628519Z ok 3 - validation, exact boundary, no-write rejection and extra fields
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.9638911Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.9658392Z   duration_ms: 156.047736
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.9668359Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:02.9668943Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.0638394Z # Subtest: custom-key precedence, repeated actions, invoiced release and response state
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.0639473Z ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.0640159Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.0640504Z   duration_ms: 101.100383
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.0640837Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.0641128Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.1684078Z # Subtest: static asset bytes retained; other paths never expose files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.1708748Z ok 5 - static asset bytes retained; other paths never expose files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.1713070Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.1713601Z   duration_ms: 104.26965
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.1713927Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.1714200Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.2697182Z # Subtest: server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.2698544Z ok 6 - server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.2699222Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.2699626Z   duration_ms: 100.815805
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.2700105Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.2700648Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8240345Z # Subtest: server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8241410Z ok 7 - server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8242229Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8242531Z   duration_ms: 90.901515
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8242836Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8243405Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8248086Z # Subtest: server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8248918Z ok 8 - server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8249570Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8249822Z   duration_ms: 463.746475
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8250178Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.8250559Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.9140342Z # Subtest: dist/server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.9141107Z ok 9 - dist/server.js defaultPaths uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.9141821Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.9142062Z   duration_ms: 89.922573
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.9142335Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:03.9142563Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4838036Z # Subtest: dist/server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4838874Z ok 10 - dist/server.js relativeOverrides uses isolated configured data
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4839334Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4839624Z   duration_ms: 90.6487
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4839867Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4840040Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4843264Z # Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4844416Z ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4845187Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4845594Z   duration_ms: 478.896989
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4850179Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.4850580Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5804856Z # Subtest: store failures become bounded JSON500 without a path or accidental write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5805803Z ok 12 - store failures become bounded JSON500 without a path or accidental write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5806167Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5806443Z   duration_ms: 96.169441
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5806746Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5806983Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5807487Z # Subtest: validation is pure on frozen input and rejects finite-value overflow
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5808803Z ok 13 - validation is pure on frozen input and rejects finite-value overflow
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5809115Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5809286Z   duration_ms: 0.84892
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5809469Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.5809626Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.6729738Z # Subtest: save error is JSON500, not bad JSON, and performs no write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.6730364Z ok 14 - save error is JSON500, not bad JSON, and performs no write
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.6730664Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.6730841Z   duration_ms: 91.78739
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.6731032Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.6731235Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.7956575Z # Subtest: aborted body leaves state unchanged and server responsive
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.7957188Z ok 15 - aborted body leaves state unchanged and server responsive
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.7957468Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.7957654Z   duration_ms: 122.811922
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.7958352Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.7958527Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8879879Z # Subtest: static file and directory symlinks cannot expose outside bytes
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8880748Z ok 16 - static file and directory symlinks cannot expose outside bytes
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8881204Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8881452Z   duration_ms: 95.36582
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8881731Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8881968Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8958014Z # Subtest: CI pipeline stops on each failed stage instead of masking failures
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8958537Z ok 17 - CI pipeline stops on each failed stage instead of masking failures
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8960146Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8960486Z   duration_ms: 5.045416
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8960792Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8961051Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8961597Z # Subtest: CI pipeline fails closed on spawn error, signal and missing result
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8962359Z ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8962821Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8963068Z   duration_ms: 2.8505
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8963721Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8963969Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8964619Z # Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8965614Z ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8966190Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8966439Z   duration_ms: 0.620521
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8966725Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8966974Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8967594Z # Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8968977Z ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8969550Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8969809Z   duration_ms: 1.289614
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8970098Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8970350Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8970713Z # Subtest: money-boundaries via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8971210Z ok 21 - money-boundaries via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8971574Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8971821Z   duration_ms: 66.471392
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8972102Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8972337Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8972702Z # Subtest: money-boundaries via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8973218Z ok 22 - money-boundaries via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8973588Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8973824Z   duration_ms: 83.647297
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8974100Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8974334Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8979990Z # Subtest: eligibility-append via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8987990Z ok 23 - eligibility-append via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8988388Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8988639Z   duration_ms: 79.230654
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8988921Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8989169Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8989554Z # Subtest: eligibility-append via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8990075Z ok 24 - eligibility-append via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8990454Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8990685Z   duration_ms: 70.47664
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8990948Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8991111Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8991338Z # Subtest: missing-stores via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8991620Z ok 25 - missing-stores via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8991938Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8992165Z   duration_ms: 38.156551
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8992459Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8992688Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8993040Z # Subtest: missing-stores via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8993527Z ok 26 - missing-stores via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8993875Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8994105Z   duration_ms: 34.06592
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8994369Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8994621Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8995060Z # Subtest: default-paths via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8995491Z ok 27 - default-paths via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8995774Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8995939Z   duration_ms: 32.229916
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8996124Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8996285Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8996506Z # Subtest: default-paths via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8996802Z ok 28 - default-paths via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8997025Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8997179Z   duration_ms: 31.737585
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8997358Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8997518Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8997879Z # Subtest: relative-overrides via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8998376Z ok 29 - relative-overrides via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8998746Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8998972Z   duration_ms: 29.580921
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8999239Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8999467Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.8999834Z # Subtest: relative-overrides via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9000336Z ok 30 - relative-overrides via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9000689Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9000916Z   duration_ms: 28.483603
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9001180Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9001654Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9001941Z # Subtest: corrupt-orders via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9002224Z ok 31 - corrupt-orders via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9002435Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9002584Z   duration_ms: 26.525282
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9002754Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9002904Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9003256Z # Subtest: corrupt-orders via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9003603Z ok 32 - corrupt-orders via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9003862Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9004216Z   duration_ms: 27.573051
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9004394Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9004545Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9004845Z # Subtest: bad-line-before-save via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9005177Z ok 33 - bad-line-before-save via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9005403Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9005610Z   duration_ms: 27.210474
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9005826Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9005985Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9006223Z # Subtest: bad-line-before-save via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9006639Z ok 34 - bad-line-before-save via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9006875Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9007031Z   duration_ms: 30.213789
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9007284Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9007437Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9007652Z # Subtest: second-save-failure via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9008165Z ok 35 - second-save-failure via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9008384Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9008535Z   duration_ms: 69.549969
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9008787Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9008941Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9009174Z # Subtest: second-save-failure via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9009575Z ok 36 - second-save-failure via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9009812Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9009964Z   duration_ms: 31.735513
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9010136Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9010352Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9010586Z # Subtest: non-finite-legacy via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9010883Z ok 37 - non-finite-legacy via jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9011172Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9011330Z   duration_ms: 31.826807
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9011499Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9011653Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9011945Z # Subtest: non-finite-legacy via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9012275Z ok 38 - non-finite-legacy via dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9012500Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9012699Z   duration_ms: 29.294356
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9012932Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9013091Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9013373Z # Subtest: import has no CLI or storage side effects: jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9013877Z ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9014145Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9014395Z   duration_ms: 31.840644
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9014590Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9014746Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9015077Z # Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9015538Z ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9015870Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9016070Z   duration_ms: 28.196367
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9016254Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9016409Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9018501Z # Subtest: nextId retains source floor and permissive parsing
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9038688Z ok 41 - nextId retains source floor and permissive parsing
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9039117Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9039365Z   duration_ms: 1.074545
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9039694Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9039926Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9040322Z # Subtest: places an order as open, not held, not invoiced
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9040941Z ok 42 - places an order as open, not held, not invoiced
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9041343Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9041577Z   duration_ms: 138.773881
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9041856Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9042088Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9042553Z # Subtest: hold and release require the API key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9042861Z ok 43 - hold and release require the API key
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9043081Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9043243Z   duration_ms: 2.905431
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9043420Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9043576Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9043815Z # Subtest: invoice job skips held orders until released
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9044157Z ok 44 - invoice job skips held orders until released
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9044389Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9044547Z   duration_ms: 86.888351
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9044848Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9045004Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9045212Z # Subtest: invoice totals match finance rules
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9045495Z ok 45 - invoice totals match finance rules
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9045708Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9045858Z   duration_ms: 0.936339
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9046029Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9046178Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9046402Z # Subtest: an invoiced order cannot be put on hold
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9046713Z ok 46 - an invoiced order cannot be put on hold
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9046943Z   ---
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9047097Z   duration_ms: 5.974434
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9047267Z   type: 'test'
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9047414Z   ...
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9047558Z 1..46
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9047711Z # tests 46
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9048072Z # suites 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9048298Z # pass 46
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9048499Z # fail 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9048728Z # cancelled 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9048963Z # skipped 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9049217Z # todo 0
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9049487Z # duration_ms 2533.115907
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:04.9118320Z [check] API assertion controls
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.0570458Z Expected control: executing health-status regression rejected by baseline API comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.1554028Z Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.1604035Z [check] invoice assertion controls
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.2447211Z Expected control: executable 9% tax mutation rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.2974739Z Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.3513824Z Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.3810754Z Expected control: cwd-relative default rejected by exact-output comparison.
+check	Typecheck, build, policy, target tests and assertion controls	2026-12-08T22:41:05.3914808Z All required check stages passed. No deployment performed.
+check	Post Set up Node 22	﻿2026-12-08T22:41:05.4113547Z Post job cleanup.
+check	Post Check out candidate	﻿2026-12-08T22:41:05.5236916Z Post job cleanup.
+check	Post Check out candidate	2026-12-08T22:41:05.5993229Z [command]/usr/bin/git version
+check	Post Check out candidate	2026-12-08T22:41:05.6058587Z git version 2.56.1
+check	Post Check out candidate	2026-12-08T22:41:05.6069004Z Temporarily overriding HOME='[RUNNER_WORKSPACE]' before making global git config changes
+check	Post Check out candidate	2026-12-08T22:41:05.6069822Z Adding repository directory to the temporary git global config as a safe directory
+check	Post Check out candidate	2026-12-08T22:41:05.6073710Z [command]/usr/bin/git config --global --add safe.directory [RUNNER_WORKSPACE]
+check	Post Check out candidate	2026-12-08T22:41:05.6107614Z Removing SSH command configuration
+check	Post Check out candidate	2026-12-08T22:41:05.6113409Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	Post Check out candidate	2026-12-08T22:41:05.6146731Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	Post Check out candidate	2026-12-08T22:41:05.6429531Z Removing HTTP extra header
+check	Post Check out candidate	2026-12-08T22:41:05.6430843Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	Post Check out candidate	2026-12-08T22:41:05.6478659Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	Post Check out candidate	2026-12-08T22:41:05.6742243Z Removing includeIf entries pointing to credentials config files
+check	Post Check out candidate	2026-12-08T22:41:05.6748586Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	Post Check out candidate	2026-12-08T22:41:05.6780291Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	Complete job	﻿2026-12-08T22:41:05.7154051Z Cleaning up orphan processes

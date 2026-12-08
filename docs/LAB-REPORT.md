@@ -1,5 +1,7 @@
 # CodeMod lab report — legacy-orders
 
+Latest iteration: [Phase3 CI and handover](#phase3-ci-and-handover-iteration) records the current candidate; earlier sections remain dated historical snapshots.
+
 ## Evidence boundary
 
 > Privacy redaction: machine-local paths and CodeMod package identifiers are omitted from this report and its historical quotations. Bracketed placeholders are not literal commands or captured output. Public checkpoint links are updated to the sanitized commit lineage.
@@ -1054,3 +1056,410 @@ Six author-owned executing regression controls were rejected in disposable runti
 [Independent P2 verification](../.codemod/migrations/legacy-orders-modernization/reports/phase-2-verification.md) and [full original independent log](../.codemod/migrations/legacy-orders-modernization/reports/p2-independent-output.txt) preserve exact input/run identities, original attempts, actual counts and meaningful verifier-owned controls. Verifier did not author production code/tests or execute source. Captured source oracles are attributed historical inputs; current target output is not its own oracle. Coordinator accepts only this bounded phase under standing POC authority.
 
 The approved V1–V5 changes are now implemented; the source behavior catalog itself remains the approved description, not silently rewritten to match target. Existing invoice Number arithmetic, serialization and two-file partial-save/concurrency limitations remain. This phase does not claim production scheduler/finance continuity, exhaustive security, live-secret-store inspection or malicious concurrent filesystem-writer protection. Jenkins/hosted CI replacement and handover belong to P3; whole-target independent verification remains separate. No main merge, deployment or P3 execution occurred.
+
+
+## Phase3 CI and handover iteration
+
+This iteration follows the explicit Phase3 request and standing in-scope POC technical delegation. Source remains6068ea38722178b7ddae5ccffa89602c06ec437a; code base is independently verified P2 4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c. Exact P3 candidate79842b32894a9d66cbabcce49d7524c262acad09 is published on codemod/modernize and issue-032. No new approval requested or inferred from silence. [Accepted implementation checkpoint0c42c09](https://github.com/dantasl/codemod-lab-legacy-orders/commit/0c42c09) records independent review and direct integration. Whole-target verification is still separate; previous snapshots are retained, not current-state claims.
+
+### Stage boundaries and resulting artifacts
+
+These are recorded events or commit times, not estimated durations. Initialize/Preflight/Assess/Behaviors/Brief boundaries and all15 approved source-line-linked behaviors remain in the preceding iterations. No behavior or brief change occurred in P3.
+
+| Stage | Start evidence | End evidence | Approval requested / recorded | Produced record or commit |
+| --- | --- | --- | --- | --- |
+| Transform — P3 implementation | WORK-032 start2026-12-08T22:32:48+00:00, state426046417742d52626c44bffc1a66c5cc6239d14 | Code commit79842b3 at2026-12-08T19:37:42-03:00; accepted implementation checkpoint0c42c09 at2026-12-08T19:40:15-03:00 | Standing in-scope POC technical delegation; independent non-author code review complete; no extra requester approval | WORK-031/032, [transformation report](../.codemod/migrations/legacy-orders-modernization/reports/phase-3-transformation.md); code79842b3; state0c42c09 |
+| Transform — P3 independent verification | WORK-033 started at accepted implementation0c42c09 | Verified completed2026-12-08T22:43Z; coordinator accepted 2026-12-08T22:44:23+00:00 | Independent non-author judgment complete; accepted under standing technical delegation | WORK-033, [independent report](../.codemod/migrations/legacy-orders-modernization/reports/phase-3-verification.md), full original output |
+| Verify Target | Not started, WORK-020–022 remain final-stage owners | Not completed | No whole-target acceptance claimed | Cumulative [draft PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) is handover, not verification |
+
+### Accepted brief P3 files and actual line counts
+
+P1/P2 phase file lists and counts above remain unchanged. P3 owns CI/configuration examples/handover and assertion/policy helpers. `git diff --numstat 4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c 79842b32894a9d66cbabcce49d7524c262acad09` returned:
+
+| File | Added | Deleted |
+| --- | --- | --- |
+| `.env.example` | 6 | 0 |
+| `.github/workflows/ci.yml` | 26 | 0 |
+| `Jenkinsfile` | 0 | 13 |
+| `README.md` | 6 | 8 |
+| `docs/HANDOVER.md` | 28 | 0 |
+| `package.json` | 3 | 1 |
+| `scripts/check-repository-policy.cjs` | 44 | 0 |
+| `scripts/ci-check.cjs` | 26 | 0 |
+| `test/api-contract.test.cjs` | 2 | 2 |
+| `test/ci-policy.test.cjs` | 31 | 0 |
+
+Total172 added/24 deleted across10 files, as Git commit output reports. Production TypeScript, runtime launchers, invoice/store arithmetic, lockfile, golden observations, seed files, known HTML and original parity harness did not change. Original harness blob1f4e173783fbf14745723450e2a71a24f48bea95 retained. The timestamp assertion now binds createdAt to the request's actual time interval, supplementing the normalized source oracle weakness observed by the P2 verifier.
+
+### Findings, security/configuration/CI observations
+
+[Independent P3 code review](../.codemod/migrations/legacy-orders-modernization/reports/p3-code-review.md) states:
+
+> No blocking findings; no required repair identified in the reviewed P3 change.
+
+The review independently passed46/46 tests and six executing controls. Its initial protected-checkout build write denial was resolved by executing in a disposable archive, using the already-installed dependency tree; that is not clean-install evidence. Original review output is preserved separately. Every earlier P1/P2 finding and repair remains in its preceding iteration.
+
+[Initial author check output](../.codemod/migrations/legacy-orders-modernization/reports/p3-development-initial-output.txt) records:
+
+> test/ci-policy.test.cjs: literal API credential
+> [failed] repository policy
+
+Repaired by generating the synthetic inherited key in the test. Scanner expectations were retained. This author development failure was not an independent verifier finding. [Policy output](../.codemod/migrations/legacy-orders-modernization/reports/p3-development-output.txt) records:
+
+> Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+
+[Phase report](../.codemod/migrations/legacy-orders-modernization/reports/phase-3-transformation.md) records:
+
+> Read-only GitHub inspection: Actions enabled; main branch protection API404 `Branch not protected`. Settings unchanged; workflow success does not enforce merge policy.
+
+[Independent code review](../.codemod/migrations/legacy-orders-modernization/reports/p3-code-review.md) records:
+
+> `.github/workflows/ci.yml:7` grants contents:read; unspecified token permissions are absent. Checkout disables persisted credentials, setup-node reads Node22 from `.nvmrc`, package-manager caching is disabled, and installation uses the committed lockfile with lifecycle scripts disabled.
+
+Jenkins is removed. The check-only workflow contains no deployment, schedule or secret-context step; official checkout and setup-node full SHAs match resolved release commits. `.env.example` has empty placeholders and is not auto-loaded. A generated fixture key is not logged and inherited service API_KEY is removed from the check subprocess environment. The unchanged original test harness retains its original demo-only fallback; the CI path supplies an ephemeral test key. No exhaustive secret audit or external-secret-store inspection is claimed. npm clean-install output reported77 packages installed,78 audited and0 vulnerabilities on that run; this is the npm result only.
+
+### Exact commands and full target output
+
+Local runtime Node22.23.2/npm10.9.8. Commands: activate Node22; `npm ci --ignore-scripts`; `npm run ci:check`. The latter executes typecheck, build, tracked-file policy, **`SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test`** with an unlogged generated fixture key, then two API/four invoice executing mutation controls. Full successful author check output follows verbatim (no paths or key values were present):
+
+```text
+
+> legacy-orders@1.4.2 ci:check
+> node scripts/ci-check.cjs
+
+[check] typecheck
+
+> legacy-orders@1.4.2 typecheck
+> tsc -p tsconfig.json --noEmit
+
+[check] build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+[check] repository policy
+
+> legacy-orders@1.4.2 check:policy
+> node scripts/check-repository-policy.cjs
+
+Bounded tracked-file policy checks passed; not an exhaustive secret/security audit.
+[check] target tests
+SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test (ephemeral fixture key supplied without logging)
+
+> legacy-orders@1.4.2 test
+> node --test
+
+TAP version 13
+# Subtest: preserved baseline HTTP sequence via server.js
+ok 1 - preserved baseline HTTP sequence via server.js
+  ---
+  duration_ms: 92.956584
+  type: 'test'
+  ...
+# Subtest: preserved baseline HTTP sequence via dist/server.js
+ok 2 - preserved baseline HTTP sequence via dist/server.js
+  ---
+  duration_ms: 82.763833
+  type: 'test'
+  ...
+# Subtest: validation, exact boundary, no-write rejection and extra fields
+ok 3 - validation, exact boundary, no-write rejection and extra fields
+  ---
+  duration_ms: 81.953875
+  type: 'test'
+  ...
+# Subtest: custom-key precedence, repeated actions, invoiced release and response state
+ok 4 - custom-key precedence, repeated actions, invoiced release and response state
+  ---
+  duration_ms: 72.318709
+  type: 'test'
+  ...
+# Subtest: static asset bytes retained; other paths never expose files
+ok 5 - static asset bytes retained; other paths never expose files
+  ---
+  duration_ms: 79.9695
+  type: 'test'
+  ...
+# Subtest: server.js defaultPaths uses isolated configured data
+ok 6 - server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 78.341791
+  type: 'test'
+  ...
+# Subtest: server.js relativeOverrides uses isolated configured data
+ok 7 - server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 80.537292
+  type: 'test'
+  ...
+# Subtest: server.js missing/empty key exits before listening; import remains silent
+ok 8 - server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 382.2425
+  type: 'test'
+  ...
+# Subtest: dist/server.js defaultPaths uses isolated configured data
+ok 9 - dist/server.js defaultPaths uses isolated configured data
+  ---
+  duration_ms: 73.546292
+  type: 'test'
+  ...
+# Subtest: dist/server.js relativeOverrides uses isolated configured data
+ok 10 - dist/server.js relativeOverrides uses isolated configured data
+  ---
+  duration_ms: 81.083167
+  type: 'test'
+  ...
+# Subtest: dist/server.js missing/empty key exits before listening; import remains silent
+ok 11 - dist/server.js missing/empty key exits before listening; import remains silent
+  ---
+  duration_ms: 368.807917
+  type: 'test'
+  ...
+# Subtest: store failures become bounded JSON500 without a path or accidental write
+ok 12 - store failures become bounded JSON500 without a path or accidental write
+  ---
+  duration_ms: 67.16475
+  type: 'test'
+  ...
+# Subtest: validation is pure on frozen input and rejects finite-value overflow
+ok 13 - validation is pure on frozen input and rejects finite-value overflow
+  ---
+  duration_ms: 0.436917
+  type: 'test'
+  ...
+# Subtest: save error is JSON500, not bad JSON, and performs no write
+ok 14 - save error is JSON500, not bad JSON, and performs no write
+  ---
+  duration_ms: 69.485167
+  type: 'test'
+  ...
+# Subtest: aborted body leaves state unchanged and server responsive
+ok 15 - aborted body leaves state unchanged and server responsive
+  ---
+  duration_ms: 106.202458
+  type: 'test'
+  ...
+# Subtest: static file and directory symlinks cannot expose outside bytes
+ok 16 - static file and directory symlinks cannot expose outside bytes
+  ---
+  duration_ms: 75.762375
+  type: 'test'
+  ...
+# Subtest: CI pipeline stops on each failed stage instead of masking failures
+ok 17 - CI pipeline stops on each failed stage instead of masking failures
+  ---
+  duration_ms: 2.396416
+  type: 'test'
+  ...
+# Subtest: CI pipeline fails closed on spawn error, signal and missing result
+ok 18 - CI pipeline fails closed on spawn error, signal and missing result
+  ---
+  duration_ms: 1.136375
+  type: 'test'
+  ...
+# Subtest: CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+ok 19 - CI uses compiled commands and an unlogged ephemeral key rather than an inherited service key
+  ---
+  duration_ms: 0.283375
+  type: 'test'
+  ...
+# Subtest: bounded policy detects injected credential shapes, local paths and tracked env files
+ok 20 - bounded policy detects injected credential shapes, local paths and tracked env files
+  ---
+  duration_ms: 0.760875
+  type: 'test'
+  ...
+# Subtest: money-boundaries via jobs/invoice.js
+ok 21 - money-boundaries via jobs/invoice.js
+  ---
+  duration_ms: 67.242917
+  type: 'test'
+  ...
+# Subtest: money-boundaries via dist/jobs/invoice.js
+ok 22 - money-boundaries via dist/jobs/invoice.js
+  ---
+  duration_ms: 65.975125
+  type: 'test'
+  ...
+# Subtest: eligibility-append via jobs/invoice.js
+ok 23 - eligibility-append via jobs/invoice.js
+  ---
+  duration_ms: 64.108458
+  type: 'test'
+  ...
+# Subtest: eligibility-append via dist/jobs/invoice.js
+ok 24 - eligibility-append via dist/jobs/invoice.js
+  ---
+  duration_ms: 62.717916
+  type: 'test'
+  ...
+# Subtest: missing-stores via jobs/invoice.js
+ok 25 - missing-stores via jobs/invoice.js
+  ---
+  duration_ms: 31.17575
+  type: 'test'
+  ...
+# Subtest: missing-stores via dist/jobs/invoice.js
+ok 26 - missing-stores via dist/jobs/invoice.js
+  ---
+  duration_ms: 34.349083
+  type: 'test'
+  ...
+# Subtest: default-paths via jobs/invoice.js
+ok 27 - default-paths via jobs/invoice.js
+  ---
+  duration_ms: 37.1225
+  type: 'test'
+  ...
+# Subtest: default-paths via dist/jobs/invoice.js
+ok 28 - default-paths via dist/jobs/invoice.js
+  ---
+  duration_ms: 33.014542
+  type: 'test'
+  ...
+# Subtest: relative-overrides via jobs/invoice.js
+ok 29 - relative-overrides via jobs/invoice.js
+  ---
+  duration_ms: 45.890667
+  type: 'test'
+  ...
+# Subtest: relative-overrides via dist/jobs/invoice.js
+ok 30 - relative-overrides via dist/jobs/invoice.js
+  ---
+  duration_ms: 39.097667
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via jobs/invoice.js
+ok 31 - corrupt-orders via jobs/invoice.js
+  ---
+  duration_ms: 46.153084
+  type: 'test'
+  ...
+# Subtest: corrupt-orders via dist/jobs/invoice.js
+ok 32 - corrupt-orders via dist/jobs/invoice.js
+  ---
+  duration_ms: 38.45575
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via jobs/invoice.js
+ok 33 - bad-line-before-save via jobs/invoice.js
+  ---
+  duration_ms: 39.470042
+  type: 'test'
+  ...
+# Subtest: bad-line-before-save via dist/jobs/invoice.js
+ok 34 - bad-line-before-save via dist/jobs/invoice.js
+  ---
+  duration_ms: 30.9285
+  type: 'test'
+  ...
+# Subtest: second-save-failure via jobs/invoice.js
+ok 35 - second-save-failure via jobs/invoice.js
+  ---
+  duration_ms: 34.408833
+  type: 'test'
+  ...
+# Subtest: second-save-failure via dist/jobs/invoice.js
+ok 36 - second-save-failure via dist/jobs/invoice.js
+  ---
+  duration_ms: 43.209625
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via jobs/invoice.js
+ok 37 - non-finite-legacy via jobs/invoice.js
+  ---
+  duration_ms: 35.138875
+  type: 'test'
+  ...
+# Subtest: non-finite-legacy via dist/jobs/invoice.js
+ok 38 - non-finite-legacy via dist/jobs/invoice.js
+  ---
+  duration_ms: 35.179375
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: jobs/invoice.js
+ok 39 - import has no CLI or storage side effects: jobs/invoice.js
+  ---
+  duration_ms: 31.083917
+  type: 'test'
+  ...
+# Subtest: import has no CLI or storage side effects: dist/jobs/invoice.js
+ok 40 - import has no CLI or storage side effects: dist/jobs/invoice.js
+  ---
+  duration_ms: 29.687458
+  type: 'test'
+  ...
+# Subtest: nextId retains source floor and permissive parsing
+ok 41 - nextId retains source floor and permissive parsing
+  ---
+  duration_ms: 0.539167
+  type: 'test'
+  ...
+# Subtest: places an order as open, not held, not invoiced
+ok 42 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 114.18375
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 43 - hold and release require the API key
+  ---
+  duration_ms: 1.232083
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 44 - invoice job skips held orders until released
+  ---
+  duration_ms: 74.120458
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 45 - invoice totals match finance rules
+  ---
+  duration_ms: 0.472125
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 46 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.746708
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1850.037167
+[check] API assertion controls
+Expected control: executing health-status regression rejected by baseline API comparison.
+Expected control: executing whitespace-validation regression rejected by target-policy assertion.
+[check] invoice assertion controls
+Expected control: executable 9% tax mutation rejected by exact-output comparison.
+Expected control: successful CLI stderr mutation rejected by exact-output comparison.
+Expected control: ignored ORDERS_DB override rejected by exact-output comparison.
+Expected control: cwd-relative default rejected by exact-output comparison.
+All required check stages passed. No deployment performed.
+```
+
+[Clean-install output](../.codemod/migrations/legacy-orders-modernization/reports/p3-install-output.txt) and [full development log](../.codemod/migrations/legacy-orders-modernization/reports/p3-development-output.txt) are retained alongside the initial failure. The46 tests comprise the previous42 plus four CI-policy/failure-propagation tests; the original five tests are unchanged. Six mutation controls are separate expected assertion failures, not additional passing service tests.
+
+### Actual hosted execution and handover
+
+| Event | Exact API-reported head SHA | GitHub created / updated UTC | Result / artifact |
+| --- | --- | --- | --- |
+| Issue branch push |79842b32894a9d66cbabcce49d7524c262acad09 |22:38:55Z /22:39:14Z | [48178611868](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48178611868), success |
+| Integrated codemod/modernize push |79842b32894a9d66cbabcce49d7524c262acad09 |22:39:56Z /22:40:19Z | [48178783336](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48178783336), success |
+| Draft PR event |79842b32894a9d66cbabcce49d7524c262acad09 |22:40:50Z /22:41:08Z | [48178949449](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/48178949449), success |
+
+All dates2026-12-08; these event timestamps are not stage effort. Hosted Node22.23.5/npm10.9.9 passed46 tests and six controls. PR checkout may execute a synthetic merge ref; exact-head push evidence remains separate. Complete [integrated log](../.codemod/migrations/legacy-orders-modernization/reports/p3-integrated-hosted-output.txt), [issue log](../.codemod/migrations/legacy-orders-modernization/reports/p3-issue-hosted-output.txt), [PR log](../.codemod/migrations/legacy-orders-modernization/reports/p3-pr-hosted-output.txt) and corresponding run JSON files are preserved. Only hosted runner workspace, home and toolcache paths are replaced with bracketed placeholders; all lines/timestamps retained. No unavailable hosted work is substituted by YAML inspection.
+
+[Draft PR#1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) is the one cumulative migration-to-main review surface, exact head79842b3, deliberately draft pending whole-target verification. [Candidate README](https://github.com/dantasl/codemod-lab-legacy-orders/blob/79842b32894a9d66cbabcce49d7524c262acad09/README.md) and [handover](https://github.com/dantasl/codemod-lab-legacy-orders/blob/79842b32894a9d66cbabcce49d7524c262acad09/docs/HANDOVER.md) describe Node22/build/configuration and fixture-only testing. No merge/main update, deployment, scheduler or finance-data operation occurred.
+
+### Independent phase result and remaining work
+
+Independent P3 verification is **verified**, completed2026-12-08T22:43Z and accepted 2026-12-08T22:44:23+00:00 under standing technical delegation. [Report](../.codemod/migrations/legacy-orders-modernization/reports/phase-3-verification.md) and [complete original sanitized output](../.codemod/migrations/legacy-orders-modernization/reports/p3-independent-output.txt) bind exact candidate79842b3, tests/fixtures/runtime, full local and hosted originals, and all39 restored tracked-file identities. Two independent full CI executions each collected/executed/passed46, failed/errored/cancelled/skipped/pending/unrun/unknown0, plus six existing executing controls per run. Three additional verifier-owned expected controls: epoch timestamp fails intended request-time assertion (1 executed/1 expected fail); real README path-policy failure exits1 before tests; real injected assertion executes47 tests/46 pass/1 expected fail, exits1 before controls. Every probe restored; final clean46/46. No scoped target/contract/required harness findings or unresolved runtime findings; no candidate repair needed. Initial unsupported archive-extraction argument, install without extracted lockfile and helper read in wrong checkout were corrected; originals remain in output, not relabeled as target failures. All required P3 exit criteria reconciled on WORK-031; Phase3 complete. Whole-migration final verification is unrun and required separately. Production finance receipt/scheduler behavior, external secret stores, crash/concurrent-writer guarantees and removal of cached prior-history copies remain unverified for the previously recorded reasons. No duration/effort or percent-complete estimate is made.
