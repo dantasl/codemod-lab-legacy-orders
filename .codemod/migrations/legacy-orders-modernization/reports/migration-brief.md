@@ -121,7 +121,7 @@ Development checks belong to implementing slices; aggregate integration checks t
 ### P3 — GitHub Actions and evidence/handover
 
 - Records: aggregate WORK-031, slice WORK-032, independent verification WORK-033. Depends on WORK-030 and integrated P2.
-- Work: remove Jenkinsfile, add check-only Node22 workflow, dependency/action pins and secret-free generated test env; docs/.env.example (empty placeholders only), full command/evidence capture. Inspect runtime/source/workflow for committed credentials and public-path leakage; no claim of an external secret-store audit. Preserve original harness bytes.
+- Work: remove Jenkinsfile, add check-only Node22 workflow, dependency/action pins and secret-free generated test env; documentation and root .env.example (empty placeholders only), full command/evidence capture. Inspect runtime/source/workflow for committed credentials and public-path leakage; no claim of an external secret-store audit. Preserve original harness bytes.
 - Exit: clean install/typecheck/build, full target parity command with captured complete output, comparison/config/static checks and independent workflow/security/privacy review pass on exact candidate. Publish code branch within authorization; observe actual Actions result if workflow runs, or explicitly leave external CI execution unfinished rather than substitute YAML inspection. No `|| true`/deploy credentials. Independent WORK-033 accepts phase obligations.
 - Recovery: restore prior CI config only in an unmerged review candidate if needed; no server deploy or scheduler change. Whole-migration final verification still required; phase checks alone cannot close migration.
 
