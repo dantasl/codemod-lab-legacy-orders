@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | In Progress |
+| State | In Review |
 | Assignee | Codex |
 | User required | Yes |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-012 — Investigate architecture and migration impact](WORK-012.md); [WORK-013 — Identify actors and user journeys](WORK-013.md); [WORK-014 — Investigate maintainability and verification](WORK-014.md); [WORK-015 — Assess security](WORK-015.md) |
@@ -39,8 +39,18 @@ Synthesize reviewed architecture, actors/journeys, maintainability/verification 
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** limited
+
+**Synthesis time:** 2026-12-08T21:26:59+00:00 (UTC).
+
+**Assessment:** [System — Migration assessment](../reports/migration-assessment.md).
+
+Synthesized current WORK-012–015 results from `f203910316c54a836ed265733841f13f195a40d6`, accepted by the requester in `1f2cd9594379f3b536eae363af1919aff9f5ac68`. Baseline and boundary are unchanged. Reconciled actor/journey IDs with C-01–07 and F-01–07, consolidated overlapping AI/M/SEC concerns, and retained evidence limits, structural tradeoffs and open decisions. No new source investigation, target command, test, scan, estimate or implementation was performed.
+
+**Review:** Ready for requester review. Accepted child investigations do not imply acceptance of this new synthesis. Completion authority remains Open under the intent; keep In Review until requester acceptance. No behavior catalog, brief or remedy is approved by this result.
 
 ## Activity
 
 - 2026-12-08T21:25:01+00:00 — Codex: All four investigation blockers accepted by requester and marked Done. Started synthesis from the accepted results; no new source investigation or target execution.
+
+- 2026-12-08T21:26:59+00:00 — Codex: Saved synthesis and linked current accepted evidence. Requester may accept WORK-011 and its migration-assessment report or request corrections.

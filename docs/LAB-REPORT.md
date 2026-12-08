@@ -310,3 +310,23 @@ The following are quotations of recorded assessment risks/recommendations releva
 > All findings remain unrepaired. Source review is ready for review with the above limitations. Behavior extraction must distinguish intended observable contracts from unsafe incidental behavior; the brief must propose concrete validation/configuration/CI changes and their verification evidence. Assessment does not authorize implementation or establish that the service is secure.
 
 The report's target-run limitation remains unchanged: no migrated candidate or new commands exist. The full Node 22 output in section 6 is still legacy-only evidence. No further tests were run during assessment. Physical source-line counts and verification gaps are in WORK-014; they are not per-phase changes. No implementation phase exists.
+
+## Later iteration: accepted investigations and assessment synthesis
+
+The requester explicitly stated: “I accept the four investigations. Continue with the assessment synthesis, and update the lab report and README on the codemod branch.” This accepts the current WORK-012–015 findings, not a future catalog, brief or implementation. Acceptance is recorded in commit `1f2cd9594379f3b536eae363af1919aff9f5ac68` at 2026-12-08T21:25:01+00:00 (record timestamp). All four are now Done; their outcomes remain `limited`. Earlier In Review statements above describe earlier snapshots.
+
+[Assessment synthesis](../.codemod/migrations/legacy-orders-modernization/reports/migration-assessment.md) and [WORK-011](../.codemod/migrations/legacy-orders-modernization/work/WORK-011.md) are ready for review. No synthesis approval has been recorded.
+
+| Stage or event | Recorded start/checkpoint | Recorded end/checkpoint | Approval and output |
+| --- | --- | --- | --- |
+| Four investigations | Analysis times in previous table | Accepted 2026-12-08T21:25:01+00:00; actual investigation end times not recorded | Explicit batch approval; acceptance commit 1f2cd95, no finding repairs. |
+| Assessment synthesis | Started 2026-12-08T21:25:01+00:00 per WORK-011 activity | Ready for review 2026-12-08T21:26:59+00:00; not an accepted stage-completion time | New migration-assessment.md; WORK-011 In Review; requester acceptance still pending. |
+| Behaviors through Verify Target | Not started | Not completed | No new catalog, brief, phase, target command or verifier findings. |
+
+The synthesis uses accepted result-content revision `f203910316c54a836ed265733841f13f195a40d6`. It connects stable journey IDs to C-01–07/F-01–07, retains ACT-* IDs and consolidates overlapping risks without treating repeated findings as additional incidents. No new security/configuration/CI finding, fix, execution output, estimate or source measurement is introduced. SEC-01–07 remain unrepaired; their exact quotations are in the previous addendum.
+
+The recommendation is recorded as follows:
+
+> Recommend establishing the approved behavior catalog before a phased brief. Prioritize an isolated comparison of invoice calculation, complete persisted output and CLI behavior, then configure the framework, validation, key handling and build workflow against those contracts. This is sequencing guidance, not an approved phase plan. No target implementation, approved catalog or brief exists. Framework choice remains open within the permitted set.
+
+The target-run gap in section 6 remains: no migrated target/new server or job command exists, so target parity cannot be run. The legacy output is unchanged and is not relabeled. No new test or scan was run for synthesis. External production context, target validation and the open contract/operational decisions remain unverified for the reasons already recorded.

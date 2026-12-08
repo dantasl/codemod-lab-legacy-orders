@@ -9,10 +9,11 @@ The modernization is tracked on [`codex/codemod/state/legacy-orders-modernizatio
 
 **Goal:** Node.js 22, TypeScript, Fastify or Express 5, input validation, secrets supplied outside code and CI, and GitHub Actions replacing Jenkins. Preserve the HTTP API and invoice-job CLI contracts and produce identical invoices.
 
-**Current status (2026-12-08):** Intent accepted; preflight recorded. Four source assessment investigations are now In Review, pending requester acceptance before synthesis. The existing five parity tests pass on Node 22.23.2. GitHub access is verified; remote `main` remains at baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, with no Actions runs. Target compiler/framework validation is deferred until the migration brief defines the build. External scheduler, Jenkins history, and finance handoff remain unverified. Passing the current tests does not yet prove identical output from a migrated implementation.
+**Current status (2026-12-08):** Intent accepted; preflight recorded. The requester accepted all four source investigations; the assessment synthesis is now In Review. The existing five parity tests pass on Node 22.23.2. GitHub access is verified; remote `main` remains at baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, with no Actions runs. Target compiler/framework validation is deferred until the migration brief defines the build. External scheduler, Jenkins history, and finance handoff remain unverified. Passing the current tests does not yet prove identical output from a migrated implementation.
 
-- [Evidence-only lab report](docs/LAB-REPORT.md) — preflight snapshot and assessment investigation addendum
+- [Evidence-only lab report](docs/LAB-REPORT.md) — preflight snapshot, accepted investigations, and synthesis checkpoint
 - [Migration home](.codemod/migrations/legacy-orders-modernization/README.md)
+- [Assessment synthesis](.codemod/migrations/legacy-orders-modernization/reports/migration-assessment.md) — ready for requester review
 - [Accepted intent](.codemod/migrations/legacy-orders-modernization/reports/migration-intent.md)
 - [Preflight results and remaining gaps](.codemod/migrations/legacy-orders-modernization/work/WORK-002.md)
 - [Dated migration updates](.codemod/migrations/legacy-orders-modernization/updates.md)
@@ -22,6 +23,8 @@ The modernization is tracked on [`codex/codemod/state/legacy-orders-modernizatio
 | --- | --- |
 | Intent accepted; preflight started | [`caf5eab`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/caf5eab8379a86e7f9389cd0390d3a3bdd7f02f9) |
 | Initial preflight results | [`542b629`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/542b629) |
+| Accepted investigation results | [`f203910`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/f203910316c54a836ed265733841f13f195a40d6) |
+| Investigations accepted; synthesis started | [`1f2cd95`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/1f2cd9594379f3b536eae363af1919aff9f5ac68) |
 | GitHub restored; Node 22 parity passed | [`e3a125d`](https://github.com/dantasl/codemod-lab-legacy-orders/commit/e3a125d) |
 
 ## What the service does
