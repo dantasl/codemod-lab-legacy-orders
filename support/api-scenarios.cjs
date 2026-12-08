@@ -28,7 +28,8 @@ async function launch(source, options = {}) {
     env.INVOICES_DB = options.relativeOverrides ? 'fixtures/invoices.json' : invoices;
   }
   const entry = path.join(app, options.entry || 'server.js');
-  const code = `const s=require(${JSON.stringify(entry)});s.listen(0,'127.0.0.1',()=>console.log('__PORT__'+s.address().port));`;
+  const failSave = options.failSave ? `require(${JSON.stringify(path.join(app,'dist/lib/store.js'))}).saveOrders=()=>{throw new Error('test storage failure')};` : '';
+  const code = `${failSave}const s=require(${JSON.stringify(entry)});s.listen(0,'127.0.0.1',()=>console.log('__PORT__'+s.address().port));`;
   const child = cp.spawn(process.execPath, ['-e', code], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
   let stderr = ''; child.stderr.on('data', x => { stderr += x; });
   try {
@@ -38,7 +39,7 @@ async function launch(source, options = {}) {
       let stdout = '';
       child.stdout.on('data', x => { stdout += x; const m = stdout.match(/__PORT__(\d+)/); if (m) { clearTimeout(timer); resolve(Number(m[1])); } });
     });
-    return { app, cwd, orders, invoices, child, getStderr: () => stderr,
+    return { app, cwd, port, orders, invoices, child, getStderr: () => stderr,
       request(method, requestPath, body, key, contentType = 'application/json') {
         return new Promise((resolve, reject) => {
           const headers = {}; if (key !== undefined) headers['x-api-key'] = key; if (contentType) headers['content-type'] = contentType;
@@ -54,8 +55,8 @@ async function launch(source, options = {}) {
     };
   } catch (e) { child.kill(); fs.rmSync(dir, { recursive:true, force:true }); throw e; }
 }
-async function observe(source, key) {
-  const s = await launch(source, {key});
+async function observe(source, key, entry = 'server.js') {
+  const s = await launch(source, {key,entry});
   try {
     const steps = [
       ['GET','/health'], ['POST','/health'], ['HEAD','/health'], ['GET','/health/'], ['GET','/nope'],
