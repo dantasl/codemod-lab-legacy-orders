@@ -1,0 +1,14 @@
+{
+  "name": "legacy-orders",
+  "version": "1.4.2",
+  "description": "Order entry and nightly invoicing service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "invoice": "node jobs/invoice.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=6" },
+  "license": "UNLICENSED",
+  "private": true
+}

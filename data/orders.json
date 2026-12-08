@@ -1,0 +1,4 @@
+[
+  { "id": "ORD-1001", "customer": "Acme Tools", "lines": [{ "sku": "HAM-01", "qty": 3, "price": 19.99 }], "status": "open", "hold": false, "invoiced": false, "createdAt": "2019-03-02T10:00:00.000Z" },
+  { "id": "ORD-1002", "customer": "Birch & Co", "lines": [{ "sku": "SAW-09", "qty": 2, "price": 600 }], "status": "open", "hold": true, "invoiced": false, "createdAt": "2019-03-02T11:30:00.000Z" }
+]
