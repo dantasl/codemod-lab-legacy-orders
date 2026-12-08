@@ -27,8 +27,8 @@ test('validation, exact boundary, no-write rejection and extra fields',async()=>
   r=await s.request('POST','/orders','{bad');assert.equal(r.status,400);assert.equal(r.text,'{"error":"bad json"}');
   assert.equal(fs.readFileSync(s.orders,'utf8'),before);
   const ordinary={customer:' Keep ',lines:[{sku:' A ',qty:0.5,price:0,extra:{kept:true}}],ignored:'discard'};
-  r=await s.request('POST','/orders',JSON.stringify(ordinary),'', 'text/plain');assert.equal(r.status,201);
-  const created=JSON.parse(r.text);assert.equal(created.customer,ordinary.customer);assert.deepStrictEqual(created.lines,ordinary.lines);assert.equal('ignored' in created,false);
+  const requestedAt=Date.now();r=await s.request('POST','/orders',JSON.stringify(ordinary),'', 'text/plain');const completedAt=Date.now();assert.equal(r.status,201);
+  const created=JSON.parse(r.text);assert.ok(Date.parse(created.createdAt)>=requestedAt&&Date.parse(created.createdAt)<=completedAt);assert.equal(created.customer,ordinary.customer);assert.deepStrictEqual(created.lines,ordinary.lines);assert.equal('ignored' in created,false);
   r=await s.request('POST','/orders',{customer:'No lines'});assert.equal(r.status,201);assert.deepStrictEqual(JSON.parse(r.text).lines,[]);
   const boundary=JSON.stringify({customer:'B',padding:''});const exact=boundary.replace('"padding":""','"padding":"'+'x'.repeat(1048576-Buffer.byteLength(boundary))+'"');
   assert.equal(Buffer.byteLength(exact),1048576);r=await s.request('POST','/orders',exact);assert.equal(r.status,201);
