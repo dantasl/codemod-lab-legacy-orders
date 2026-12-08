@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | None |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-027](WORK-027.md); [WORK-029](WORK-029.md) |
@@ -32,4 +32,9 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** transformed
+
+**Transformation report:** [P2 API/configuration report](../reports/phase-2-transformation.md).
+**Implementation acceptance checkpoint:** 2026-12-08T22:23:37+00:00 (UTC).
+
+Accepted WORK-029 integrates exact candidate4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c on codemod/modernize. One slice, no additional cross-slice code. Scoped implementation/integration obligations reconciled: Express5 API/sharedstore, V1–V5, both launchers/imports,42 full-target checks, preserved P1 oracle, controls, original harness/static/seed bytes and reviewed repairs. Aggregate acceptance is implementation-only; full phase exit pending independent WORK-030.

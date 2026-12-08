@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-028](WORK-028.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-028](WORK-028.md) |
@@ -33,3 +33,7 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T22:23:37+00:00 — Codex: Accepted implementation aggregate Done; assigned exact published4b921e6 for separate independent phase execution. No source execution/fixture regeneration or whole-migration result implied.
