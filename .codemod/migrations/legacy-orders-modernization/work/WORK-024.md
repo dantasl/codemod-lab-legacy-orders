@@ -78,3 +78,57 @@ Guidance and scoped design review can be completed under the recorded technical 
 ## Activity
 
 - 2026-12-08T21:52:59+00:00 — Codex: Saved independent review; no blocking material finding. Adopted clarifications: validation is pure/no-write at API boundary only, persisted-data job semantics unchanged, exact launch/default-path checks required. Completed under explicit technical delegation, not execution proof.
+
+## Final brief and backlog coherence review
+
+# Independent migration brief and backlog coherence review
+
+**Reviewer:** brief_design_reviewer, independent of brief/backlog author.
+**Initial coherence review:** 2026-12-08T21:53:50Z (UTC), commit `611bf11a8351c9bf28b0c6a84bebd3f1ff79be08`.
+**Behavior-ID editorial recheck:** 2026-12-08T21:54:04Z (UTC), commit `3ce0660979db6f83573571500726e736506b4f41`.
+**Final path-clarification recheck:** 2026-12-08T21:54:40Z (UTC), exact final reviewed commit `deb42e5c703f82971dcf7cae308234c31566c677`.
+**Scope:** `reports/migration-brief.md`, WORK-025–033, current guidance/design and WORK-024 dispositions, accepted intent/assessment and approved behavior catalog in the migration record root.
+**Fixed source:** `https://github.com/dantasl/codemod-lab-legacy-orders.git`, baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, full boundary `.`.
+
+## Result
+
+**Prepared and coherent; zero material blocking findings.** The concrete three-phase plan and nine queued execution records cover the agreed repository-local migration scope, all 15 approved behavior IDs, V1–V6 and the independent gates. The coordinator may complete WORK-018 under the recorded standing POC authorization after saving this review and its disposition. No personal post-save human approval is asserted by this review. No implementation or successful target check is implied.
+
+The final delta from `611bf11` to `3ce0660` only expands abbreviated behavior references into explicit full IDs. I checked that diff; target commitments, design, phase scope, criteria and backlog dependencies did not change. All 15 current approved catalog IDs now explicitly appear in the final brief. This is a traceability improvement, not a behavior correction. The later one-phrase delta to `deb42e5` changes the P3 path mention to “documentation and root .env.example,” matching WORK-032; I checked that diff, and no policy, phase criterion or backlog dependency changed.
+
+## Coherence checks
+
+| Area | Review result and retained limits |
+| --- | --- |
+| Evidence and authority | Source baseline and approved source-description/version references are explicit. Standing POC authorization is recorded as authority for routine in-scope decisions and technical completion, not a fabricated new personal approval or target execution. Fixed named contracts/identical invoices and no deployment/cutover/main merge remain binding. |
+| All approved behavior coverage | BEH-http-001–007, BEH-config-001, BEH-store-001/002, BEH-invoice-001–003, BEH-cli-001 and BEH-ci-001 have target commitments and check ownership. Linked details/data contracts and transport/runtime qualifications remain referenced; source descriptions are not silently rewritten. |
+| Source-to-target and journeys | C-01–07 map to proposed responsibilities; ACT-/JRN-/F-* links retain create/read/hold→invoice, job, static and CI relationships. Finance receipt remains externally unverified. No new actor identity or production connection is invented. |
+| Reviewed design consistency | V1–V6 match the independently reviewed proposal at `e6056f7` with the adopted BR-N01–03 clarifications. API validation is pure and pre-write; stored rows are not retroactively normalized; default/override/import/root/compiled checks are explicit. No new datastore/recovery/service-boundary change appears. |
+| Invoice preservation | P1 requires capture from the fixed baseline before target edits and discriminating per-line rounding, discount boundary, tax-base, fractional, eligibility, existing-row/rerun cases; full invoice/order bytes and CLI output/state are compared. Arithmetic and source serialization remain unchanged; failure/concurrency limits are not presented as repaired. |
+| Phases and coexistence | P1 pilot retains legacy API while testing target job with the unchanged harness over isolated stores. P2 consumes independently verified P1 and makes the API/store/config target coherent. P3 consumes independently verified P2 for CI/handover. No simultaneous legacy/target write to a shared fixture or production store is authorized. |
+| Entry capabilities | P1 must prove registry/compiler/build capability before affected implementation use; source Node22 results are not target proof. Setup failure returns to its owner; target preflight is refreshed after capability exists. Exact patches, lockfile, action refs and hosted runs remain later evidence, not planning achievements. |
+| Acceptance-check ownership | Slice development checks precede scoped implementation acceptance/integration; phase aggregates supply accepted candidates; non-author phase verification gates expansion. WORK-020–022 remain separate whole-migration verification on one integrated SHA. The brief does not replace final verification or treat phase success as whole-migration success. |
+| Dependency graph | All 33 work records have resolvable, acyclic direct prerequisite links. WORK-025 depends on slice WORK-026, then WORK-027 verifies it; P2 waits directly on WORK-027. WORK-028 depends on WORK-029, then WORK-030 verifies it; P3 waits on WORK-030. WORK-031 depends on WORK-032, then WORK-033 verifies it. No aggregate depends on its downstream verifier and no slice depends on its aggregate. |
+| Git isolation and integration | Planned issue branches integrate directly into codemod/modernize only after checks/review and expected-parent verification. main is a later cumulative review destination, no merge authorized. State branch remains distinct and no state/pre-cleanup history is inherited by code. No coding branch or PR is claimed created by planning. |
+| Safety, recovery and privacy | Runs use isolated sequential fixtures; rollback is code/fixture rollback, not a reversible production invoice promise. Unavailable external scheduler/Jenkins/finance evidence remains a limit. Public-path/credential checks and the sanitized lineage are retained. No scanner, attack, target build/test or hosted Actions result is claimed. |
+| File counts and estimates | Planned paths are clearly proposed rather than changed files. Added/deleted phase line counts are explicitly unavailable until implementation; work estimates are Unknown, with no duration/effort inference. This satisfies the evidence-only reporting requirement. |
+
+## Nonblocking editorial note
+
+| ID | Observation | Disposition needed |
+| --- | --- | --- |
+| BR-C01 | P3 originally mentioned an inconsistent example-file location while WORK-032 used root `.env.example`. | Resolved by editorial clarification in `deb42e5`, independently rechecked at 2026-12-08T21:54:40Z. No target policy or material design changed. |
+
+There are zero material findings requiring a redesigned proposal or additional source investigation. BR-C01 is not a source defect, target failure or implemented repair. The earlier BR-N01–03 notes are incorporated into criteria and ownership, as stated above.
+
+## Method and limits
+
+Read the saved brief and all WORK-025–033 envelopes/scopes/criteria/delivery plans, WORK-024 review/dispositions, relevant accepted inputs and previously reviewed guidance/design. Parsed all 33 work-record Blocked by links to check reference existence and graph acyclicity. Checked the final reference-only diff and explicit full-ID presence. These structural checks complement content review; they do not establish executable correctness or exhaustive behavior coverage.
+
+No source or migration record was edited; this handoff artifact is the only written review output. No dependency install, source test, target build, scan, workflow trigger, branch/PR creation or deployment was performed. No candidate exists yet. Exact runtime/package/action resolution, source characterization and implementation/phase/final evidence remain the owning execution records' work.
+
+## Completion disposition
+
+The brief and queued breakdown are technically prepared after recording this review; the editorial note is resolved in the exact final reviewed commit. Standing authorization may be applied as recorded by the coordinator; the result must remain distinct from a personal post-save approval, an implementation request, actual execution or migration completion. Execution records remain Backlog/not_run until their separate Transform work and prerequisites are addressed.
+
+- 2026-12-08T21:55:37+00:00 — Codex: Recorded final independent coherence review and editorial note disposition. Contracts/design remain as independently reviewed. No execution result claimed.

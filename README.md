@@ -9,11 +9,13 @@ The modernization is tracked on [`codex/codemod/state/legacy-orders-modernizatio
 
 **Goal:** Node.js 22, TypeScript, Fastify or Express 5, input validation, secrets supplied outside code and CI, and GitHub Actions replacing Jenkins. Preserve the HTTP API and invoice-job CLI contracts and produce identical invoices.
 
-**Current status (2026-12-08):** Intent accepted; preflight recorded. The requester accepted the four investigations and assessment synthesis. The 15-entry source behavior catalog is independently verified and awaits requester approval. The existing five parity tests pass on Node 22.23.2. GitHub access is verified; remote `main` remains at baseline `6068ea38722178b7ddae5ccffa89602c06ec437a`, with no Actions runs. Target compiler/framework validation is deferred until the migration brief defines the build. External scheduler, Jenkins history, and finance handoff remain unverified. Passing the current tests does not yet prove identical output from a migrated implementation.
+**Current status (2026-12-08):** Intent, assessment and all15 source behaviors are approved. The three-phase migration brief is independently reviewed and accepted under the requester's standing POC authorization: P1 invoice/storage pilot, P2 Express5 API/validation/configuration, P3 GitHub Actions/handover. Implementation has not started. Three implementation slices and separate independent phase checks are queued; whole-target verification follows. Existing five **legacy** tests passed on Node22.23.2; no target build/parity or Actions success is claimed. Target toolchain proof and all code work remain; external scheduler/Jenkins/finance handoff remain unverified. No completion-time estimate is available from these records.
 
 - [Evidence-only lab report](docs/LAB-REPORT.md) — stage snapshots, behavior catalog, independent review and privacy correction
 - [Migration home](.codemod/migrations/legacy-orders-modernization/README.md)
-- [Source behavior catalog](.codemod/migrations/legacy-orders-modernization/reports/migration-behaviors.md) — awaiting requester approval
+- [Accepted migration brief and phase breakdown](.codemod/migrations/legacy-orders-modernization/reports/migration-brief.md)
+- [Reviewed target-stack guidance](.codemod/migrations/legacy-orders-modernization/reports/target-stack-guidance.md)
+- [Source behavior catalog](.codemod/migrations/legacy-orders-modernization/reports/migration-behaviors.md) — approved
 - [Independent behavior review](.codemod/migrations/legacy-orders-modernization/reports/behavior-source-review.md)
 - [Assessment synthesis](.codemod/migrations/legacy-orders-modernization/reports/migration-assessment.md) — accepted
 - [Accepted intent](.codemod/migrations/legacy-orders-modernization/reports/migration-intent.md)

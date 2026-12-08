@@ -71,8 +71,8 @@ Verification acceptance does not authorize destination merge, deployment, cutove
 | Migration intent | reports/migration-intent.md |
 | Execution environment | reports/execution-environment.md |
 | Migration assessment | [reports/migration-assessment.md](reports/migration-assessment.md) — Accepted |
-| Source behaviors | [reports/migration-behaviors.md](reports/migration-behaviors.md) — Awaiting requester approval |
+| Source behaviors | [reports/migration-behaviors.md](reports/migration-behaviors.md) — Approved |
 | Behavior technical review | [reports/behavior-source-review.md](reports/behavior-source-review.md) |
 | Target-stack guidance | [reports/target-stack-guidance.md](reports/target-stack-guidance.md) |
-| Migration brief | [reports/migration-brief.md](reports/migration-brief.md) |
+| Migration brief | [reports/migration-brief.md](reports/migration-brief.md) — Accepted under standing POC authorization |
 | Migration updates | updates.md |

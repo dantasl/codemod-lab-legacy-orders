@@ -426,3 +426,45 @@ The requester identified machine-local paths, internal directory names and packa
 Checks on each replacement tree found none of the identified path/package patterns. Remote verification matched the sanitized tip. GitHub API command output showed `forks_count: 0`, zero pull requests; remote refs advertised main and the sanitized CodeMod branch only. These checks do not establish that cached original SHA views or third-party clones are gone. A support-request draft was prepared privately, not submitted or committed. Old-to-new mapping and a safety ref remain local-only. Original identifiers are not repeated in this report.
 
 The privacy issue is remediated in current tracked files and the published branch lineage; removal from GitHub caches and other copies is unverified. Do not merge prior history into the sanitized branch. Future public evidence uses repository-relative paths and omits local installation/version details.
+
+## Later iteration: behaviors approved and migration brief accepted
+
+The requester stated: “I approve all 15 behaviors in the catalog. Continue with the migration brief, and update the lab report and README on the codemod branch.” All15 entries from the previous numbered list, with linked details/data contracts/evidence qualifications, are now **approved** as saved at `1da2364d61554dde426e4868a0cd0b2bc00d5f17`; approval was recorded at 2026-12-08T21:47:48+00:00 in `621c7c42cc826550fb186ee0633cde2b9257e00a`. Earlier pending/no-approved-catalog statements describe historical snapshots. This did not change the source descriptions.
+
+The requester then clarified this is a proof of concept and wanted in-scope work pre-approved without routine input delays, with all technical completions delegated to Codex. They separately chose “Delegate brief technical completions to Codex.” Accepted intent records the standing authority, limits and absence of production/main-merge authorization. Codex completed the concrete reviewed brief/breakdown under that standing instruction; no subsequent personal approval of the saved artifact is claimed or fabricated.
+
+| Stage / event | Recorded start or checkpoint | Recorded end or checkpoint | Approval / artifact |
+| --- | --- | --- | --- |
+| Behavior approval | Earlier extraction/review checkpoints above | Approval record2026-12-08T21:47:48+00:00 | All15 approved; WORK-016 Done;621c7c4 |
+| Target guidance/design | Research/proposal checkpoint2026-12-08T21:49:15+00:00 | Independent review2026-12-08T21:50:14Z; review recorded before synthesis | e6056f7 guidance/proposal; WORK-019/024 Done under delegated technical authority |
+| Brief synthesis | WORK-018 synthesis start2026-12-08T21:52:59+00:00 | Prepared/standing-authorized acceptance checkpoint 2026-12-08T21:55:37+00:00 | [Migration brief](../.codemod/migrations/legacy-orders-modernization/reports/migration-brief.md); exact reviewed plan revisiondeb42e5c703f82971dcf7cae308234c31566c677; WORK-018 Done |
+| Transform P1/P2/P3 | Not started | Not completed | Nine queued records WORK-025–033; no implementation evidence |
+| Verify Target | Not started | Not completed | Existing WORK-020–022; no target candidate/run |
+
+Times are recorded checkpoints, not inferred elapsed durations. No time-to-completion estimate is made. We have reached a prepared implementation plan; actual code migration remains ahead.
+
+### Brief phases and file responsibilities
+
+These are **planned** boundaries, not files already changed. No per-phase actual added/deleted line counts exist because no phase implementation has run. Future reports must use exact phase Git diffs, not estimate LOC from this plan.
+
+| Phase / queued records | Proposed files/responsibility | Actual implementation line counts |
+| --- | --- | --- |
+| P1 — WORK-025 aggregate /026 pilot /027 independent verify | src/jobs/invoice.ts, src/lib/store.ts, src/config.ts, src/types.ts; jobs/invoice.js launcher; package/lock/tsconfig/.nvmrc; separate invoice comparison checks | Not available; unimplemented. Legacy API remains temporarily unchanged; tracked seed data must stay unchanged. |
+| P2 — WORK-028 aggregate /029 slice /030 independent verify | src/server.ts, src/validation.ts, shared types/config; root server.js/config.js/lib/store.js compatibility wrappers; separate API/config/static/CLI checks | Not available; unimplemented. Original parity test and known static HTML retained byte-for-byte. |
+| P3 — WORK-031 aggregate /032 slice /033 independent verify | .github/workflows/ci.yml; Jenkinsfile removal; check scripts, README, root .env.example with empty placeholders and handover/evidence | Not available; unimplemented. No deploy/scheduler/production-secret operation. |
+
+Each later phase waits on the prior phase's independent verification. Exact normal HTTP/CLI and invoice obligations remain; target policies V1–V6 explicitly cover new-order validation/body limit, external HTTP key, static allowlist, safe errors and effective CI. Validation is API-only/pure/no-write and must not normalize persisted legacy job inputs. These are standing-authorized POC decisions, not a rewrite of approved source observations. Detailed behavior/criteria/owners are in the brief.
+
+### Every planning-review finding/note and disposition
+
+The independent design and coherence reviews are preserved on [WORK-024](../.codemod/migrations/legacy-orders-modernization/work/WORK-024.md), with exact reviewed revisions/times. No blocking material issue was found. These are planning reviews, not target verifiers or executed security tests.
+
+| ID / note | Observation | Disposition |
+| --- | --- | --- |
+| BR-N01 | Finite-monetary validation must be pure, preserving values and writing nothing on rejection. | Adopted explicitly in V1, proposal clarification, P2 slice and no-write criteria. No code repair: no target code exists. |
+| BR-N02 | New API validation must not retroactively normalize/filter persisted data in the invoice port. | Adopted in design/brief/WORK-029 and source-comparison contract. No source repair. |
+| BR-N03 | Dist-only parity misses original launchers, imports and default/override paths. | Required in P1/P2 implementation plus independent checks. No check executed during brief. |
+| Coherence editorial note | P3 phrase docs/.env.example conflicted with planned root .env.example. | Corrected to documentation plus root .env.example in deb42e5; independent final review checked the editorial delta. |
+| Structural traceability check | Grouped shorthand IDs were semantically mapped but a full-ID substring check reported BEH-http-002 missing. | Expanded all grouped IDs explicitly in3ce0660; rerun passed all15 mappings. No behavior change or target failure. |
+
+All33 work-record prerequisite endpoints resolve and graph is acyclic; nine new execution records are Backlog with direct brief blockers. These are structural/documentation checks, not executable proof. No package installed, source changed, branch created, test/scan run or Actions triggered for the brief. Source capability evidence and unresolved external risks remain as previously recorded. Section6 target command/output is still unavailable because the target is unimplemented; full legacy output remains unchanged and clearly labeled.

@@ -6,7 +6,7 @@
 **Guidance:** [Reviewed target-stack guidance](target-stack-guidance.md).
 **Design/review:** [Target proposal](target-design-proposal.md), [WORK-024 independent review](../work/WORK-024.md).
 **Owner:** [WORK-018](../work/WORK-018.md). **Prepared checkpoint:** 2026-12-08T21:52:59+00:00 (UTC).
-**Status:** Concrete plan and queued breakdown prepared; final coherence review pending. No implementation started.
+**Status:** Prepared and accepted under the requester’s standing in-scope POC authorization after independent technical review. No implementation started.
 
 ## Summary and scope
 
@@ -152,4 +152,6 @@ Full phase exit includes its independently owned verification even though the ag
 
 ## Review and revision history
 
-Prepared from current approved inputs and reviewed guidance/design. The requester's later standing in-scope POC authorization supplies routine decision/technical acceptance after concrete review; no new approval pause is requested. Before marking WORK-018 Done, independently check brief/backlog coherence and record the reviewed version and findings. No source code, branch creation, install, build, test or CI trigger is performed by brief. A separate Transform execution stage follows the accepted plan and its gates. Material out-of-scope or named-contract changes still return to their owning records.
+Prepared from current approved inputs and reviewed guidance/design. The requester's later standing in-scope POC authorization supplies routine decision/technical acceptance after concrete review; no new approval pause is requested. Final independent coherence review of `deb42e5c703f82971dcf7cae308234c31566c677` is recorded on WORK-024; no material blocker remains. Grouped behavior IDs were expanded for explicit traceability and the root .env.example path was clarified; no contract changed. No source code, branch creation, install, build, test or CI trigger is performed by brief. A separate Transform execution stage follows the accepted plan and its gates. Material out-of-scope or named-contract changes still return to their owning records.
+
+- 2026-12-08T21:55:37+00:00 — Codex: Completed prepared-plan/breakdown checkpoint and accepted technical planning under the requester’s prior explicit standing POC authorization. This is not a claimed subsequent personal approval of this saved revision; the authority and user instruction are preserved in intent/WORK-018. All nine phase/slice/check records remain Backlog; acceptance does not represent implementation or test execution.
