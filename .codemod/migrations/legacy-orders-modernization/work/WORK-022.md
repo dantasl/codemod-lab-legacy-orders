@@ -8,8 +8,8 @@
 | Parent | [WORK-020 — Verify target behavior — Whole migration — System — Migration](WORK-020.md) |
 | State | Backlog |
 | Assignee | Codex |
-| User required | Yes |
-| Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md); [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md); [WORK-021 — Map final behavior and scenario coverage](WORK-021.md) |
+| User required | No |
+| Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md); [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md); [WORK-021 — Map final behavior and scenario coverage](WORK-021.md); [WORK-025](WORK-025.md); [WORK-027](WORK-027.md); [WORK-028](WORK-028.md); [WORK-030](WORK-030.md); [WORK-031](WORK-031.md); [WORK-033](WORK-033.md) |
 
 **Procedure:** codemod:verify-target — skills/verify-target/references/execution.md
 
@@ -44,3 +44,7 @@ Independently execute accepted coverage against one integrated candidate after a
 **Parent:** [Whole-migration verification](WORK-020.md).
 
 **Coverage map:** [WORK-021](WORK-021.md); required prerequisite.
+
+## Current authorization and candidate
+
+2026-12-08T22:46:46+00:00 — Codex: Requester explicitly authorized whole-target independent checks, in-scope repairs and report/README updates. Prior standing POC technical delegation supplies routine review/acceptance authority; no main merge, deploy or schedule change. Exact integrated/published candidate79842b32894a9d66cbabcce49d7524c262acad09; state baseline96eefc1. Independent non-author whole_target_verifier assigned task-only context. Coverage WORK-021 must be saved/reviewed/accepted before WORK-022 execution; parent synthesis waits on accepted children. Existing phase/hosted evidence is input, not final verification. Estimate Unknown; no elapsed effort inferred.

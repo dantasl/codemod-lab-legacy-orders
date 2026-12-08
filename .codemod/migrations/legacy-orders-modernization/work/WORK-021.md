@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Final verification |
 | Parent | [WORK-020 — Verify target behavior — Whole migration — System — Migration](WORK-020.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md); [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md) |
 
 **Procedure:** codemod:verify-target — skills/verify-target/references/records.md#final-verification-placeholders
@@ -44,3 +44,7 @@ Map approved behaviors, journeys and criteria to whole-migration scenarios, asse
 **Mapping:** Not prepared.
 
 **Parent:** [Whole-migration verification](WORK-020.md).
+
+## Current authorization and candidate
+
+2026-12-08T22:46:46+00:00 — Codex: Requester explicitly authorized whole-target independent checks, in-scope repairs and report/README updates. Prior standing POC technical delegation supplies routine review/acceptance authority; no main merge, deploy or schedule change. Exact integrated/published candidate79842b32894a9d66cbabcce49d7524c262acad09; state baseline96eefc1. Independent non-author whole_target_verifier assigned task-only context. Coverage WORK-021 must be saved/reviewed/accepted before WORK-022 execution; parent synthesis waits on accepted children. Existing phase/hosted evidence is input, not final verification. Estimate Unknown; no elapsed effort inferred.
