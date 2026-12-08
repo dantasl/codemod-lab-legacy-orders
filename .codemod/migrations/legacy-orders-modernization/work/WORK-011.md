@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex |
 | User required | Yes |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-012 — Investigate architecture and migration impact](WORK-012.md); [WORK-013 — Identify actors and user journeys](WORK-013.md); [WORK-014 — Investigate maintainability and verification](WORK-014.md); [WORK-015 — Assess security](WORK-015.md) |
@@ -40,3 +40,7 @@ Synthesize reviewed architecture, actors/journeys, maintainability/verification 
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T21:25:01+00:00 — Codex: All four investigation blockers accepted by requester and marked Done. Started synthesis from the accepted results; no new source investigation or target execution.

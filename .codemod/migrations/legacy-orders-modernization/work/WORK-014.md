@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-011 — Assess migration — System — Migration](WORK-011.md) |
-| State | In Review |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-004 — Check source access](WORK-004.md); [WORK-005 — Detect the source stack](WORK-005.md); [WORK-008 — Check source completeness](WORK-008.md) |
 
 **Procedure:** codemod:assess — skills/assess/references/investigations/maintainability-and-verification.md and source-quality.md
@@ -96,3 +96,5 @@ No line count, static observation or 5-test success demonstrates complete parity
 ## Activity
 
 - 2026-12-08 — Codex: Direct source-inspection investigation saved for requester review. No scanner metrics or new tests claimed. Completion authority remains Open; review is required before Done.
+
+- 2026-12-08T21:25:01+00:00 — Requester (recorded by Codex): “I accept the four investigations. Continue with the assessment synthesis, and update the lab report and README on the codemod branch.” Accepted current WORK-012–015 results as saved in f203910; findings remain limited and unrepaired. This acceptance does not approve a behavior catalog or brief.
