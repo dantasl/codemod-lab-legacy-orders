@@ -154,3 +154,9 @@ Codex selected Direct integration as the in-scope low-overhead default. The dest
 ## Stage-scoped delegation — 2026-12-08T21:28:34+00:00
 
 Requester explicitly answered “Delegate these technical completions to Codex” to the behavior-stage question asking whether Codex may complete extraction planning and technical package records after independent review. This overrides the Open technical completion authority only for this behavior-extraction scope. Human approval of the catalog, brief and other existing checkpoints remains required. No desired service behavior or migration constraint changes.
+
+## Proof-of-concept standing authorization — 2026-12-08T21:47:48+00:00
+
+The requester clarified that this is a proof of concept and explicitly requested everything in scope be pre-approved, without waiting for routine input, with all technical completions delegated to Codex. They separately selected “Delegate brief technical completions to Codex.” Codex records this as standing authorization for routine in-scope POC decisions, independent technical reviews/completions and the prepared brief/breakdown after a concrete saved result passes review. This later explicit user instruction overrides earlier stage-only/Open authority and approval pauses for those items. It does not fabricate an executed check, remove independent verification, permit a named contract/identical-invoice regression, or authorize production deployment, cutover or merging main. The current behavior catalog has separate explicit approval.
+
+For this repository-local POC, later source commits are outside the fixed accepted baseline unless separately reconciled. Integration remains codemod/modernize with direct issue integration. Destination for a cumulative review artifact is main; no merge is authorized. Migration records remain authoritative on their separate CodeMod state branch. Existing privacy restrictions apply to every published artifact.

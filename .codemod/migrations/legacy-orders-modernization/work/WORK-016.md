@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | In Review |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-011 — Assess migration — System — Migration](WORK-011.md) |
 
 **Procedure:** codemod:behaviors — skills/behaviors/SKILL.md and skills/behaviors/references/records.md
@@ -56,3 +56,5 @@ Coordinate source behavior extraction and requester approval of the current cata
 - 2026-12-08T21:28:34+00:00 — Codex: Assessment accepted; started requested behavior work. Planning/package technical completion explicitly delegated after independent review; catalog approval remains requester-only.
 
 - 2026-12-08T21:38:33+00:00 — Codex: Catalog saved and source-verified; package/review evidence linked. Submitted all 15 source descriptions and shared details/contracts for requester approval.
+
+- 2026-12-08T21:47:48+00:00 — Requester (recorded by Codex): “I approve all 15 behaviors in the catalog. Continue with the migration brief, and update the lab report and README on the codemod branch.” Approval covers saved catalog at 1da2364d61554dde426e4868a0cd0b2bc00d5f17, including linked details, contracts and qualifications. Source descriptions unchanged.

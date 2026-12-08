@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-018 — Prepare migration brief — System — Migration](WORK-018.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md) |
 
 **Procedure:** codemod:brief — skills/brief/references/planning/target-stack-guidance.md
@@ -40,3 +40,7 @@ Research reusable conventions for Node.js 22, TypeScript, allowed framework, val
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T21:47:48+00:00 — Codex: Started official-source research; brief technical completions explicitly delegated after independent review. No environment setup or implementation.
