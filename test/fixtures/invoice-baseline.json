@@ -1,0 +1,167 @@
+{
+  "baseline": "6068ea38722178b7ddae5ccffa89602c06ec437a",
+  "runtime": "v22.23.2",
+  "results": {
+    "money-boundaries": [
+      {
+        "exit": 0,
+        "stdout": "invoiced 7 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1001\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": 3,\n        \"price\": 19.99\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-1002\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1003\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.01\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1004\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      },\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1005\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1.5,\n        \"price\": 666.675\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1006\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1007\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.33\n      }\n    ],\n    \"invoiced\": true\n  }\n]",
+        "invoices": "[\n  {\n    \"orderId\": \"ORD-1001\",\n    \"subtotal\": 59.97,\n    \"tax\": 4.8,\n    \"total\": 64.77\n  },\n  {\n    \"orderId\": \"ORD-1002\",\n    \"subtotal\": 1000,\n    \"tax\": 80,\n    \"total\": 1080\n  },\n  {\n    \"orderId\": \"ORD-1003\",\n    \"subtotal\": 950.01,\n    \"tax\": 76,\n    \"total\": 1026.01\n  },\n  {\n    \"orderId\": \"ORD-1004\",\n    \"subtotal\": 0.68,\n    \"tax\": 0.05,\n    \"total\": 0.73\n  },\n  {\n    \"orderId\": \"ORD-1005\",\n    \"subtotal\": 950.01,\n    \"tax\": 76,\n    \"total\": 1026.01\n  },\n  {\n    \"orderId\": \"ORD-1006\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  },\n  {\n    \"orderId\": \"ORD-1007\",\n    \"subtotal\": 950.31,\n    \"tax\": 76.03,\n    \"total\": 1026.34\n  }\n]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      },
+      {
+        "exit": 0,
+        "stdout": "invoiced 0 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1001\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": 3,\n        \"price\": 19.99\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-1002\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1003\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.01\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1004\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      },\n      {\n        \"qty\": 1,\n        \"price\": 0.335\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1005\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1.5,\n        \"price\": 666.675\n      }\n    ],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1006\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  },\n  {\n    \"id\": \"ORD-1007\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": 1000.33\n      }\n    ],\n    \"invoiced\": true\n  }\n]",
+        "invoices": "[\n  {\n    \"orderId\": \"ORD-1001\",\n    \"subtotal\": 59.97,\n    \"tax\": 4.8,\n    \"total\": 64.77\n  },\n  {\n    \"orderId\": \"ORD-1002\",\n    \"subtotal\": 1000,\n    \"tax\": 80,\n    \"total\": 1080\n  },\n  {\n    \"orderId\": \"ORD-1003\",\n    \"subtotal\": 950.01,\n    \"tax\": 76,\n    \"total\": 1026.01\n  },\n  {\n    \"orderId\": \"ORD-1004\",\n    \"subtotal\": 0.68,\n    \"tax\": 0.05,\n    \"total\": 0.73\n  },\n  {\n    \"orderId\": \"ORD-1005\",\n    \"subtotal\": 950.01,\n    \"tax\": 76,\n    \"total\": 1026.01\n  },\n  {\n    \"orderId\": \"ORD-1006\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  },\n  {\n    \"orderId\": \"ORD-1007\",\n    \"subtotal\": 950.31,\n    \"tax\": 76.03,\n    \"total\": 1026.34\n  }\n]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "eligibility-append": [
+      {
+        "exit": 0,
+        "stdout": "invoiced 2 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"closed\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-2\",\n    \"status\": \"open\",\n    \"hold\": \"yes\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-3\",\n    \"status\": \"open\",\n    \"invoiced\": 1,\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-4\",\n    \"status\": \"OPEN\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-5\",\n    \"status\": \"open\",\n    \"hold\": 0,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": \"2\",\n        \"price\": \"3.25\",\n        \"sku\": \"legacy\"\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-6\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": -1,\n        \"price\": 2\n      }\n    ]\n  }\n]",
+        "invoices": "[\n  {\n    \"orderId\": \"ORD-5\",\n    \"subtotal\": 9,\n    \"tax\": 0.72,\n    \"total\": 9.72,\n    \"extra\": \"retain\"\n  },\n  {\n    \"orderId\": \"ORD-5\",\n    \"subtotal\": 6.5,\n    \"tax\": 0.52,\n    \"total\": 7.02\n  },\n  {\n    \"orderId\": \"ORD-6\",\n    \"subtotal\": -2,\n    \"tax\": -0.16,\n    \"total\": -2.16\n  }\n]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      },
+      {
+        "exit": 0,
+        "stdout": "invoiced 0 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"closed\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-2\",\n    \"status\": \"open\",\n    \"hold\": \"yes\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-3\",\n    \"status\": \"open\",\n    \"invoiced\": 1,\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-4\",\n    \"status\": \"OPEN\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-5\",\n    \"status\": \"open\",\n    \"hold\": 0,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": \"2\",\n        \"price\": \"3.25\",\n        \"sku\": \"legacy\"\n      }\n    ]\n  },\n  {\n    \"id\": \"ORD-6\",\n    \"status\": \"open\",\n    \"hold\": false,\n    \"invoiced\": true,\n    \"lines\": [\n      {\n        \"qty\": -1,\n        \"price\": 2\n      }\n    ]\n  }\n]",
+        "invoices": "[\n  {\n    \"orderId\": \"ORD-5\",\n    \"subtotal\": 9,\n    \"tax\": 0.72,\n    \"total\": 9.72,\n    \"extra\": \"retain\"\n  },\n  {\n    \"orderId\": \"ORD-5\",\n    \"subtotal\": 6.5,\n    \"tax\": 0.52,\n    \"total\": 7.02\n  },\n  {\n    \"orderId\": \"ORD-6\",\n    \"subtotal\": -2,\n    \"tax\": -0.16,\n    \"total\": -2.16\n  }\n]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "missing-stores": [
+      {
+        "exit": 0,
+        "stdout": "invoiced 0 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[]",
+        "invoices": "[]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "default-paths": [
+      {
+        "exit": 0,
+        "stdout": "invoiced 1 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  }\n]",
+        "invoices": "[\n  {\n    \"orderId\": \"ORD-1\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "defaultOrders": null,
+        "defaultInvoices": null,
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "relative-overrides": [
+      {
+        "exit": 0,
+        "stdout": "invoiced 1 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  }\n]",
+        "invoices": "[\n  {\n    \"orderId\": \"ORD-1\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "corrupt-orders": [
+      {
+        "exit": 1,
+        "stdout": "",
+        "stderr": null,
+        "errorName": "SyntaxError",
+        "errorCode": null,
+        "orders": "{broken",
+        "invoices": "[]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "bad-line-before-save": [
+      {
+        "exit": 1,
+        "stdout": "",
+        "stderr": null,
+        "errorName": "TypeError",
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": []\n  },\n  {\n    \"id\": \"ORD-2\",\n    \"status\": \"open\",\n    \"lines\": null\n  }\n]",
+        "invoices": "[]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "second-save-failure": [
+      {
+        "exit": 1,
+        "stdout": "",
+        "stderr": null,
+        "errorName": "Error",
+        "errorCode": "ENOENT",
+        "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [],\n    \"invoiced\": true\n  }\n]",
+        "invoices": null,
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ],
+    "non-finite-legacy": [
+      {
+        "exit": 0,
+        "stdout": "invoiced 1 orders\n",
+        "stderr": "",
+        "errorName": null,
+        "errorCode": null,
+        "orders": "[\n  {\n    \"id\": \"ORD-1\",\n    \"status\": \"open\",\n    \"lines\": [\n      {\n        \"qty\": 1,\n        \"price\": \"not-a-number\"\n      }\n    ],\n    \"invoiced\": true\n  }\n]",
+        "invoices": "[\n  {\n    \"orderId\": \"ORD-1\",\n    \"subtotal\": null,\n    \"tax\": null,\n    \"total\": null\n  }\n]",
+        "defaultOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "defaultInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]",
+        "callerOrders": "[\n  {\n    \"id\": \"DECOY\",\n    \"status\": \"closed\",\n    \"lines\": []\n  }\n]",
+        "callerInvoices": "[\n  {\n    \"orderId\": \"DECOY\",\n    \"subtotal\": 0,\n    \"tax\": 0,\n    \"total\": 0\n  }\n]"
+      }
+    ]
+  }
+}
