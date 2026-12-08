@@ -15,3 +15,11 @@ The requester explicitly accepted the saved intent and requested preflight. WORK
 ## 2026-12-08 — Preflight recorded
 
 The requested local preflight checked the accepted baseline and full repository boundary. The existing parity harness passed all 5 tests after granting its temporary server permission; target checks remain deferred, and authenticated GitHub CI history could not be read. Source was left unchanged. See WORK-002 through WORK-010 for evidence and gaps.
+
+## 2026-12-08 — Access and Node 22 follow-up
+
+GitHub CLI browser authentication completed as dantasl, stored in the OS keyring. Authenticated GET requests to repos/dantasl/codemod-lab-legacy-orders/actions/runs and commits/main succeeded: 0 Actions runs; main remains 6068ea38722178b7ddae5ccffa89602c06ec437a. Browser inspection independently showed the initial Actions setup page. No CI run exists to inspect or trigger.
+
+The installed nvm runtime v22.23.2 was discovered outside the initial default PATH. Using `source [local nvm initialization script]; nvm use 22; npm test` in the source checkout passed 5/5 tests, 0 failures, reported duration 315.83 ms (npm 10.9.8). This corrects the earlier inference that Node 22 was unavailable. The default system Node remains v26.8.1. No source change or runtime install was needed.
+
+Remaining target compiler/framework validation is deferred until the migration brief defines the target build. External scheduler, Jenkins history, deployment host and finance handoff are not supplied by GitHub access; repository documentation alone does not establish their existence or accessibility. Existing parity tests do not prove whole-output equivalence for a future target.
