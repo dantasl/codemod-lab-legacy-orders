@@ -1,4 +1,4 @@
-Privacy note: machine-local checkout and temporary-root prefixes are redacted. Control-source placeholders are not literal executable paths. Run results, counts, timings and diagnostics are otherwise retained.
+Privacy note: machine-local checkout and temporary-root prefixes are redacted. Control-source placeholders are not literal executable paths. Trailing whitespace on otherwise blank log lines is removed; run results, counts, timings and diagnostic text are otherwise retained.
 
 START 2026-12-08T22:05:28Z
 v22.23.2
@@ -177,10 +177,10 @@ not ok 24 - invoice job skips held orders until released
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + undefined
     - true
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: true

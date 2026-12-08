@@ -28,7 +28,7 @@ All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixtur
 
 Standing in-scope POC technical acceptance delegated to Codex; independent required checks remain. Implementation reviewer must not be its author; verifier is independent of implementation. Code integration: codemod/modernize; destination main for later cumulative review only, not merge. Authoritative records stay on the separate state branch.
 
-No coding branch for this record. Candidate, tests and report are undefined until execution; do not create empty phase/verification reports.
+No coding branch for this record. Execution evidence now identifies candidate d709c019b9d725e0014a6a6bd8f72e8918e06df8 and linked substantive reports below.
 
 ## Result
 

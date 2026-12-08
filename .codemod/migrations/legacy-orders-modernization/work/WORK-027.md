@@ -18,7 +18,7 @@
 
 ## Scope and criteria
 
-Independently check P1 exact candidate against invoice/store/CLI criteria. Not authored by implementer. Check complete bytes/count/flags, threshold/fractional/eligibility/rerun/path/import cases and mixed harness evidence. No target candidate or successful result exists yet.
+Independently check P1 exact candidate against invoice/store/CLI criteria. Not authored by implementer. Check complete bytes/count/flags, threshold/fractional/eligibility/rerun/path/import cases and mixed harness evidence. The executed candidate and results are recorded below.
 
 All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixture isolation and rollback limits in phase P1 of the brief apply. Development checks belong to implementation; aggregate checks follow slice integration; independent verification follows accepted implementation. Do not treat parenthood or a queued issue as execution approval. No production data/schedule/deployment/main merge. All output subject to privacy restrictions.
 
@@ -28,7 +28,7 @@ All entry/exit criteria, V deltas, behavior/journey mappings, exclusions, fixtur
 
 Standing in-scope POC technical acceptance delegated to Codex; independent required checks remain. Implementation reviewer must not be its author; verifier is independent of implementation. Code integration: codemod/modernize; destination main for later cumulative review only, not merge. Authoritative records stay on the separate state branch.
 
-No coding branch for this record. Candidate, tests and report are undefined until execution; do not create empty phase/verification reports.
+No coding branch for this record. Execution evidence now identifies candidate d709c019b9d725e0014a6a6bd8f72e8918e06df8 and linked substantive reports below.
 
 ## Result
 
