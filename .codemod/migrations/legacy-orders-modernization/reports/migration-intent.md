@@ -150,3 +150,7 @@ This confirms “no specific reason beyond the requested modernization.” Contr
 > “no preference”
 
 Codex selected Direct integration as the in-scope low-overhead default. The destination branch remains open.
+
+## Stage-scoped delegation — 2026-12-08T21:28:34+00:00
+
+Requester explicitly answered “Delegate these technical completions to Codex” to the behavior-stage question asking whether Codex may complete extraction planning and technical package records after independent review. This overrides the Open technical completion authority only for this behavior-extraction scope. Human approval of the catalog, brief and other existing checkpoints remains required. No desired service behavior or migration constraint changes.

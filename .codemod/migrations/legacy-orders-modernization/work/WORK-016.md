@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex |
 | User required | Yes |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-011 — Assess migration — System — Migration](WORK-011.md) |
@@ -41,3 +41,7 @@ Coordinate source behavior extraction and requester approval of the current cata
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T21:28:34+00:00 — Codex: Assessment accepted; started requested behavior work. Planning/package technical completion explicitly delegated after independent review; catalog approval remains requester-only.

@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | None |
-| State | In Review |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-012 — Investigate architecture and migration impact](WORK-012.md); [WORK-013 — Identify actors and user journeys](WORK-013.md); [WORK-014 — Investigate maintainability and verification](WORK-014.md); [WORK-015 — Assess security](WORK-015.md) |
 
 **Procedure:** codemod:assess — skills/assess/SKILL.md and skills/assess/references/reporting.md
@@ -54,3 +54,5 @@ Synthesized current WORK-012–015 results from `f203910316c54a836ed265733841f13
 - 2026-12-08T21:25:01+00:00 — Codex: All four investigation blockers accepted by requester and marked Done. Started synthesis from the accepted results; no new source investigation or target execution.
 
 - 2026-12-08T21:26:59+00:00 — Codex: Saved synthesis and linked current accepted evidence. Requester may accept WORK-011 and its migration-assessment report or request corrections.
+
+- 2026-12-08T21:28:34+00:00 — Requester (recorded by Codex): “I accept the assessment synthesis. Continue with the behavior catalog, and update the lab report and README on the codemod branch.” Accepted assessment at e40fbd5a6a991c3768487461b2af676e3e9bd5bc; limitations remain.

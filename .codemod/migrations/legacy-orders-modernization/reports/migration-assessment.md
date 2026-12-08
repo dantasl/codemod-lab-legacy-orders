@@ -2,7 +2,7 @@
 
 **Intent:** [Accepted migration intent](migration-intent.md).
 **Owning work:** [WORK-011 — Assess migration](../work/WORK-011.md).
-**Status:** Synthesis ready for requester review; not yet accepted. **Outcome:** limited.
+**Status:** Accepted by requester. **Outcome:** limited.
 **Synthesis recorded:** 2026-12-08T21:26:59+00:00 (UTC).
 
 ## Executive summary
@@ -163,7 +163,7 @@ No security scanner, history-wide secret scan, exploit campaign, CVE/severity as
 
 | Decision / gap | Owner or route | Consequence |
 | --- | --- | --- |
-| Synthesis acceptance | Requester, WORK-011 | This new synthesis remains In Review; acceptance of its inputs does not accept the new artifact. |
+| Synthesis acceptance | Requester, WORK-011 | Explicitly accepted; see review history below. |
 | HTTP/CLI edge contracts and validation differences | Behavior extraction, requester approval | No unsafe quirk or changed rejection becomes a contract by being described here. |
 | Static admin obligations and containment treatment | Existing intent question / requester | Preserve/remove/harden decision cannot be assumed. |
 | Scheduler, finance handoff, API operator, maintenance owners | Requester or identified operators | Repository-only evidence cannot establish production continuity. |
@@ -172,3 +172,7 @@ No security scanner, history-wide secret scan, exploit campaign, CVE/severity as
 | Ongoing-source reconciliation and final destination branch | Existing intent questions | No baseline advance or destination merge is implied. |
 
 No requirement change is proposed by this synthesis. Findings, recommendations and accepted intent are distinct. Source-readiness supports this assessment; it does not establish full migration readiness. Behaviors, brief, transformation and Verify Target remain unstarted.
+
+## Review history
+
+- 2026-12-08T21:28:34+00:00 — Requester acceptance of the synthesis saved at e40fbd5, recorded by Codex in WORK-011. No source or recommendation content changed by this annotation.

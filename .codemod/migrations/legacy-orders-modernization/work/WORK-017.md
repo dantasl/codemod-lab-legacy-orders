@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-016 — Identify and approve source behaviors — System — Migration](WORK-016.md) |
-| State | Backlog |
+| State | In Progress |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md); [WORK-010 — Build source relationship evidence](WORK-010.md); [WORK-011 — Assess migration — System — Migration](WORK-011.md) |
 
 **Procedure:** codemod:behaviors — skills/behaviors/references/extraction/partitioning.md and skills/behaviors/references/records.md
@@ -40,3 +40,7 @@ Allocate bounded extraction responsibilities using accepted assessment and graph
 ## Result
 
 **Outcome:** not_run
+
+## Activity
+
+- 2026-12-08T21:28:34+00:00 — Codex: Assessment accepted; started requested behavior work. Planning/package technical completion explicitly delegated after independent review; catalog approval remains requester-only.
