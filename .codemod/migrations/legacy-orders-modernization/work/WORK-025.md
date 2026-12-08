@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | None |
-| State | Backlog |
+| State | Done |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-026](WORK-026.md) |
@@ -32,4 +32,9 @@ No coding branch for this record. Candidate, tests and report are undefined unti
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** transformed
+
+**Transformation report:** [P1 invoice/storage pilot](../reports/phase-1-transformation.md).
+**Implementation acceptance checkpoint:** 2026-12-08T22:04:36+00:00 (UTC).
+
+WORK-026 is Done with checks/review/integration evidence; exact integrated candidate d709c019b9d725e0014a6a6bd8f72e8918e06df8. Aggregate reconciles all P1 implementation-owned criteria: typed job/store, original job launcher/default paths, source observation provenance, strict build,26 mixed checks, four meaningful controls, unchanged API/parity/seed files and code publication. No extra cross-slice code exists (one slice). Accepted under standing POC authority. Aggregate Done denotes accepted implementation only; phase exit remains pending independent WORK-027. No whole-migration success claimed.

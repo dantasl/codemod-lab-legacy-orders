@@ -6,7 +6,7 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration |
 | Parent | [WORK-025](WORK-025.md) |
-| State | In Review |
+| State | Done |
 | Assignee | Codex; independent non-author verifier for checks |
 | User required | No |
 | Blocked by | [WORK-001](WORK-001.md); [WORK-018](WORK-018.md); [WORK-016](WORK-016.md); [WORK-004](WORK-004.md); [WORK-010](WORK-010.md) |
@@ -32,9 +32,9 @@ Proposed issue branch `codemod/issue-026-invoice-pilot` → immediate parent `co
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** transformed
 
-**Implementation candidate:** `d709c019b9d725e0014a6a6bd8f72e8918e06df8` on codemod/issue-026-invoice-pilot; awaiting affected independent code re-review before integration/acceptance.
+**Implementation candidate:** `d709c019b9d725e0014a6a6bd8f72e8918e06df8` on codemod/issue-026-invoice-pilot; independently reviewed and direct-integrated/published at the same SHA.
 
 **Source evidence:** Initial9 isolated scenario observations captured from fixed6068ea3 before target port in b65d5148adac6e21a0b8b44671c9dfe9999ded51. Additional1000.33 tax-base boundary and refined stderr/path observations were subsequently recaptured from that same pinned source, not derived from target. Capture script/fixtures/golden strings are in candidate Git. Successful stdout/stderr and store bytes are exact; failed-process native stack text is normalized to exception class/filesystem code, with exit/stdout/state retained. No raw machine paths published.
 
@@ -42,7 +42,7 @@ Proposed issue branch `codemod/issue-026-invoice-pilot` → immediate parent `co
 
 **Meaningful controls:** Disposable running copies with9%tax, successful stderr diagnostic, ignored ORDERS_DB and cwd-relative default all completed job execution and triggered the intended exact-output assertion. Original compiled candidate remained untouched; real checks passed after the controls. These expected failures are not target regressions.
 
-**Independent review findings:** [Initial review](../reports/p1-code-review-initial.md) at65b999e identified CR-P1-01 discarded successful stderr and CR-P1-02 coincident path fixtures. Repaired in af9ddd58a3a031be8c3c45ffcd5742318a07993c and d709c019b9d725e0014a6a6bd8f72e8918e06df8; affected re-review pending. No production arithmetic/storage defect was found. Application code unchanged by these test-mechanism repairs.
+**Independent review findings:** [Initial review](../reports/p1-code-review-initial.md) at65b999e identified CR-P1-01 discarded successful stderr and CR-P1-02 coincident path fixtures. Repaired in af9ddd58a3a031be8c3c45ffcd5742318a07993c and d709c019b9d725e0014a6a6bd8f72e8918e06df8; [Affected re-review](../reports/p1-code-rereview.md) resolved both findings at2026-12-08T22:02:50Z; no production defect/new material finding. No production arithmetic/storage defect was found. Application code unchanged by these test-mechanism repairs.
 
 **Boundaries:** API server/source store/config, original parity harness and tracked seed data are byte-unchanged against baseline. P1 adds typed store/config-independent job, compile tooling/lockfile, original-path launcher, synthetic characterization/comparison/control checks and P1 README. No Express/API/security/CI implementation, production writes, scheduler execution or whole-target verification.
 
@@ -51,3 +51,8 @@ Proposed issue branch `codemod/issue-026-invoice-pilot` → immediate parent `co
 - 2026-12-08T21:57:12+00:00 — Codex: Started P1 pilot. Verified direct integration feasible via repository push permission and empty remote pilot/integration refs. Baseline and integration parent6068ea3; preserved source checkout untracked packages. Work estimate Unknown. Capture source observations before target edits, then implement and independently review.
 
 - 2026-12-08T22:03:12+00:00 — Codex: Closed implementation work checkpoint and handed corrected candidate for independent review. Exact active/idle split Unknown; waiting on review is not treated as active coding.
+
+## Git delivery history
+
+- Repository https://github.com/dantasl/codemod-lab-legacy-orders.git. Head codemod/issue-026-invoice-pilot; immediate parent codemod/modernize. Source/base6068ea38722178b7ddae5ccffa89602c06ec437a. Tested/reviewed candidate d709c019b9d725e0014a6a6bd8f72e8918e06df8. Scoped issue branch published; direct integration used, no issue PR required. Expected-parent check passed, fast-forward integration produced the identical d709c01 candidate and remote result matched. No state-record history inherited, no main merge or deployment.
+- 2026-12-08T22:04:36+00:00 — Codex accepted implementation under standing delegation after tests/review and verified publication. WORK-026 Done. Independent WORK-027 still required for phase exit.
