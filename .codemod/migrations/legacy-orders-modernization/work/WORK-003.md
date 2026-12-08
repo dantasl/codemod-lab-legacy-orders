@@ -6,9 +6,9 @@
 | Migration | [Legacy orders modernization](../README.md) |
 | Group | Migration readiness |
 | Parent | [WORK-002 — Preflight — System — Migration](WORK-002.md) |
-| State | In Progress |
+| State | Done |
 | Assignee | Codex |
-| User required | Yes |
+| User required | No |
 | Blocked by | [WORK-001 — Define migration intent](WORK-001.md) |
 
 **Procedure:** codemod:preflight — skills/preflight/references/checks/workflow-access.md.
@@ -41,4 +41,24 @@ Verify this task can load CodeMod skills and read/write the bound Git records an
 
 ## Result
 
-**Outcome:** not_run
+**Outcome:** passed
+
+**Check time:** 2026-12-08T20:59:39Z.
+
+**Runtime:** Local macOS host (Darwin 27.2.0). The record task ran from the Git state worktree at [record checkout], branch codex/codemod/state/legacy-orders-modernization. This check did not inspect or execute the source.
+
+**Evidence and operations:**
+
+- Read the bound Git migration home, accepted intent, and execution environment from commit caf5eab8379a86e7f9389cd0390d3a3bdd7f02f9; the migration report files and state branch are readable.
+- Saved and read back substantive migration records in the selected Git report store. Current result is recorded on WORK-003; the provider is Git and no separate report store is configured.
+- Read the active CodeMod manifest at [CodeMod package]/.codex-plugin/plugin.json: name codemod, version [CodeMod version redacted]. distribution.json reports mode distribution, plugin_version [CodeMod version redacted], dirty false, source commit [CodeMod package revision redacted]. The expected version matches.
+- Confirmed codemod, workflow, initialize, status, preflight, assess, behaviors, brief, transform, and verify-target SKILL.md files are all readable and non-empty under the same package root. The files were loaded from that package during this workflow.
+- Intent lists extra migration skills as Open. Open enables no extra skills; none are required or installed.
+- Local Git state was clean before this result save. No remote read, push, installation, or source operation was performed. Command durations were not measured.
+
+**Review and acceptance:** The requester explicitly directed this preflight under the saved agent-led arrangement. Codex reviewed the access evidence and completed this routine check. This does not accept the behavior catalog or migration brief.
+
+## Activity
+
+- 2026-12-08 — Codex: Workflow access passed. The CodeMod package/version, ten required skill files, and local Git record/report reads are verified. Eligible preflight checks may proceed.
+
