@@ -44,3 +44,7 @@ npm run invoice --silent
 GET /orders lists orders. POST /orders/:id/hold and POST /orders/:id/release require the configured key in x-api-key. Only the server needs API_KEY. PORT defaults to 3000. The job uses TAX_RATE as a fraction, default 0.08. Paths default to data/orders.json and data/invoices.json in the application directory. Both programs write files. Run one writer at a time and restore both files together after a partial save.
 
 Malformed JSON and null bodies receive 400. Empty requests and missing or falsy lines retain the empty-order default. Nonstandard customer or line shapes generate a warning without changing the accepted input. Such lines can still produce null amounts or stop invoicing. See the [invoice examples](pilot/README.md). The lab documents in docs describe the original exercise.
+
+## Continuous integration
+
+[Orders contract](.github/workflows/orders.yml) declares the same locked installation, build and three required test commands on Node.js 22. It selects both compiled entry points and uses a generated key for each test run. No deployment is configured. Local execution of these commands does not exercise GitHub-hosted runners.
