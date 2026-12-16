@@ -1,18 +1,54 @@
 # Legacy Orders · CodeMod migration lab
 
-An evidence-led modernization of a small orders API and nightly invoice job, using OpenAI Codex and CodeMod. Follow the same service from legacy JavaScript to **Node.js 22, TypeScript and Express 5**, with its HTTP API, job CLI and invoice output checked throughout.
+Two experiments modernized the same [orders API and nightly invoice job](https://github.com/dantasl/codemod-lab-legacy-orders/tree/6068ea38722178b7ddae5ccffa89602c06ec437a) to **Node.js 22, TypeScript and Express 5**. Both passed the original five tests unchanged. The legacy runtime stays on `main` so you can inspect either implementation independently.
+
+**[Compare both runs](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/docs/COMPARISON.md)** · [Token breakdown](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/docs/usage.csv) · [Run 1 report](https://github.com/dantasl/codemod-lab-legacy-orders/blob/d0ba43dcefad93fbdc7286e5b49b2562e7fe35c1/docs/LAB-REPORT.md#run-closeout) · [Run 2 report](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/docs/LAB-REPORT.md)
+
+## Experiment index
+
+Internal lab, sample app. Times and tokens cover each migration through the response reporting whole-target verification, including additional agents.
+
+| | Run 1 · Dec 8, 2026 | Run 2 · Dec 15, 2026 |
+| --- | --- | --- |
+| Recorded model and effort | `gpt-6-luna` → `gpt-6.1-sol` · medium | `gpt-6.3-astra` · high |
+| Workflow | 3 phases · 12 additional agents · hosted CI | 2 phases · 5 additional agents · local CI checks |
+| Distinct checks passed | 58 (46 committed + 12 supplemental) | 27 (21 committed + 6 supplemental) |
+| Wall time | 2h 45m 26s | 36m 50s |
+| Processed tokens | 101,519,078 | 22,697,358 |
+| Uncached input | 1,349,039 | 505,890 |
+| Output | 492,087 | 100,258 |
+| Explore | [Target](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codemod/modernize) · [Evidence](https://github.com/dantasl/codemod-lab-legacy-orders/tree/d0ba43dcefad93fbdc7286e5b49b2562e7fe35c1) · [PR #1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) | [Target](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codemod/run-2/target) · [Evidence](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-run-2) · [Verification](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/.codemod/migrations/legacy-orders-6068ea3/reports/target-verification.md) |
+
+Run 2 processed **77.6% fewer tokens**, mostly from less cached input. The runs differed in validation policy, test scope, publication work, model settings and number of agents. The [comparison](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/docs/COMPARISON.md) separates cached input, uncached input, output and later closeout work. Token counts alone cannot establish a cost saving or isolate the model’s effect.
+
+## Run 2 · Compatibility and invoice precision
+
+At exactly 1,000.00, the invoice totaled **1,080.00**. At 1,000.01, the 5% discount applied and the invoice totaled **1,026.01**. In a disposable copy, changing `>` to `>=` reduced the first total by 54.00. The [amount assertion](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/.codemod/migrations/legacy-orders-6068ea3/evidence/final/control.txt) caught the regression. All 21 committed tests passed again after restoration.
+
+| Run 2 branch | What to inspect |
+| --- | --- |
+| [`codemod/run-2/invoice-pilot`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codemod/run-2/invoice-pilot) | TypeScript invoice job, shared JSON storage and threshold checks |
+| [`codemod/run-2/express-api`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codemod/run-2/express-api) | Express 5 API, compatible input handling and external configuration |
+| [`codemod/run-2/target`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codemod/run-2/target) | Cumulative application and workflow · [Build and run](https://github.com/dantasl/codemod-lab-legacy-orders/blob/b056cf2d0dbb54db023a79642130f85281bb36f5/README.md) |
+| [`codex/codemod/state/legacy-orders-run-2`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-run-2) | [Lab report](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/docs/LAB-REPORT.md) · [Results](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/docs/RESULTS.md) · [30 completed records](https://github.com/dantasl/codemod-lab-legacy-orders/blob/114d5379aeda270e42a2da7dfb0d35f06e6174bd/.codemod/migrations/legacy-orders-6068ea3/README.md) |
+
+Run 2 was accepted locally at `5092765`. Its [public counterpart](https://github.com/dantasl/codemod-lab-legacy-orders/tree/b056cf2d0dbb54db023a79642130f85281bb36f5) has the same Git tree. Publication followed closeout. The first run’s branches, original report and PR remain separate.
+
+## Run 1 · Original migration
+
+The guide below covers the first experiment, including its compatibility launchers, stricter request validation and hosted checks.
 
 [Read the lab report](https://github.com/dantasl/codemod-lab-legacy-orders/blob/codex/codemod/state/legacy-orders-modernization/docs/LAB-REPORT.md#whole-target-verification-iteration) · [Explore the target](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codemod/modernize) · [Review the migration PR](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) · [Browse the evidence](https://github.com/dantasl/codemod-lab-legacy-orders/tree/codex/codemod/state/legacy-orders-modernization)
 
 [![Target checks](https://github.com/dantasl/codemod-lab-legacy-orders/actions/workflows/ci.yml/badge.svg?branch=codemod%2Fmodernize)](https://github.com/dantasl/codemod-lab-legacy-orders/actions/workflows/ci.yml?query=branch%3Acodemod%2Fmodernize)
 
-## Start here
+### Start here
 
 **The migration is deliberately unmerged into `main`.** This default branch keeps the legacy runtime alongside this repository guide. Run the modernized service from `codemod/modernize`; use the phase branches to inspect earlier checkpoints and the separate records branch to read decisions, approvals and original outputs.
 
 The phase checkpoints are already incorporated into the cumulative target branch. They are preserved as historical snapshots, rather than outstanding features that need individual merges. [PR #1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) is the single cumulative review into `main`, ready for review and still unmerged.
 
-## Before and after
+### Before and after
 
 | Area | Legacy baseline | Modernized target |
 | --- | --- | --- |
@@ -25,7 +61,7 @@ The phase checkpoints are already incorporated into the cumulative target branch
 
 The fixed source is [`6068ea3`](https://github.com/dantasl/codemod-lab-legacy-orders/tree/6068ea38722178b7ddae5ccffa89602c06ec437a). Later presentation edits to `main` do not change that migration baseline.
 
-## Branch guide
+### Branch guide
 
 | Branch | What to inspect | Checkpoint / relationship |
 | --- | --- | --- |
@@ -38,7 +74,7 @@ The fixed source is [`6068ea3`](https://github.com/dantasl/codemod-lab-legacy-or
 
 Compare the implementation steps: [baseline → P1](https://github.com/dantasl/codemod-lab-legacy-orders/compare/6068ea38722178b7ddae5ccffa89602c06ec437a...d709c019b9d725e0014a6a6bd8f72e8918e06df8) · [P1 → P2](https://github.com/dantasl/codemod-lab-legacy-orders/compare/d709c019b9d725e0014a6a6bd8f72e8918e06df8...4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c) · [P2 → P3](https://github.com/dantasl/codemod-lab-legacy-orders/compare/4b921e6e0e2dc8b176ce9dcd8e2ac2a18d546c7c...79842b32894a9d66cbabcce49d7524c262acad09).
 
-## Verification and evidence
+### Verification and evidence
 
 Whole-target verification was independently run and accepted on **`840ce044c0fda0b171820d13c7c27fa76859158f`**:
 
@@ -57,9 +93,9 @@ Whole-target verification was independently run and accepted on **`840ce044c0fda
 | [Migration home](https://github.com/dantasl/codemod-lab-legacy-orders/blob/codex/codemod/state/legacy-orders-modernization/.codemod/migrations/legacy-orders-modernization/README.md) | Accepted intent, assessment, approved catalog, phased brief and work index |
 | [Target handover](https://github.com/dantasl/codemod-lab-legacy-orders/blob/codemod/modernize/docs/HANDOVER.md) | Build/configuration instructions, CI controls and operational boundaries |
 
-This is a repository-local proof of concept. Verification does not establish production scheduler/finance delivery, stronger two-file transaction or concurrent-writer guarantees, deployment, or migration-wide administrative closure. The application has not been merged into `main` or deployed.
+This is a repository-local proof of concept. Verification does not establish production scheduler/finance delivery, stronger two-file transaction or concurrent-writer guarantees, or deployment readiness. The [Run 1 closeout](https://github.com/dantasl/codemod-lab-legacy-orders/blob/d0ba43dcefad93fbdc7286e5b49b2562e7fe35c1/docs/LAB-REPORT.md#run-closeout) records administrative completion. The Run 1 application has not been merged into `main` or deployed.
 
-## Try the modernized target
+### Try the modernized target
 
 Use **Node.js 22**, then check out the target branch:
 
@@ -82,6 +118,6 @@ SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
 
 API: `GET /health`, `GET /orders`, `POST /orders`, `GET /orders/:id`, `POST /orders/:id/hold`, `POST /orders/:id/release`. Hold/release requires `x-api-key`; read/create behavior is preserved.
 
-## About the lab materials
+### About the lab materials
 
 [Original runbook](https://github.com/dantasl/codemod-lab-legacy-orders/blob/6068ea38722178b7ddae5ccffa89602c06ec437a/docs/RUNBOOK.md) and [results worksheet](https://github.com/dantasl/codemod-lab-legacy-orders/blob/6068ea38722178b7ddae5ccffa89602c06ec437a/docs/RESULTS.md) are the starting lab materials. The completed run evidence lives in the linked lab report and records branch. Worksheet blanks and suggested timings are not measured results from this run.
