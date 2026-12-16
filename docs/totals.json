@@ -1,0 +1,54 @@
+{
+  "1verification": {
+    "input": 101026991,
+    "cached_input": 99677952,
+    "uncached_input": 1349039,
+    "output": 492087,
+    "reasoning_in_output": 173842,
+    "total": 101519078,
+    "coordinator": 77043053,
+    "workers": 24476025,
+    "worker_count": 12,
+    "wall_seconds": 9926.002,
+    "turn_seconds": 8847.563
+  },
+  "1closure": {
+    "input": 110098039,
+    "cached_input": 108677376,
+    "uncached_input": 1420663,
+    "output": 532414,
+    "reasoning_in_output": 191717,
+    "total": 110630453,
+    "coordinator": 86154428,
+    "workers": 24476025,
+    "worker_count": 12,
+    "wall_seconds": 11779.967,
+    "turn_seconds": 9835.018
+  },
+  "2verification": {
+    "input": 22597100,
+    "cached_input": 22091210,
+    "uncached_input": 505890,
+    "output": 100258,
+    "reasoning_in_output": 4460,
+    "total": 22697358,
+    "coordinator": 19807829,
+    "workers": 2889529,
+    "worker_count": 5,
+    "wall_seconds": 2210.141,
+    "turn_seconds": 1802.227
+  },
+  "2closure": {
+    "input": 23665136,
+    "cached_input": 23147908,
+    "uncached_input": 517228,
+    "output": 102778,
+    "reasoning_in_output": 4507,
+    "total": 23767914,
+    "coordinator": 20878385,
+    "workers": 2889529,
+    "worker_count": 5,
+    "wall_seconds": 2408.501,
+    "turn_seconds": 1861.082
+  }
+}

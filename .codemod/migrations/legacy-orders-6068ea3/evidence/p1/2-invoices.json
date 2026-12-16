@@ -1,0 +1,14 @@
+[
+  {
+    "orderId": "ORD-1001",
+    "subtotal": 1000,
+    "tax": 80,
+    "total": 1080
+  },
+  {
+    "orderId": "ORD-1002",
+    "subtotal": 950.01,
+    "tax": 76,
+    "total": 1026.01
+  }
+]

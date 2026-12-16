@@ -1,0 +1,36 @@
+cd <scratch>
+mkdir -p capability; cd capability
+node -v; npm -v
+echo '{"private":true,"dependencies":{"express":"5.3.0"},"devDependencies":{"@types/express":"5.0.6","typescript":"5.9.3","@types/node":"22.20.7"}}' > package.json
+npm install --offline --no-audit --no-fund --ignore-scripts
+cat > check.ts <<'EOF'
+import express = require("express");
+import {strict as assert} from "node:assert";
+const app = express();
+app.get('/ready',(_,res)=>res.json({ok:true}));
+const srv = app.listen(0,'127.0.0.1',async ()=>{
+ try {
+ const addr=srv.address();assert(addr&&typeof addr!=='string');
+ const r=await fetch('http://127.0.0.1:'+addr.port+'/ready');
+ assert.equal(r.status,200);const body=await r.json();assert.deepEqual(body,{ok:true});console.log('GET /ready',r.status,body);
+ } finally {srv.close();}
+});
+EOF
+./node_modules/.bin/tsc --strict --target ES2022 --module Node16 check.ts
+npm ls --depth=0
+node check.js
+
+Exit 0
+Wed Dec 16 02:39:34 UTC 2026
+v22.23.2
+10.9.8
+
+added 77 packages in 539ms
+capability@ <scratch>/capability
+├── @types/express@5.0.6
+├── @types/node@22.20.7
+├── express@5.3.0
+└── typescript@5.9.3
+
+GET /ready 200 { ok: true }
+Wed Dec 16 02:39:36 UTC 2026

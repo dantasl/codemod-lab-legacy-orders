@@ -1,0 +1,68 @@
+> legacy-orders@1.4.2 test:pilot
+> node --test pilot/checks.cjs
+
+TAP version 13
+# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI
+ok 1 - T1/T2: strict threshold, exact bytes, flags and repeat CLI
+  ---
+  duration_ms: 394.1985
+  type: 'test'
+  ...
+# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]
+# Subtest: line rounding, separate tax base, separate total rounding and empty lines
+ok 2 - line rounding, separate tax base, separate total rounding and empty lines
+  ---
+  duration_ms: 43.544042
+  type: 'test'
+  ...
+# Subtest: eligibility depends on order flags, with existing invoices and later release
+ok 3 - eligibility depends on order flags, with existing invoices and later release
+  ---
+  duration_ms: 81.832458
+  type: 'test'
+  ...
+# Subtest: missing files load empty and both stores are written on a zero-count run
+ok 4 - missing files load empty and both stores are written on a zero-count run
+  ---
+  duration_ms: 40.988625
+  type: 'test'
+  ...
+# Subtest: bad JSON or a calculation failure writes neither store
+ok 5 - bad JSON or a calculation failure writes neither store
+  ---
+  duration_ms: 111.179125
+  type: 'test'
+  ...
+# Subtest: failed second write leaves the order marked and prints no count
+ok 6 - failed second write leaves the order marked and prints no count
+  ---
+  duration_ms: 30.382334
+  type: 'test'
+  ...
+# Subtest: ID generation starts above 1000 and skips gaps
+ok 7 - ID generation starts above 1000 and skips gaps
+  ---
+  duration_ms: 0.630542
+  type: 'test'
+  ...
+# Subtest: default paths point to application data even when launched from another directory
+ok 8 - default paths point to application data even when launched from another directory
+  ---
+  duration_ms: 35.277334
+  type: 'test'
+  ...
+# Subtest: external tax rate including zero and rejection of invalid configuration
+ok 9 - external tax rate including zero and rejection of invalid configuration
+  ---
+  duration_ms: 72.830833
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 857.852208

@@ -1,0 +1,206 @@
+Candidate 4b4a955bdf2056419cfc979ed0bb34a41661af58 from git archive. Offline npm ci --ignore-scripts, npm run build, npm run test:pilot and npm test. Scratch path omitted.
+Wed Dec 16 02:35:07 UTC 2026
+v22.23.2
+10.9.8
+
+added 3 packages in 207ms
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+52ba858f9360d2c8a03ce8f107ea5a889c28105ede32110ec84010be8bf9b2aa  src/jobs/invoice.ts
+b7d94b6c67aec8b4ecd788a67e1701fa802369c63328efd1cc71e6fccfc28d77  dist/jobs/invoice.js
+ea366e0c9a2c88a7dc738b0169981f0398e6b9991431cbb9fe9ced906bd4d1cb  pilot/checks.cjs
+91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b  test/parity.test.js
+fe9629f4e05192b4d47c2dae8fe92790c14c1dac483df07d71f7d703ecb7a4c5  package-lock.json
+Legacy HTTP node server.js and built CLI node dist/jobs/invoice.js
+
+> legacy-orders@1.4.2 test:pilot
+> node --test pilot/checks.cjs
+
+TAP version 13
+# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI
+ok 1 - T1/T2: strict threshold, exact bytes, flags and repeat CLI
+  ---
+  duration_ms: 449.878792
+  type: 'test'
+  ...
+# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]
+# Subtest: line rounding, separate tax base, separate total rounding and empty lines
+ok 2 - line rounding, separate tax base, separate total rounding and empty lines
+  ---
+  duration_ms: 49.493042
+  type: 'test'
+  ...
+# Subtest: eligibility depends on order flags, with existing invoices and later release
+ok 3 - eligibility depends on order flags, with existing invoices and later release
+  ---
+  duration_ms: 66.925792
+  type: 'test'
+  ...
+# Subtest: missing files load empty and both stores are written on a zero-count run
+ok 4 - missing files load empty and both stores are written on a zero-count run
+  ---
+  duration_ms: 31.847709
+  type: 'test'
+  ...
+# Subtest: bad JSON or a calculation failure writes neither store
+ok 5 - bad JSON or a calculation failure writes neither store
+  ---
+  duration_ms: 119.475833
+  type: 'test'
+  ...
+# Subtest: failed second write leaves the order marked and prints no count
+ok 6 - failed second write leaves the order marked and prints no count
+  ---
+  duration_ms: 40.898417
+  type: 'test'
+  ...
+# Subtest: ID generation starts above 1000 and skips gaps
+ok 7 - ID generation starts above 1000 and skips gaps
+  ---
+  duration_ms: 0.742
+  type: 'test'
+  ...
+# Subtest: default paths point to application data even when launched from another directory
+ok 8 - default paths point to application data even when launched from another directory
+  ---
+  duration_ms: 44.12375
+  type: 'test'
+  ...
+# Subtest: external tax rate including zero and rejection of invalid configuration
+ok 9 - external tax rate including zero and rejection of invalid configuration
+  ---
+  duration_ms: 75.649708
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 936.485333
+
+> legacy-orders@1.4.2 test
+> JOB_CMD="${JOB_CMD:-node dist/jobs/invoice.js}" node --test test/parity.test.js
+
+TAP version 13
+# Subtest: places an order as open, not held, not invoiced
+ok 1 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 117.243459
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 2 - hold and release require the API key
+  ---
+  duration_ms: 1.723417
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 3 - invoice job skips held orders until released
+  ---
+  duration_ms: 86.83225
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 4 - invoice totals match finance rules
+  ---
+  duration_ms: 0.475583
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 5 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 6.248959
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 284.7175
+16a8d6c6f773ddf14ce5565ccc415e50d47c5e3291e48978569e1afb93289ee1  <temporary-root>/orders-wqFbLY/invoices.json
+[
+  {
+    "orderId": "ORD-1001",
+    "subtotal": 59.97,
+    "tax": 4.8,
+    "total": 64.77
+  },
+  {
+    "orderId": "ORD-1002",
+    "subtotal": 1140,
+    "tax": 91.2,
+    "total": 1231.2
+  }
+]
+## codex/codemod/legacy-orders-6068ea3-invoice-store
+<temporary-root>
+Wed Dec 16 02:35:10 UTC 2026
+
+Follow-up in the pilot checkout with overrides unset, then the isolated sample commands in pilot/README.md
+Wed Dec 16 02:35:30 UTC 2026
+
+> legacy-orders@1.4.2 test
+> JOB_CMD="${JOB_CMD:-node dist/jobs/invoice.js}" node --test test/parity.test.js
+
+TAP version 13
+# Subtest: places an order as open, not held, not invoiced
+ok 1 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 114.291834
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 2 - hold and release require the API key
+  ---
+  duration_ms: 2.758833
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 3 - invoice job skips held orders until released
+  ---
+  duration_ms: 89.800375
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 4 - invoice totals match finance rules
+  ---
+  duration_ms: 0.449667
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 5 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.675708
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 275.192791
+invoiced 1 orders
+[
+  {
+    "orderId": "ORD-1001",
+    "subtotal": 59.97,
+    "tax": 4.8,
+    "total": 64.77
+  }
+]
+invoiced 0 orders
+## codex/codemod/legacy-orders-6068ea3-invoice-store
+Wed Dec 16 02:35:30 UTC 2026

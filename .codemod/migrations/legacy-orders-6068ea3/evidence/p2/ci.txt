@@ -1,0 +1,507 @@
+export PATH="<node-22-bin>:$PATH"
+export npm_config_offline=true npm_config_update_notifier=false
+set -e
+mkdir <scratch>/ci
+echo 5092765ee7abbe62d8c9677ad6e5a6bb85546e7f
+git archive 5092765ee7abbe62d8c9677ad6e5a6bb85546e7f | tar -x -C <scratch>/ci
+cd <scratch>/ci
+node -v; npm -v; ruby -v
+shasum -a 256 .github/workflows/orders.yml package-lock.json
+ruby -ryaml -rdigest - <<'RB'
+flow=YAML.load_file('.github/workflows/orders.yml')
+job=flow.fetch('jobs').fetch('check')
+steps=job.fetch('steps')
+raise unless flow['on']==['push','pull_request'] && flow['permissions']=={'contents'=>'read'}
+raise unless steps[1].fetch('with')['node-version']=='22'
+raise unless steps.none?{|step| step['continue-on-error'] || step['if']}
+env=job.fetch('env')
+raise unless env=={'SERVER_CMD'=>'node dist/server.js','JOB_CMD'=>'node dist/jobs/invoice.js','TAX_RATE'=>'0.08'}
+commands=steps.map{|s|s['run']}.compact
+raise unless commands==['npm ci --ignore-scripts','npm run build','npm run test:pilot','npm run test:api','npm test']
+def run_steps(env, commands)
+  commands.each do |cmd|
+    puts "run #{cmd}"
+    system(env, 'bash', '-eo', 'pipefail', '-c', cmd)
+    return $?.exitstatus unless $?.success?
+  end
+  0
+end
+raise unless run_steps(env, commands)==0
+file='test/parity.test.js'
+original=File.binread(file)
+puts Digest::SHA256.hexdigest(original)
+begin
+  bad=original.sub('[4.8, 64.77]', '[4.8, 64.78]')
+  raise if bad==original
+  File.binwrite(file,bad)
+  status=run_steps(env,commands.last(1))
+  puts "control exit #{status}"
+  raise unless status==1
+ensure
+  File.binwrite(file,original)
+  raise unless File.binread(file)==original
+  puts "restored #{Digest::SHA256.file(file).hexdigest}"
+end
+raise unless run_steps(env,commands)==0
+RB
+
+Transcript · exit 0
+Wed Dec 16 02:43:32 UTC 2026
+5092765ee7abbe62d8c9677ad6e5a6bb85546e7f
+v22.23.2
+10.9.8
+ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]
+4acc6e84b1c078c857a5a4d36626efdd4e01ab55e2d2e7991984d99c44f0f423  .github/workflows/orders.yml
+851fc054c356dfc1fed34054997c85e64cd58d881cf38f000a677eeb3dc5d485  package-lock.json
+run npm ci --ignore-scripts
+
+added 77 packages, and audited 78 packages in 442ms
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+run npm run build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+run npm run test:pilot
+
+> legacy-orders@1.4.2 test:pilot
+> node --test pilot/checks.cjs
+
+TAP version 13
+# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI
+ok 1 - T1/T2: strict threshold, exact bytes, flags and repeat CLI
+  ---
+  duration_ms: 439.781375
+  type: 'test'
+  ...
+# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]
+# Subtest: line rounding, separate tax base, separate total rounding and empty lines
+ok 2 - line rounding, separate tax base, separate total rounding and empty lines
+  ---
+  duration_ms: 37.324583
+  type: 'test'
+  ...
+# Subtest: eligibility depends on order flags, with existing invoices and later release
+ok 3 - eligibility depends on order flags, with existing invoices and later release
+  ---
+  duration_ms: 76.581458
+  type: 'test'
+  ...
+# Subtest: missing files load empty and both stores are written on a zero-count run
+ok 4 - missing files load empty and both stores are written on a zero-count run
+  ---
+  duration_ms: 39.515625
+  type: 'test'
+  ...
+# Subtest: bad JSON or a calculation failure writes neither store
+ok 5 - bad JSON or a calculation failure writes neither store
+  ---
+  duration_ms: 121.135292
+  type: 'test'
+  ...
+# Subtest: failed second write leaves the order marked and prints no count
+ok 6 - failed second write leaves the order marked and prints no count
+  ---
+  duration_ms: 39.244958
+  type: 'test'
+  ...
+# Subtest: ID generation starts above 1000 and skips gaps
+ok 7 - ID generation starts above 1000 and skips gaps
+  ---
+  duration_ms: 0.724458
+  type: 'test'
+  ...
+# Subtest: default paths point to application data even when launched from another directory
+ok 8 - default paths point to application data even when launched from another directory
+  ---
+  duration_ms: 43.178333
+  type: 'test'
+  ...
+# Subtest: external tax rate including zero and rejection of invalid configuration
+ok 9 - external tax rate including zero and rejection of invalid configuration
+  ---
+  duration_ms: 75.493084
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 928.12
+run npm run test:api
+
+> legacy-orders@1.4.2 test:api
+> node --test checks/api.cjs
+
+TAP version 13
+# Subtest: health ignores method, query and broken storage, static responses preserve bytes
+ok 1 - health ignores method, query and broken storage, static responses preserve bytes
+  ---
+  duration_ms: 29.004709
+  type: 'test'
+  ...
+# Subtest: list order, first exact match, repeated separators and 404 precedence
+ok 2 - list order, first exact match, repeated separators and 404 precedence
+  ---
+  duration_ms: 15.84
+  type: 'test'
+  ...
+# Subtest: creation overrides state, uses max suffix and persists before responding
+ok 3 - creation overrides state, uses max suffix and persists before responding
+  ---
+  duration_ms: 8.065916
+  type: 'test'
+  ...
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Subtest: malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+ok 4 - malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+  ---
+  duration_ms: 25.307875
+  type: 'test'
+  ...
+# Subtest: both actions look up before auth and reject missing and incorrect keys before conflict
+ok 5 - both actions look up before auth and reject missing and incorrect keys before conflict
+  ---
+  duration_ms: 21.08525
+  type: 'test'
+  ...
+# Subtest: repeated hold, skipped run, release, billing, conflict and repeated release
+ok 6 - repeated hold, skipped run, release, billing, conflict and repeated release
+  ---
+  duration_ms: 138.143666
+  type: 'test'
+  ...
+# Subtest: API requires a key and validates port configuration at startup
+ok 7 - API requires a key and validates port configuration at startup
+  ---
+  duration_ms: 134.778291
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 462.82675
+run npm test
+
+> legacy-orders@1.4.2 test
+> API_KEY_UNDER_TEST="${API_KEY_UNDER_TEST:-$(node -p 'crypto.randomUUID()')}" SERVER_CMD="${SERVER_CMD:-node dist/server.js}" JOB_CMD="${JOB_CMD:-node dist/jobs/invoice.js}" node --test test/parity.test.js
+
+TAP version 13
+# Subtest: places an order as open, not held, not invoiced
+ok 1 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 114.589041
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 2 - hold and release require the API key
+  ---
+  duration_ms: 1.852209
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 3 - invoice job skips held orders until released
+  ---
+  duration_ms: 88.044791
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 4 - invoice totals match finance rules
+  ---
+  duration_ms: 0.411541
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 5 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.966166
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 277.575334
+91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b
+run npm test
+
+> legacy-orders@1.4.2 test
+> API_KEY_UNDER_TEST="${API_KEY_UNDER_TEST:-$(node -p 'crypto.randomUUID()')}" SERVER_CMD="${SERVER_CMD:-node dist/server.js}" JOB_CMD="${JOB_CMD:-node dist/jobs/invoice.js}" node --test test/parity.test.js
+
+TAP version 13
+# Subtest: places an order as open, not held, not invoiced
+ok 1 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 111.749625
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 2 - hold and release require the API key
+  ---
+  duration_ms: 2.934416
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 3 - invoice job skips held orders until released
+  ---
+  duration_ms: 90.251541
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+not ok 4 - invoice totals match finance rules
+  ---
+  duration_ms: 0.864292
+  type: 'test'
+  location: '<scratch>/ci/test/parity.test.js:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        4.8,
+    +   64.77
+    -   64.78
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 4.8
+    1: 64.78
+  actual:
+    0: 4.8
+    1: 64.77
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<scratch>/ci/test/parity.test.js:85:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 5 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.841666
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 274.874583
+control exit 1
+restored 91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b
+run npm ci --ignore-scripts
+
+added 77 packages, and audited 78 packages in 317ms
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+run npm run build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+run npm run test:pilot
+
+> legacy-orders@1.4.2 test:pilot
+> node --test pilot/checks.cjs
+
+TAP version 13
+# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI
+ok 1 - T1/T2: strict threshold, exact bytes, flags and repeat CLI
+  ---
+  duration_ms: 381.064333
+  type: 'test'
+  ...
+# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]
+# Subtest: line rounding, separate tax base, separate total rounding and empty lines
+ok 2 - line rounding, separate tax base, separate total rounding and empty lines
+  ---
+  duration_ms: 39.2015
+  type: 'test'
+  ...
+# Subtest: eligibility depends on order flags, with existing invoices and later release
+ok 3 - eligibility depends on order flags, with existing invoices and later release
+  ---
+  duration_ms: 81.576542
+  type: 'test'
+  ...
+# Subtest: missing files load empty and both stores are written on a zero-count run
+ok 4 - missing files load empty and both stores are written on a zero-count run
+  ---
+  duration_ms: 39.437041
+  type: 'test'
+  ...
+# Subtest: bad JSON or a calculation failure writes neither store
+ok 5 - bad JSON or a calculation failure writes neither store
+  ---
+  duration_ms: 101.575958
+  type: 'test'
+  ...
+# Subtest: failed second write leaves the order marked and prints no count
+ok 6 - failed second write leaves the order marked and prints no count
+  ---
+  duration_ms: 31.471167
+  type: 'test'
+  ...
+# Subtest: ID generation starts above 1000 and skips gaps
+ok 7 - ID generation starts above 1000 and skips gaps
+  ---
+  duration_ms: 0.678209
+  type: 'test'
+  ...
+# Subtest: default paths point to application data even when launched from another directory
+ok 8 - default paths point to application data even when launched from another directory
+  ---
+  duration_ms: 34.744959
+  type: 'test'
+  ...
+# Subtest: external tax rate including zero and rejection of invalid configuration
+ok 9 - external tax rate including zero and rejection of invalid configuration
+  ---
+  duration_ms: 66.88875
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 828.127458
+run npm run test:api
+
+> legacy-orders@1.4.2 test:api
+> node --test checks/api.cjs
+
+TAP version 13
+# Subtest: health ignores method, query and broken storage, static responses preserve bytes
+ok 1 - health ignores method, query and broken storage, static responses preserve bytes
+  ---
+  duration_ms: 22.86025
+  type: 'test'
+  ...
+# Subtest: list order, first exact match, repeated separators and 404 precedence
+ok 2 - list order, first exact match, repeated separators and 404 precedence
+  ---
+  duration_ms: 18.359667
+  type: 'test'
+  ...
+# Subtest: creation overrides state, uses max suffix and persists before responding
+ok 3 - creation overrides state, uses max suffix and persists before responding
+  ---
+  duration_ms: 7.876667
+  type: 'test'
+  ...
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Subtest: malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+ok 4 - malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+  ---
+  duration_ms: 25.253459
+  type: 'test'
+  ...
+# Subtest: both actions look up before auth and reject missing and incorrect keys before conflict
+ok 5 - both actions look up before auth and reject missing and incorrect keys before conflict
+  ---
+  duration_ms: 20.435167
+  type: 'test'
+  ...
+# Subtest: repeated hold, skipped run, release, billing, conflict and repeated release
+ok 6 - repeated hold, skipped run, release, billing, conflict and repeated release
+  ---
+  duration_ms: 138.620167
+  type: 'test'
+  ...
+# Subtest: API requires a key and validates port configuration at startup
+ok 7 - API requires a key and validates port configuration at startup
+  ---
+  duration_ms: 140.803291
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 455.615041
+run npm test
+
+> legacy-orders@1.4.2 test
+> API_KEY_UNDER_TEST="${API_KEY_UNDER_TEST:-$(node -p 'crypto.randomUUID()')}" SERVER_CMD="${SERVER_CMD:-node dist/server.js}" JOB_CMD="${JOB_CMD:-node dist/jobs/invoice.js}" node --test test/parity.test.js
+
+TAP version 13
+# Subtest: places an order as open, not held, not invoiced
+ok 1 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 113.247
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 2 - hold and release require the API key
+  ---
+  duration_ms: 1.82275
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 3 - invoice job skips held orders until released
+  ---
+  duration_ms: 94.039291
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 4 - invoice totals match finance rules
+  ---
+  duration_ms: 0.415833
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 5 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 6.092542
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 272.750708
+Wed Dec 16 02:43:41 UTC 2026

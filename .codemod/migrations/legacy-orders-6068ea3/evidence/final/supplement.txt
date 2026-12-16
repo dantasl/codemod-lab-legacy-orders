@@ -1,0 +1,194 @@
+2026-12-16T02:46:49.367Z supplement <scratch>/app node v22.23.2 darwin arm64 27.2.0 <scratch>/fixtures/fixture
+2026-12-16T02:46:49.377Z All 19 tracked files match git blobs at 5092765ee7abbe62d8c9677ad6e5a6bb85546e7f
+2026-12-16T02:46:49.377Z npm --version
+10.9.8
+2026-12-16T02:46:49.496Z exit 0 signal null elapsed_ms 119
+2026-12-16T02:46:49.496Z node --test <scratch>/evidence/additional.cjs
+TAP version 13
+# initial [{"id":"ORD-1001","status":"open","hold":false,"invoiced":false,"lines":[{"qty":1,"price":1000}]},{"id":"ORD-1002","status":"open","hold":false,"invoiced":false,"lines":[{"qty":1,"price":1000.01}]}] []
+# npm run invoice --silent {"status":0,"stdout":"invoiced 2 orders\\n","stderr":""}
+# bytes 189 sha256 42f2ffc5f490faf0a5d1d2ed4647edbd2abebe96a8b2e9a1f7d3450b294cce34 ledger [
+#   {
+#     "orderId": "ORD-1001",
+#     "subtotal": 1000,
+#     "tax": 80,
+#     "total": 1080
+#   },
+#   {
+#     "orderId": "ORD-1002",
+#     "subtotal": 950.01,
+#     "tax": 76,
+#     "total": 1026.01
+#   }
+# ] orders [
+#   {
+#     "id": "ORD-1001",
+#     "status": "open",
+#     "hold": false,
+#     "invoiced": true,
+#     "lines": [
+#       {
+#         "qty": 1,
+#         "price": 1000
+#       }
+#     ]
+#   },
+#   {
+#     "id": "ORD-1002",
+#     "status": "open",
+#     "hold": false,
+#     "invoiced": true,
+#     "lines": [
+#       {
+#         "qty": 1,
+#         "price": 1000.01
+#       }
+#     ]
+#   }
+# ]
+# npm run invoice --silent {"status":0,"stdout":"invoiced 0 orders\\n","stderr":""}
+# bytes 189 sha256 42f2ffc5f490faf0a5d1d2ed4647edbd2abebe96a8b2e9a1f7d3450b294cce34 ledger [
+#   {
+#     "orderId": "ORD-1001",
+#     "subtotal": 1000,
+#     "tax": 80,
+#     "total": 1080
+#   },
+#   {
+#     "orderId": "ORD-1002",
+#     "subtotal": 950.01,
+#     "tax": 76,
+#     "total": 1026.01
+#   }
+# ] orders [
+#   {
+#     "id": "ORD-1001",
+#     "status": "open",
+#     "hold": false,
+#     "invoiced": true,
+#     "lines": [
+#       {
+#         "qty": 1,
+#         "price": 1000
+#       }
+#     ]
+#   },
+#   {
+#     "id": "ORD-1002",
+#     "status": "open",
+#     "hold": false,
+#     "invoiced": true,
+#     "lines": [
+#       {
+#         "qty": 1,
+#         "price": 1000.01
+#       }
+#     ]
+#   }
+# ]
+# npm run invoice --silent {"status":1,"stdout":"","stderr":"node:fs:2430\\n    return binding.writeFileUtf8(\\n                   ^\\n\\nError: ENOENT: no such file or directory, open '<scratch>/fixtures/fixture/fixture/absent/orders.json'\\n    at writeFileSync (node:fs:2430:20)\\n    at Object.save (<scratch>/app/dist/lib/store.js:16:41)\\n    at run (<scratch>/app/dist/jobs/invoice.js:37:20)\\n    at Object.<anonymous> (<scratch>/app/dist/jobs/invoice.js:42:29)\\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {\\n  errno: -2,\\n  code: 'ENOENT',\\n  syscall: 'open',\\n  path: '<scratch>/fixtures/fixture/fixture/absent/orders.json'\\n}\\n\\nNode.js v22.23.2\\n"}
+# Subtest: V1 keyless CLI cash amounts and exact T1/T2 bytes after each run
+ok 1 - V1 keyless CLI cash amounts and exact T1/T2 bytes after each run
+  ---
+  duration_ms: 329.434875
+  type: 'test'
+  ...
+# Subtest: V2 first save ENOENT leaves compact invoices untouched
+ok 2 - V2 first save ENOENT leaves compact invoices untouched
+  ---
+  duration_ms: 161.318667
+  type: 'test'
+  ...
+# default
+# > legacy-orders@1.4.2 start
+# > node dist/server.js
+# orders listening on 3000
+# PATCH /health?q 200 application/json {"ok":true,"version":"1.4.2"}
+# GET /static/admin.html?x 200 null 235621060f947f5e7f2c69cfb19b926bdb2174ec914b8b95697b71d1873eae26
+# GET /static/missing 404 null 907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9
+# Subtest: V3 npm start defaults to 3000 with broken storage, static bytes and exact plain 404
+ok 3 - V3 npm start defaults to 3000 with broken storage, static bytes and exact plain 404
+  ---
+  duration_ms: 247.900833
+  type: 'test'
+  ...
+# configured
+# > legacy-orders@1.4.2 start
+# > node dist/server.js
+# orders listening on 31471
+# GET /Orders 404 application/json {"error":"not found"}
+# GET /health/ 404 application/json {"error":"not found"}
+# GET /orders/ORD-1022/missing 404 application/json {"error":"not found"}
+# POST /orders/ORD-1022/release 200 application/json {"id":"ORD-1022","status":"closed","hold":false,"invoiced":true,"lines":[{"qty":1,"price":99}],"extra":"kept"}
+# POST /orders/ORD-1022/release 200 application/json {"id":"ORD-1022","status":"closed","hold":false,"invoiced":true,"lines":[{"qty":1,"price":99}],"extra":"kept"}
+# npm run invoice --silent {"status":0,"stdout":"invoiced 0 orders\\n","stderr":""}
+# Subtest: V4 configured npm start, generic errors and release of held closed billed order
+ok 4 - V4 configured npm start, generic errors and release of held closed billed order
+  ---
+  duration_ms: 358.5855
+  type: 'test'
+  ...
+# configured
+# > legacy-orders@1.4.2 start
+# > node dist/server.js
+# orders listening on 31472
+# POST /orders 201 application/json {"id":"ORD-1001","customer":"Café","lines":[{"qty":3,"price":19.99}],"status":"open","hold":false,"invoiced":false,"createdAt":"2026-12-16T02:46:50.869Z"}
+# time window 1797389210865 1797389210869 1797389210871
+# warning count 0 no payload in warnings
+# POST /orders 201 application/json {"id":"ORD-1002","customer":{"field":"marker-A"},"lines":[],"status":"open","hold":false,"invoiced":false,"createdAt":"2026-12-16T02:46:50.945Z"}
+# time window 1797389210943 1797389210945 1797389210946
+# warning count 1 no payload in warnings
+# POST /orders 201 application/json {"id":"ORD-1003","customer":"marker-B","lines":[{"qty":2}],"status":"open","hold":false,"invoiced":false,"createdAt":"2026-12-16T02:46:51.020Z"}
+# time window 1797389211018 1797389211020 1797389211021
+# warning count 2 no payload in warnings
+# npm run invoice --silent {"status":0,"stdout":"invoiced 3 orders\\n","stderr":""}
+# [
+#   {
+#     "orderId": "ORD-1001",
+#     "subtotal": 59.97,
+#     "tax": 4.8,
+#     "total": 64.77
+#   },
+#   {
+#     "orderId": "ORD-1002",
+#     "subtotal": 0,
+#     "tax": 0,
+#     "total": 0
+#   },
+#   {
+#     "orderId": "ORD-1003",
+#     "subtotal": null,
+#     "tax": null,
+#     "total": null
+#   }
+# ]
+# Subtest: V5 timestamp, UTF-8, arbitrary content type, silent valid shape, sanitized warnings and missing price
+ok 5 - V5 timestamp, UTF-8, arbitrary content type, silent valid shape, sanitized warnings and missing price
+  ---
+  duration_ms: 598.866875
+  type: 'test'
+  ...
+# configured
+# > legacy-orders@1.4.2 start
+# > node dist/server.js
+# orders listening on 31473
+# GET /orders 200 application/json []
+# POST /orders 400 application/json {"error":"bad json"}
+# Subtest: V6 valid POST with missing parent directory returns 400 bad json and no created row
+ok 6 - V6 valid POST with missing parent directory returns 400 bad json and no created row
+  ---
+  duration_ms: 194.434916
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1941.50625
+2026-12-16T02:46:51.477Z exit 0 signal null elapsed_ms 1981
+2026-12-16T02:46:51.478Z All 19 tracked files match git blobs at 5092765ee7abbe62d8c9677ad6e5a6bb85546e7f
+2026-12-16T02:46:51.478Z supplement complete

@@ -1,0 +1,276 @@
+2026-12-16T02:45:51.395Z clean <scratch>/app node v22.23.2 darwin arm64 27.2.0 <scratch>/fixtures/fixture
+2026-12-16T02:45:51.398Z All 19 tracked files match git blobs at 5092765ee7abbe62d8c9677ad6e5a6bb85546e7f
+2026-12-16T02:45:51.398Z npm --version
+10.9.8
+2026-12-16T02:45:51.490Z exit 0 signal null elapsed_ms 92
+2026-12-16T02:45:51.490Z npm ci --ignore-scripts
+
+added 77 packages, and audited 78 packages in 281ms
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+2026-12-16T02:45:51.913Z exit 0 signal null elapsed_ms 423
+2026-12-16T02:45:51.913Z npm ls --depth=0
+legacy-orders@1.4.2 <scratch>/app
++-- @types/express@5.0.6
++-- @types/node@22.20.7
++-- express@5.3.0
+`-- typescript@5.9.3
+
+2026-12-16T02:45:52.078Z exit 0 signal null elapsed_ms 165
+2026-12-16T02:45:52.079Z /usr/bin/ruby -ryaml -rjson -e puts JSON.generate(YAML.safe_load(File.read(".github/workflows/orders.yml")))
+{"name":"Orders contract","on":["push","pull_request"],"permissions":{"contents":"read"},"jobs":{"check":{"runs-on":"ubuntu-latest","timeout-minutes":10,"env":{"SERVER_CMD":"node dist/server.js","JOB_CMD":"node dist/jobs/invoice.js","TAX_RATE":"0.08"},"steps":[{"uses":"actions/checkout@v4","with":{"persist-credentials":false}},{"uses":"actions/setup-node@v4","with":{"node-version":"22"}},{"run":"npm ci --ignore-scripts"},{"run":"npm run build"},{"run":"npm run test:pilot"},{"run":"npm run test:api"},{"run":"npm test"}]}}}
+2026-12-16T02:45:52.184Z exit 0 signal null elapsed_ms 105
+2026-12-16T02:45:52.184Z npm run build
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+2026-12-16T02:45:53.465Z exit 0 signal null elapsed_ms 1281
+compiled sha256 [
+  [
+    'config.js',
+    '3c3f8e724a66f60eec0a4510d97e782cc023604c5bec0ca759b68234c2d399fe'
+  ],
+  [
+    'jobs/invoice.js',
+    'b7d94b6c67aec8b4ecd788a67e1701fa802369c63328efd1cc71e6fccfc28d77'
+  ],
+  [
+    'lib/store.js',
+    'bca49f687a7cb062400c859b8f95c99702f6dc066a4656a3d0114addab489f46'
+  ],
+  [
+    'server.js',
+    'dd3222b02de98424991665ef19c431bcfcdb015eca1b87707340ff0720683722'
+  ]
+]
+2026-12-16T02:45:53.465Z npm run test:pilot
+
+> legacy-orders@1.4.2 test:pilot
+> node --test pilot/checks.cjs
+
+TAP version 13
+# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI
+ok 1 - T1/T2: strict threshold, exact bytes, flags and repeat CLI
+  ---
+  duration_ms: 414.05125
+  type: 'test'
+  ...
+# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]
+# Subtest: line rounding, separate tax base, separate total rounding and empty lines
+ok 2 - line rounding, separate tax base, separate total rounding and empty lines
+  ---
+  duration_ms: 35.695209
+  type: 'test'
+  ...
+# Subtest: eligibility depends on order flags, with existing invoices and later release
+ok 3 - eligibility depends on order flags, with existing invoices and later release
+  ---
+  duration_ms: 74.3315
+  type: 'test'
+  ...
+# Subtest: missing files load empty and both stores are written on a zero-count run
+ok 4 - missing files load empty and both stores are written on a zero-count run
+  ---
+  duration_ms: 37.488959
+  type: 'test'
+  ...
+# Subtest: bad JSON or a calculation failure writes neither store
+ok 5 - bad JSON or a calculation failure writes neither store
+  ---
+  duration_ms: 126.003416
+  type: 'test'
+  ...
+# Subtest: failed second write leaves the order marked and prints no count
+ok 6 - failed second write leaves the order marked and prints no count
+  ---
+  duration_ms: 31.882625
+  type: 'test'
+  ...
+# Subtest: ID generation starts above 1000 and skips gaps
+ok 7 - ID generation starts above 1000 and skips gaps
+  ---
+  duration_ms: 0.949458
+  type: 'test'
+  ...
+# Subtest: default paths point to application data even when launched from another directory
+ok 8 - default paths point to application data even when launched from another directory
+  ---
+  duration_ms: 33.54125
+  type: 'test'
+  ...
+# Subtest: external tax rate including zero and rejection of invalid configuration
+ok 9 - external tax rate including zero and rejection of invalid configuration
+  ---
+  duration_ms: 66.054625
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 868.616291
+2026-12-16T02:45:54.489Z exit 0 signal null elapsed_ms 1024
+2026-12-16T02:45:54.489Z npm run test:api
+
+> legacy-orders@1.4.2 test:api
+> node --test checks/api.cjs
+
+TAP version 13
+# Subtest: health ignores method, query and broken storage, static responses preserve bytes
+ok 1 - health ignores method, query and broken storage, static responses preserve bytes
+  ---
+  duration_ms: 25.96875
+  type: 'test'
+  ...
+# Subtest: list order, first exact match, repeated separators and 404 precedence
+ok 2 - list order, first exact match, repeated separators and 404 precedence
+  ---
+  duration_ms: 15.814709
+  type: 'test'
+  ...
+# Subtest: creation overrides state, uses max suffix and persists before responding
+ok 3 - creation overrides state, uses max suffix and persists before responding
+  ---
+  duration_ms: 7.028667
+  type: 'test'
+  ...
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Subtest: malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+ok 4 - malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+  ---
+  duration_ms: 25.231375
+  type: 'test'
+  ...
+# Subtest: both actions look up before auth and reject missing and incorrect keys before conflict
+ok 5 - both actions look up before auth and reject missing and incorrect keys before conflict
+  ---
+  duration_ms: 18.3865
+  type: 'test'
+  ...
+# Subtest: repeated hold, skipped run, release, billing, conflict and repeated release
+ok 6 - repeated hold, skipped run, release, billing, conflict and repeated release
+  ---
+  duration_ms: 105.263958
+  type: 'test'
+  ...
+# Subtest: API requires a key and validates port configuration at startup
+ok 7 - API requires a key and validates port configuration at startup
+  ---
+  duration_ms: 118.866
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 408.761834
+2026-12-16T02:45:55.043Z exit 0 signal null elapsed_ms 554
+2026-12-16T02:45:55.043Z npm test
+
+> legacy-orders@1.4.2 test
+> API_KEY_UNDER_TEST="${API_KEY_UNDER_TEST:-$(node -p 'crypto.randomUUID()')}" SERVER_CMD="${SERVER_CMD:-node dist/server.js}" JOB_CMD="${JOB_CMD:-node dist/jobs/invoice.js}" node --test test/parity.test.js
+
+TAP version 13
+# Subtest: places an order as open, not held, not invoiced
+ok 1 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 115.856041
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 2 - hold and release require the API key
+  ---
+  duration_ms: 1.801208
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 3 - invoice job skips held orders until released
+  ---
+  duration_ms: 87.959542
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 4 - invoice totals match finance rules
+  ---
+  duration_ms: 0.463791
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 5 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 6.080625
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 274.622583
+2026-12-16T02:45:55.517Z exit 0 signal null elapsed_ms 474
+H post-state [
+  {
+    "id": "ORD-1001",
+    "customer": "Acme",
+    "lines": [
+      {
+        "sku": "A",
+        "qty": 3,
+        "price": 19.99
+      }
+    ],
+    "status": "open",
+    "hold": false,
+    "invoiced": true,
+    "createdAt": "2026-12-16T02:45:55.405Z"
+  },
+  {
+    "id": "ORD-1002",
+    "customer": "Birch",
+    "lines": [
+      {
+        "sku": "B",
+        "qty": 2,
+        "price": 600
+      }
+    ],
+    "status": "open",
+    "hold": false,
+    "invoiced": true,
+    "createdAt": "2026-12-16T02:45:55.411Z"
+  }
+]
+H invoices bytes 191 sha256 16a8d6c6f773ddf14ce5565ccc415e50d47c5e3291e48978569e1afb93289ee1
+[
+  {
+    "orderId": "ORD-1001",
+    "subtotal": 59.97,
+    "tax": 4.8,
+    "total": 64.77
+  },
+  {
+    "orderId": "ORD-1002",
+    "subtotal": 1140,
+    "tax": 91.2,
+    "total": 1231.2
+  }
+]
+2026-12-16T02:45:55.518Z All 19 tracked files match git blobs at 5092765ee7abbe62d8c9677ad6e5a6bb85546e7f
+2026-12-16T02:45:55.518Z clean complete

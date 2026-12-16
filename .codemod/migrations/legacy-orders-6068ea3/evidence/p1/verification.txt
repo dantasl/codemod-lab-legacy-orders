@@ -1,0 +1,71 @@
+2026-12-16T02:35:42.615307+00:00 git archive 4b4a955bdf2056419cfc979ed0bb34a41661af58
+2026-12-16T02:35:42.733927+00:00 node node -v
+2026-12-16T02:35:42.763296+00:00 node exit 0
+2026-12-16T02:35:42.763323+00:00 v22.23.2
+2026-12-16T02:35:42.763333+00:00 npm npm -v
+2026-12-16T02:35:42.847730+00:00 npm exit 0
+2026-12-16T02:35:42.847759+00:00 10.9.8
+2026-12-16T02:35:42.847768+00:00 deps npm ls --all
+2026-12-16T02:35:43.076678+00:00 deps exit 0
+2026-12-16T02:35:43.076712+00:00 legacy-orders@1.4.2 <scratch>/run/app
++-- @types/node@22.20.7
+| `-- undici-types@6.21.0
+`-- typescript@5.9.3
+2026-12-16T02:35:43.076725+00:00 tsc node_modules/.bin/tsc -v
+2026-12-16T02:35:43.296735+00:00 tsc exit 0
+2026-12-16T02:35:43.296774+00:00 Version 5.9.3
+2026-12-16T02:35:43.296868+00:00 initial-build npm run build
+2026-12-16T02:35:44.215043+00:00 initial-build exit 0
+2026-12-16T02:35:44.216248+00:00 initial TS 52ba858f9360d2c8a03ce8f107ea5a889c28105ede32110ec84010be8bf9b2aa JS b7d94b6c67aec8b4ecd788a67e1701fa802369c63328efd1cc71e6fccfc28d77
+2026-12-16T02:35:44.216264+00:00 initial-pilot npm run test:pilot
+2026-12-16T02:35:45.217889+00:00 initial-pilot exit 0
+2026-12-16T02:35:45.217933+00:00 initial ['# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI', '# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]', '# Subtest: line rounding, separate tax base, separate total rounding and empty lines', '# Subtest: eligibility depends on order flags, with existing invoices and later release', '# Subtest: missing files load empty and both stores are written on a zero-count run', '# Subtest: bad JSON or a calculation failure writes neither store', '# Subtest: failed second write leaves the order marked and prints no count', '# Subtest: ID generation starts above 1000 and skips gaps', '# Subtest: default paths point to application data even when launched from another directory', '# Subtest: external tax rate including zero and rejection of invalid configuration', '# tests 9', '# suites 0', '# pass 9', '# fail 0', '# cancelled 0', '# skipped 0', '# todo 0', '# duration_ms 857.852208']
+2026-12-16T02:35:45.218798+00:00 initial input hashes 262228e70b9bf953e7d375b2a92f701f1f2992adcc2365bc79f981a61bf14dd4 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-12-16T02:35:45.218810+00:00 initial-1 npm run invoice --silent
+2026-12-16T02:35:45.375370+00:00 initial-1 exit 0
+2026-12-16T02:35:45.376042+00:00 initial 1 stdout b'invoiced 2 orders\n' stderr b'' invoices [{'orderId': 'ORD-1001', 'subtotal': 1000, 'tax': 80, 'total': 1080}, {'orderId': 'ORD-1002', 'subtotal': 950.01, 'tax': 76, 'total': 1026.01}] flags [True, True] 42f2ffc5f490faf0a5d1d2ed4647edbd2abebe96a8b2e9a1f7d3450b294cce34
+2026-12-16T02:35:45.376270+00:00 initial-2 npm run invoice --silent
+2026-12-16T02:35:45.490002+00:00 initial-2 exit 0
+2026-12-16T02:35:45.490556+00:00 initial 2 stdout b'invoiced 0 orders\n' stderr b'' invoices [{'orderId': 'ORD-1001', 'subtotal': 1000, 'tax': 80, 'total': 1080}, {'orderId': 'ORD-1002', 'subtotal': 950.01, 'tax': 76, 'total': 1026.01}] flags [True, True] 42f2ffc5f490faf0a5d1d2ed4647edbd2abebe96a8b2e9a1f7d3450b294cce34
+2026-12-16T02:35:45.490989+00:00 probe-build npm run build
+2026-12-16T02:35:46.420030+00:00 probe-build exit 0
+2026-12-16T02:35:46.421159+00:00 probe TS e04d56b51d590269dee6dc4c7e6e41352705995d7ab55092953befec17e29464 JS 3e16e2c7e606778f6b230755f7d4c1cde37aaa85adac77246512af42eca05328
+2026-12-16T02:35:46.422123+00:00 probe input hashes 262228e70b9bf953e7d375b2a92f701f1f2992adcc2365bc79f981a61bf14dd4 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-12-16T02:35:46.422143+00:00 probe-1 npm run invoice --silent
+2026-12-16T02:35:46.565245+00:00 probe-1 exit 0
+2026-12-16T02:35:46.565845+00:00 probe 1 stdout b'invoiced 2 orders\n' stderr b'' invoices [{'orderId': 'ORD-1001', 'subtotal': 950, 'tax': 76, 'total': 1026}, {'orderId': 'ORD-1002', 'subtotal': 950.01, 'tax': 76, 'total': 1026.01}] flags [True, True] d98f870af221c13e8e95c7e322ff79615a04dabfa4e4cd651b52dc863b2ae377
+2026-12-16T02:35:46.566035+00:00 probe-2 npm run invoice --silent
+2026-12-16T02:35:46.709292+00:00 probe-2 exit 0
+2026-12-16T02:35:46.709869+00:00 probe 2 stdout b'invoiced 0 orders\n' stderr b'' invoices [{'orderId': 'ORD-1001', 'subtotal': 950, 'tax': 76, 'total': 1026}, {'orderId': 'ORD-1002', 'subtotal': 950.01, 'tax': 76, 'total': 1026.01}] flags [True, True] d98f870af221c13e8e95c7e322ff79615a04dabfa4e4cd651b52dc863b2ae377
+2026-12-16T02:35:46.710037+00:00 probe-pilot npm run test:pilot
+2026-12-16T02:35:47.561012+00:00 probe-pilot exit 1
+2026-12-16T02:35:47.561058+00:00 probe ['# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI', '# Observed invoices [{"orderId":"ORD-1001","subtotal":950,"tax":76,"total":1026},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]', '# Subtest: line rounding, separate tax base, separate total rounding and empty lines', '# Subtest: eligibility depends on order flags, with existing invoices and later release', '# Subtest: missing files load empty and both stores are written on a zero-count run', '# Subtest: bad JSON or a calculation failure writes neither store', '# Subtest: failed second write leaves the order marked and prints no count', '# Subtest: ID generation starts above 1000 and skips gaps', '# Subtest: default paths point to application data even when launched from another directory', '# Subtest: external tax rate including zero and rejection of invalid configuration', '# tests 9', '# suites 0', '# pass 8', '# fail 1', '# cancelled 0', '# skipped 0', '# todo 0', '# duration_ms 703.709208']
+2026-12-16T02:35:47.561356+00:00 restored-build npm run build
+2026-12-16T02:35:48.509096+00:00 restored-build exit 0
+2026-12-16T02:35:48.510261+00:00 restored TS 52ba858f9360d2c8a03ce8f107ea5a889c28105ede32110ec84010be8bf9b2aa JS b7d94b6c67aec8b4ecd788a67e1701fa802369c63328efd1cc71e6fccfc28d77
+2026-12-16T02:35:48.510282+00:00 all hashes restored
+2026-12-16T02:35:48.510293+00:00 restored-pilot npm run test:pilot
+2026-12-16T02:35:49.517559+00:00 restored-pilot exit 0
+2026-12-16T02:35:49.517603+00:00 restored ['# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI', '# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]', '# Subtest: line rounding, separate tax base, separate total rounding and empty lines', '# Subtest: eligibility depends on order flags, with existing invoices and later release', '# Subtest: missing files load empty and both stores are written on a zero-count run', '# Subtest: bad JSON or a calculation failure writes neither store', '# Subtest: failed second write leaves the order marked and prints no count', '# Subtest: ID generation starts above 1000 and skips gaps', '# Subtest: default paths point to application data even when launched from another directory', '# Subtest: external tax rate including zero and rejection of invalid configuration', '# tests 9', '# suites 0', '# pass 9', '# fail 0', '# cancelled 0', '# skipped 0', '# todo 0', '# duration_ms 855.700708']
+2026-12-16T02:35:49.518552+00:00 restored input hashes 262228e70b9bf953e7d375b2a92f701f1f2992adcc2365bc79f981a61bf14dd4 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-12-16T02:35:49.518569+00:00 restored-1 npm run invoice --silent
+2026-12-16T02:35:49.647516+00:00 restored-1 exit 0
+2026-12-16T02:35:49.648042+00:00 restored 1 stdout b'invoiced 2 orders\n' stderr b'' invoices [{'orderId': 'ORD-1001', 'subtotal': 1000, 'tax': 80, 'total': 1080}, {'orderId': 'ORD-1002', 'subtotal': 950.01, 'tax': 76, 'total': 1026.01}] flags [True, True] 42f2ffc5f490faf0a5d1d2ed4647edbd2abebe96a8b2e9a1f7d3450b294cce34
+2026-12-16T02:35:49.648220+00:00 restored-2 npm run invoice --silent
+2026-12-16T02:35:49.778284+00:00 restored-2 exit 0
+2026-12-16T02:35:49.778878+00:00 restored 2 stdout b'invoiced 0 orders\n' stderr b'' invoices [{'orderId': 'ORD-1001', 'subtotal': 1000, 'tax': 80, 'total': 1080}, {'orderId': 'ORD-1002', 'subtotal': 950.01, 'tax': 76, 'total': 1026.01}] flags [True, True] 42f2ffc5f490faf0a5d1d2ed4647edbd2abebe96a8b2e9a1f7d3450b294cce34
+2026-12-16T02:35:49.803731+00:00 original candidate invoice source unchanged
+2026-12-16T02:35:49.804079+00:00 missing-price npm run invoice --silent
+2026-12-16T02:35:49.950254+00:00 missing-price exit 0
+2026-12-16T02:35:49.950356+00:00 b'invoiced 1 orders\n' [
+  {
+    "orderId": "missing-price",
+    "subtotal": null,
+    "tax": null,
+    "total": null
+  }
+]
+2026-12-16T02:35:49.950568+00:00 failed-first-save npm run invoice --silent
+2026-12-16T02:35:50.098858+00:00 failed-first-save exit 1
+2026-12-16T02:35:50.098941+00:00 first save error ENOENT, no stdout, existing invoices untouched
+2026-12-16T02:35:50.098949+00:00 checks complete

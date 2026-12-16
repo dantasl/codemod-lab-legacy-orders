@@ -1,0 +1,15 @@
+{
+  "dist/config.js": "5642d546c0d93121a08d8450b40b2e9ad59c3b526cb43df81e50e00499f39207",
+  "dist/jobs/invoice.js": "3e16e2c7e606778f6b230755f7d4c1cde37aaa85adac77246512af42eca05328",
+  "dist/lib/store.js": "bca49f687a7cb062400c859b8f95c99702f6dc066a4656a3d0114addab489f46",
+  "pilot/README.md": "383b3bedc3d5ce3599c0055d0a9dfe8af6856a032f997c067f4b01fd99cae875",
+  "pilot/checks.cjs": "ea366e0c9a2c88a7dc738b0169981f0398e6b9991431cbb9fe9ced906bd4d1cb",
+  "src/config.ts": "bb7e53538b1fa866a33da7816e36ec88ffe91eca22c14c6ae6832fe632323d93",
+  "src/jobs/invoice.ts": "e04d56b51d590269dee6dc4c7e6e41352705995d7ab55092953befec17e29464",
+  "src/lib/store.ts": "928ef624b0a9cd0b93ac7c7621a3b40cd8faeb1512bd8bab92c659fabe3ab698",
+  "tsconfig.json": "6fddb4ede2e5196cc127270bba80746e7fd77df5eea075b42675461e21f8db0a",
+  "package.json": "a97d94784ef100b4cd08c942bd9b523a0ec22b4dc31131589b557a50fbd0dd83",
+  "package-lock.json": "fe9629f4e05192b4d47c2dae8fe92790c14c1dac483df07d71f7d703ecb7a4c5",
+  "data/orders.json": "bbad179a43e5e8f22c5ac8d00479e6441f0fff5aed6bf648a2712df96f9b94c8",
+  "data/invoices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,22 @@
+node:fs:2430
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOENT: no such file or directory, open '<scratch>/run/logs/supplement/missing/orders.json'
+    at writeFileSync (node:fs:2430:20)
+    at Object.save (<scratch>/run/app/dist/lib/store.js:16:41)
+    at run (<scratch>/run/app/dist/jobs/invoice.js:37:20)
+    at Object.<anonymous> (<scratch>/run/app/dist/jobs/invoice.js:42:29)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '<scratch>/run/logs/supplement/missing/orders.json'
+}
+
+Node.js v22.23.2

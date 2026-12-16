@@ -1,0 +1,401 @@
+export PATH="<node-22-bin>:$PATH"
+export npm_config_offline=true npm_config_update_notifier=false
+set -e
+echo 269acf967c50a7a840079c64ec0adc47a035b73a
+mkdir <scratch>/api
+git archive 269acf967c50a7a840079c64ec0adc47a035b73a | tar -x -C <scratch>/api
+cd <scratch>/api
+node -v; npm -v; shasum -a 256 src/*.ts src/*/*.ts package*.json test/parity.test.js checks/api.cjs pilot/checks.cjs
+export SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" TAX_RATE=0.08
+export API_KEY_UNDER_TEST=$(node -p 'crypto.randomUUID()')
+npm ci --ignore-scripts
+npm ls --depth=0
+npm run build
+shasum -a 256 dist/*.js dist/*/*.js
+npm run test:pilot
+npm run test:api
+npm test
+python3 - <<'PY'
+from pathlib import Path
+import subprocess
+p=Path('dist/server.js')
+original=p.read_bytes()
+assert original.count(b"action === 'hold' && order.invoiced")==1
+try:
+ p.write_bytes(original.replace(b"action === 'hold' && order.invoiced",b"action === 'hold' && false"))
+ r=subprocess.run(['npm','run','test:api'],stdout=subprocess.PIPE,text=True)
+ print(r.stdout)
+ assert r.returncode==1 and 'not ok 5' in r.stdout and '200 !== 409' in r.stdout
+ print("control exit",r.returncode)
+finally:
+ p.write_bytes(original)
+ assert p.read_bytes()==original
+PY
+shasum -a 256 dist/server.js
+npm run test:api
+
+Transcript · exit 0
+Wed Dec 16 02:42:15 UTC 2026
+269acf967c50a7a840079c64ec0adc47a035b73a
+v22.23.2
+10.9.8
+c9017e5169d4ecbce7217910d5f577bf7298e740d1acbfeec84a81a1c4e0fd67  src/config.ts
+7849b91e7c697c7251d608de268cba1f55a70fdb00971390c758387b33d46252  src/server.ts
+52ba858f9360d2c8a03ce8f107ea5a889c28105ede32110ec84010be8bf9b2aa  src/jobs/invoice.ts
+b86336c4dd3f4f4be99e136a46c964c4a7434e072b821af6b77d744c571a9448  src/lib/store.ts
+851fc054c356dfc1fed34054997c85e64cd58d881cf38f000a677eeb3dc5d485  package-lock.json
+d8a7a60e742aa33e51272229872579495293e99cef6f2213c8a3ba58886e56e0  package.json
+91c05ab82e6caf8875dcea6194eb0b471038fcf6968c0eb02cc8b01290bc0b0b  test/parity.test.js
+68bb76b3d4b0123fc321435993d527ed9017eb76f899ba1adf11a8508f85d106  checks/api.cjs
+ea366e0c9a2c88a7dc738b0169981f0398e6b9991431cbb9fe9ced906bd4d1cb  pilot/checks.cjs
+
+added 77 packages, and audited 78 packages in 288ms
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+legacy-orders@1.4.2 <scratch>/api
+├── @types/express@5.0.6
+├── @types/node@22.20.7
+├── express@5.3.0
+└── typescript@5.9.3
+
+
+> legacy-orders@1.4.2 build
+> tsc -p tsconfig.json
+
+3c3f8e724a66f60eec0a4510d97e782cc023604c5bec0ca759b68234c2d399fe  dist/config.js
+dd3222b02de98424991665ef19c431bcfcdb015eca1b87707340ff0720683722  dist/server.js
+b7d94b6c67aec8b4ecd788a67e1701fa802369c63328efd1cc71e6fccfc28d77  dist/jobs/invoice.js
+bca49f687a7cb062400c859b8f95c99702f6dc066a4656a3d0114addab489f46  dist/lib/store.js
+
+> legacy-orders@1.4.2 test:pilot
+> node --test pilot/checks.cjs
+
+TAP version 13
+# Subtest: T1/T2: strict threshold, exact bytes, flags and repeat CLI
+ok 1 - T1/T2: strict threshold, exact bytes, flags and repeat CLI
+  ---
+  duration_ms: 411.294958
+  type: 'test'
+  ...
+# Observed invoices [{"orderId":"ORD-1001","subtotal":1000,"tax":80,"total":1080},{"orderId":"ORD-1002","subtotal":950.01,"tax":76,"total":1026.01}]
+# Subtest: line rounding, separate tax base, separate total rounding and empty lines
+ok 2 - line rounding, separate tax base, separate total rounding and empty lines
+  ---
+  duration_ms: 43.194375
+  type: 'test'
+  ...
+# Subtest: eligibility depends on order flags, with existing invoices and later release
+ok 3 - eligibility depends on order flags, with existing invoices and later release
+  ---
+  duration_ms: 90.75775
+  type: 'test'
+  ...
+# Subtest: missing files load empty and both stores are written on a zero-count run
+ok 4 - missing files load empty and both stores are written on a zero-count run
+  ---
+  duration_ms: 50.5325
+  type: 'test'
+  ...
+# Subtest: bad JSON or a calculation failure writes neither store
+ok 5 - bad JSON or a calculation failure writes neither store
+  ---
+  duration_ms: 119.932459
+  type: 'test'
+  ...
+# Subtest: failed second write leaves the order marked and prints no count
+ok 6 - failed second write leaves the order marked and prints no count
+  ---
+  duration_ms: 33.503375
+  type: 'test'
+  ...
+# Subtest: ID generation starts above 1000 and skips gaps
+ok 7 - ID generation starts above 1000 and skips gaps
+  ---
+  duration_ms: 0.757334
+  type: 'test'
+  ...
+# Subtest: default paths point to application data even when launched from another directory
+ok 8 - default paths point to application data even when launched from another directory
+  ---
+  duration_ms: 38.606041
+  type: 'test'
+  ...
+# Subtest: external tax rate including zero and rejection of invalid configuration
+ok 9 - external tax rate including zero and rejection of invalid configuration
+  ---
+  duration_ms: 77.91025
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 918.77625
+
+> legacy-orders@1.4.2 test:api
+> node --test checks/api.cjs
+
+TAP version 13
+# Subtest: health ignores method, query and broken storage, static responses preserve bytes
+ok 1 - health ignores method, query and broken storage, static responses preserve bytes
+  ---
+  duration_ms: 23.21675
+  type: 'test'
+  ...
+# Subtest: list order, first exact match, repeated separators and 404 precedence
+ok 2 - list order, first exact match, repeated separators and 404 precedence
+  ---
+  duration_ms: 17.424083
+  type: 'test'
+  ...
+# Subtest: creation overrides state, uses max suffix and persists before responding
+ok 3 - creation overrides state, uses max suffix and persists before responding
+  ---
+  duration_ms: 7.734416
+  type: 'test'
+  ...
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Subtest: malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+ok 4 - malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+  ---
+  duration_ms: 27.449292
+  type: 'test'
+  ...
+# Subtest: both actions look up before auth and reject missing and incorrect keys before conflict
+ok 5 - both actions look up before auth and reject missing and incorrect keys before conflict
+  ---
+  duration_ms: 21.138584
+  type: 'test'
+  ...
+# Subtest: repeated hold, skipped run, release, billing, conflict and repeated release
+ok 6 - repeated hold, skipped run, release, billing, conflict and repeated release
+  ---
+  duration_ms: 109.424125
+  type: 'test'
+  ...
+# Subtest: API requires a key and validates port configuration at startup
+ok 7 - API requires a key and validates port configuration at startup
+  ---
+  duration_ms: 125.066583
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 410.939709
+
+> legacy-orders@1.4.2 test
+> API_KEY_UNDER_TEST="${API_KEY_UNDER_TEST:-$(node -p 'crypto.randomUUID()')}" SERVER_CMD="${SERVER_CMD:-node dist/server.js}" JOB_CMD="${JOB_CMD:-node dist/jobs/invoice.js}" node --test test/parity.test.js
+
+TAP version 13
+# Subtest: places an order as open, not held, not invoiced
+ok 1 - places an order as open, not held, not invoiced
+  ---
+  duration_ms: 114.3565
+  type: 'test'
+  ...
+# Subtest: hold and release require the API key
+ok 2 - hold and release require the API key
+  ---
+  duration_ms: 1.844
+  type: 'test'
+  ...
+# Subtest: invoice job skips held orders until released
+ok 3 - invoice job skips held orders until released
+  ---
+  duration_ms: 94.373709
+  type: 'test'
+  ...
+# Subtest: invoice totals match finance rules
+ok 4 - invoice totals match finance rules
+  ---
+  duration_ms: 0.498833
+  type: 'test'
+  ...
+# Subtest: an invoiced order cannot be put on hold
+ok 5 - an invoiced order cannot be put on hold
+  ---
+  duration_ms: 4.009875
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 284.298625
+
+> legacy-orders@1.4.2 test:api
+> node --test checks/api.cjs
+
+TAP version 13
+# Subtest: health ignores method, query and broken storage, static responses preserve bytes
+ok 1 - health ignores method, query and broken storage, static responses preserve bytes
+  ---
+  duration_ms: 23.264583
+  type: 'test'
+  ...
+# Subtest: list order, first exact match, repeated separators and 404 precedence
+ok 2 - list order, first exact match, repeated separators and 404 precedence
+  ---
+  duration_ms: 19.103084
+  type: 'test'
+  ...
+# Subtest: creation overrides state, uses max suffix and persists before responding
+ok 3 - creation overrides state, uses max suffix and persists before responding
+  ---
+  duration_ms: 7.469916
+  type: 'test'
+  ...
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Subtest: malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+ok 4 - malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+  ---
+  duration_ms: 27.846584
+  type: 'test'
+  ...
+# Subtest: both actions look up before auth and reject missing and incorrect keys before conflict
+not ok 5 - both actions look up before auth and reject missing and incorrect keys before conflict
+  ---
+  duration_ms: 21.821625
+  type: 'test'
+  location: '<scratch>/api/checks/api.cjs:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    POST /orders/ORD-1010/hold
+
+    200 !== 409
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    request (<scratch>/api/checks/api.cjs:35:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (<scratch>/api/checks/api.cjs:101:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: repeated hold, skipped run, release, billing, conflict and repeated release
+not ok 6 - repeated hold, skipped run, release, billing, conflict and repeated release
+  ---
+  duration_ms: 102.143709
+  type: 'test'
+  location: '<scratch>/api/checks/api.cjs:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    POST /orders//ORD-1001/hold/extra?q
+
+    200 !== 409
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    request (<scratch>/api/checks/api.cjs:35:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (<scratch>/api/checks/api.cjs:118:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: API requires a key and validates port configuration at startup
+ok 7 - API requires a key and validates port configuration at startup
+  ---
+  duration_ms: 152.50375
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 435.36825
+
+control exit 1
+dd3222b02de98424991665ef19c431bcfcdb015eca1b87707340ff0720683722  dist/server.js
+
+> legacy-orders@1.4.2 test:api
+> node --test checks/api.cjs
+
+TAP version 13
+# Subtest: health ignores method, query and broken storage, static responses preserve bytes
+ok 1 - health ignores method, query and broken storage, static responses preserve bytes
+  ---
+  duration_ms: 22.491958
+  type: 'test'
+  ...
+# Subtest: list order, first exact match, repeated separators and 404 precedence
+ok 2 - list order, first exact match, repeated separators and 404 precedence
+  ---
+  duration_ms: 15.552083
+  type: 'test'
+  ...
+# Subtest: creation overrides state, uses max suffix and persists before responding
+ok 3 - creation overrides state, uses max suffix and persists before responding
+  ---
+  duration_ms: 4.975083
+  type: 'test'
+  ...
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Order accepted with nonstandard customer or line fields
+# Subtest: malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+ok 4 - malformed or null JSON fails, empty, falsy and nonstandard lines retain compatibility
+  ---
+  duration_ms: 27.294584
+  type: 'test'
+  ...
+# Subtest: both actions look up before auth and reject missing and incorrect keys before conflict
+ok 5 - both actions look up before auth and reject missing and incorrect keys before conflict
+  ---
+  duration_ms: 21.843375
+  type: 'test'
+  ...
+# Subtest: repeated hold, skipped run, release, billing, conflict and repeated release
+ok 6 - repeated hold, skipped run, release, billing, conflict and repeated release
+  ---
+  duration_ms: 147.272792
+  type: 'test'
+  ...
+# Subtest: API requires a key and validates port configuration at startup
+ok 7 - API requires a key and validates port configuration at startup
+  ---
+  duration_ms: 151.41725
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 484.925208
+Wed Dec 16 02:42:21 UTC 2026
