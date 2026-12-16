@@ -5,10 +5,18 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "invoice": "node jobs/invoice.js",
-    "test": "node --test"
+    "build": "tsc -p tsconfig.json",
+    "invoice": "node dist/jobs/invoice.js",
+    "test:pilot": "node --test pilot/checks.cjs",
+    "test": "JOB_CMD=\"${JOB_CMD:-node dist/jobs/invoice.js}\" node --test test/parity.test.js"
   },
-  "engines": { "node": ">=6" },
+  "engines": {
+    "node": "22.x"
+  },
   "license": "UNLICENSED",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
 }
