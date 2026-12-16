@@ -18,20 +18,23 @@ export interface Invoice {
   total: number;
 }
 
-function jsonStore<T>(file: string) {
+// The HTTP contract also permits legacy payloads outside the normal billing shape.
+type OrderInput = Omit<Order, 'customer' | 'lines'> & { customer?: unknown; lines: unknown };
+
+function jsonStore<T, Input = T>(file: string) {
   return {
     load(): T[] {
       if (!existsSync(file)) return [];
       // Keep complete rows, including fields the batch job does not interpret.
       return JSON.parse(readFileSync(file, 'utf8'));
     },
-    save(rows: T[]): void {
+    save(rows: Input[]): void {
       writeFileSync(file, JSON.stringify(rows, null, 2));
     },
   };
 }
 
-export const orders = jsonStore<Order>(config.orders);
+export const orders = jsonStore<Order, OrderInput>(config.orders);
 export const invoices = jsonStore<Invoice>(config.invoices);
 
 export function nextId(rows: ReadonlyArray<Pick<Order, 'id'>>): string {

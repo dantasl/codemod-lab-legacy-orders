@@ -2,13 +2,14 @@
   "name": "legacy-orders",
   "version": "1.4.2",
   "description": "Order entry and nightly invoicing service",
-  "main": "server.js",
+  "main": "dist/server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node dist/server.js",
     "build": "tsc -p tsconfig.json",
     "invoice": "node dist/jobs/invoice.js",
     "test:pilot": "node --test pilot/checks.cjs",
-    "test": "JOB_CMD=\"${JOB_CMD:-node dist/jobs/invoice.js}\" node --test test/parity.test.js"
+    "test": "API_KEY_UNDER_TEST=\"${API_KEY_UNDER_TEST:-$(node -p 'crypto.randomUUID()')}\" SERVER_CMD=\"${SERVER_CMD:-node dist/server.js}\" JOB_CMD=\"${JOB_CMD:-node dist/jobs/invoice.js}\" node --test test/parity.test.js",
+    "test:api": "node --test checks/api.cjs"
   },
   "engines": {
     "node": "22.x"
@@ -16,7 +17,11 @@
   "license": "UNLICENSED",
   "private": true,
   "devDependencies": {
+    "@types/express": "5.0.6",
     "@types/node": "22.20.7",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "express": "5.3.0"
   }
 }

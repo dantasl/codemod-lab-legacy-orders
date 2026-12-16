@@ -1,42 +1,46 @@
-# legacy-orders: a CodeMod modernization lab
+# Legacy Orders
 
-A deliberately old-fashioned Node.js order service, used to demonstrate an evidence-led
-code modernization with OpenAI Codex and the CodeMod plugin. It is a demo app: do not deploy it.
+Local proof of concept with Node.js 22, TypeScript and Express 5. Use a POSIX shell. Run commands from this directory.
 
-## What the service does
+## Build and test
 
-- An HTTP API to place orders and to put them on hold or release them.
-- A nightly invoice job that invoices open orders that are not on hold, applying finance's tax and discount rules.
-- A Jenkins pipeline that builds, tests and deploys it.
-
-The code is written the way many 2016-era services were: callbacks, synchronous file storage,
-configuration in code and an aging CI setup.
-
-## Run it
-
-Requires Node.js 18 or later. There are no dependencies to install.
-
-```bash
-npm start            # API on http://localhost:3000
-npm run invoice      # nightly invoice job
-npm test             # black-box parity tests (5)
-```
-
-Endpoints: `GET /health`, `GET /orders`, `POST /orders`, `GET /orders/:id`,
-`POST /orders/:id/hold`, `POST /orders/:id/release` (hold and release need the `x-api-key` header).
-
-## The parity harness
-
-`test/parity.test.js` exercises the service only from the outside: HTTP calls and the job's command line.
-The same tests can run against the modernized version without changes:
-
-```bash
+```sh
+npm ci --ignore-scripts
+npm run build
+npm run test:pilot
+npm run test:api
 SERVER_CMD="node dist/server.js" JOB_CMD="node dist/jobs/invoice.js" npm test
 ```
 
-If the legacy and modernized versions both pass, the agreed behaviors have carried over.
+For an entirely cached installation, set `npm_config_offline=true`. Tests need local HTTP permission and use temporary stores. The five original black-box checks default to the compiled programs via npm. The test key is disposable.
 
-## The lab
+## Try the API and invoice CLI
 
-See [docs/RUNBOOK.md](docs/RUNBOOK.md) for the 30-minute CodeMod walk-through and
-[docs/RESULTS.md](docs/RESULTS.md) for what was measured.
+In a fresh shell, prepare a private store and a temporary key.
+
+```sh
+scratch=$(mktemp -d)
+export ORDERS_DB="$scratch/orders.json" INVOICES_DB="$scratch/invoices.json"
+export API_KEY=$(node -p 'crypto.randomUUID()') PORT=3000 TAX_RATE=0.08
+npm start
+```
+
+From another terminal run these local requests.
+
+```sh
+curl -fsS http://127.0.0.1:3000/health
+curl -fsS -H 'Content-Type: application/json' -d '{"customer":"Example","lines":[{"qty":1,"price":1000}]}' http://127.0.0.1:3000/orders
+curl -fsS http://127.0.0.1:3000/orders/ORD-1001
+```
+
+Stop the server with Ctrl+C. In its original shell run the job twice. Expect one new invoice totaling 1080, then zero new invoices.
+
+```sh
+npm run invoice --silent
+cat "$INVOICES_DB"
+npm run invoice --silent
+```
+
+GET /orders lists orders. POST /orders/:id/hold and POST /orders/:id/release require the configured key in x-api-key. Only the server needs API_KEY. PORT defaults to 3000. The job uses TAX_RATE as a fraction, default 0.08. Paths default to data/orders.json and data/invoices.json in the application directory. Both programs write files. Run one writer at a time and restore both files together after a partial save.
+
+Malformed JSON and null bodies receive 400. Empty requests and missing or falsy lines retain the empty-order default. Nonstandard customer or line shapes generate a warning without changing the accepted input. Such lines can still produce null amounts or stop invoicing. See the [invoice examples](pilot/README.md). The lab documents in docs describe the original exercise.
