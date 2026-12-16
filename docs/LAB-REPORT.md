@@ -182,3 +182,9 @@ The clean runs represent 27 distinct tests and 48 successful executions includin
 The requester [accepted the local proof of concept](../.codemod/migrations/legacy-orders-6068ea3/work/WORK-028.md#final-approval) at `5092765ee7abbe62d8c9677ad6e5a6bb85546e7f`. All 30 work items closed at local records revision `739899e529219b49db53d3ea964c92d17e4ff9af`. [Migration home](../.codemod/migrations/legacy-orders-6068ea3/README.md#completion) · [Updates](../.codemod/migrations/legacy-orders-6068ea3/updates.md)
 
 Publication was separately authorized after closure. This repository keeps the two implementations, reports and phase checkpoints separate. The default branch retains the original runtime.
+
+## Publication follow-up
+
+The authorized publication triggered [GitHub Actions run 49705919692](https://github.com/dantasl/codemod-lab-legacy-orders/actions/runs/49705919692) on [the sanitized target](https://github.com/dantasl/codemod-lab-legacy-orders/tree/b056cf2d0dbb54db023a79642130f85281bb36f5). The hosted job passed checkout, Node setup, locked installation, build, invoice and storage checks, API checks and the five original tests. The six supplemental cases remain independent local evidence. This later run is outside both usage cutoffs and adds no distinct cases to the original count.
+
+The records snapshot descends directly from the fixed baseline. Only the repository guide changed on `main`. The Run 1 branches and [PR #1](https://github.com/dantasl/codemod-lab-legacy-orders/pull/1) were preserved.
